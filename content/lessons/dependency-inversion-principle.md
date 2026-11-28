@@ -116,10 +116,9 @@ same interface. Who passes the printer in through the constructor is the subject
 
 Compare the two versions:
 
-| | Before | After |
-|---|---|---|
-| Who calls whom at run time | `OrderService` → printer | `OrderService` → printer (unchanged) |
-| Who imports whom | `order-service.ts` → `kitchen-printer.ts` | `kitchen-printer.ts` → `order-service.ts` |
+- **Who calls whom at run time:** before and after, `OrderService` calls the printer. Unchanged.
+- **Who imports whom:** before, `order-service.ts` imported `kitchen-printer.ts`. After,
+  `kitchen-printer.ts` imports `order-service.ts`. Reversed.
 
 The order still calls the printer, exactly as before. What changed direction is the import: the
 detail now depends on the policy. That reversal is the "inversion". Lesson 5.2 looks closely at these

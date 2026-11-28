@@ -16,6 +16,14 @@
     "definedIn": "single-responsibility-principle"
   },
   {
+    "term": "boundary",
+    "aliases": [
+      "boundaries"
+    ],
+    "definition": "A line between two layers that source-code dependencies may only cross in one direction, inwards.",
+    "definedIn": "flow-of-control"
+  },
+  {
     "term": "business rule",
     "aliases": [
       "business rules"
@@ -99,12 +107,33 @@
     "definedIn": "software-architecture"
   },
   {
+    "term": "entities",
+    "aliases": [
+      "entity",
+      "entities layer"
+    ],
+    "definition": "The innermost layer: business rules that are true for the whole business, such as an order and its total.",
+    "definedIn": "clean-architecture"
+  },
+  {
     "term": "fake",
     "aliases": [
       "fakes"
     ],
     "definition": "A small stand-in object used in tests in place of a real collaborator such as a printer or database.",
     "definedIn": "dependency-injection-and-ioc"
+  },
+  {
+    "term": "flow of control",
+    "aliases": [],
+    "definition": "The order in which code runs: which function calls which while the program is running.",
+    "definedIn": "flow-of-control"
+  },
+  {
+    "term": "frameworks and drivers",
+    "aliases": [],
+    "definition": "The outermost layer: the tools themselves (web server, database, devices) and main.ts.",
+    "definedIn": "clean-architecture"
   },
   {
     "term": "Hexagonal architecture",
@@ -140,6 +169,15 @@
     "definedIn": "open-closed-principle"
   },
   {
+    "term": "interface adapters",
+    "aliases": [
+      "adapter",
+      "adapters"
+    ],
+    "definition": "The layer that translates between the use cases and the tools: request handlers, SQL queries, output formats.",
+    "definedIn": "clean-architecture"
+  },
+  {
     "term": "Interface Segregation Principle",
     "aliases": [
       "ISP",
@@ -156,6 +194,12 @@
     ],
     "definition": "A general pattern where a framework calls your code instead of your code calling it: \"Don't call us, we'll call you.\"",
     "definedIn": "dependency-injection-and-ioc"
+  },
+  {
+    "term": "level",
+    "aliases": [],
+    "definition": "How far code is from the system's inputs and outputs; the further away, the higher the level.",
+    "definedIn": "dependency-rule"
   },
   {
     "term": "Liskov Substitution Principle",
@@ -240,6 +284,15 @@
     "aliases": [],
     "definition": "Describes a module that many others depend on, which makes it hard to change.",
     "definedIn": "dependencies"
+  },
+  {
+    "term": "use cases",
+    "aliases": [
+      "use case",
+      "use-case layer"
+    ],
+    "definition": "The layer that holds what this application does, step by step, such as placing an order.",
+    "definedIn": "clean-architecture"
   },
   {
     "term": "volatile",

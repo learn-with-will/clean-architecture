@@ -1,0 +1,149 @@
+[
+  {
+    "id": "rule-01",
+    "topic": "dependency-rule",
+    "lesson": "dependency-rule",
+    "type": "multiple-choice",
+    "prompt": "Which of these count as an inner layer \"mentioning\" an outer one? Select all that apply.",
+    "explanation": "Imports, borrowed types and outer data formats such as an HTTP request object all make inner code depend on outer code.",
+    "options": [
+      { "id": "a", "text": "Importing a class from an adapter" },
+      { "id": "b", "text": "Using `import type` to borrow an adapter's type" },
+      { "id": "c", "text": "Taking a node:http request object as a parameter" },
+      { "id": "d", "text": "Calling a method on an interface the inner layer declares itself" }
+    ],
+    "answer": ["a", "b", "c"]
+  },
+  {
+    "id": "rule-02",
+    "topic": "dependency-rule",
+    "lesson": "dependency-rule",
+    "type": "single-choice",
+    "prompt": "use-cases/place-order.ts imports node:sqlite. Is that allowed?",
+    "explanation": "No. node:sqlite is a tool in the outermost layer; a use case may only import entities and its own layer.",
+    "options": [
+      { "id": "a", "text": "Yes, Node's built-in modules are always allowed" },
+      { "id": "b", "text": "No, it points from a use case out to a tool" },
+      { "id": "c", "text": "Yes, if it uses import type" },
+      { "id": "d", "text": "Only in tests" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "rule-03",
+    "topic": "dependency-rule",
+    "lesson": "dependency-rule",
+    "type": "single-choice",
+    "prompt": "adapters/sqlite-orders.ts imports an interface from use-cases/place-order.ts to implement it. Is that allowed?",
+    "explanation": "Yes. The adapter is further out and points inwards, which is exactly the direction the rule allows.",
+    "options": [
+      { "id": "a", "text": "Yes, it points inwards" },
+      { "id": "b", "text": "No, adapters may not import use cases" },
+      { "id": "c", "text": "Only if the interface is moved into the adapter" },
+      { "id": "d", "text": "No, interfaces must live in the outermost layer" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "rule-04",
+    "topic": "dependency-rule",
+    "lesson": "dependency-rule",
+    "type": "single-choice",
+    "prompt": "How does Martin define the level of a piece of code?",
+    "explanation": "The further code is from the system's inputs and outputs, the higher its level.",
+    "options": [
+      { "id": "a", "text": "By how many lines it has" },
+      { "id": "b", "text": "By how far it is from the system's inputs and outputs" },
+      { "id": "c", "text": "By how old it is" },
+      { "id": "d", "text": "By which folder it is in" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "rule-05",
+    "topic": "dependency-rule",
+    "lesson": "flow-of-control",
+    "type": "match-pair",
+    "prompt": "Match each kind of arrow to how you see it.",
+    "explanation": "Flow of control happens at run time (who calls whom). A source-code dependency is written in the file (an import or a name).",
+    "pairs": [
+      { "left": "Flow of control", "right": "Who calls whom while the program runs" },
+      { "left": "Source-code dependency", "right": "A name or import written in the file" }
+    ]
+  },
+  {
+    "id": "rule-06",
+    "topic": "dependency-rule",
+    "lesson": "flow-of-control",
+    "type": "single-choice",
+    "prompt": "After the refactoring in lesson 5.2, which statement is true?",
+    "explanation": "OrderService still calls the SQLite store at run time, but order-service.ts no longer names it; the store's file imports OrderStore instead.",
+    "options": [
+      { "id": "a", "text": "OrderService no longer calls the database" },
+      { "id": "b", "text": "OrderService still calls the store at run time, but its file no longer names it" },
+      { "id": "c", "text": "The database now calls OrderService" },
+      { "id": "d", "text": "Both files import each other" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "rule-07",
+    "topic": "dependency-rule",
+    "lesson": "flow-of-control",
+    "type": "ordering",
+    "prompt": "Put the steps of placing an order in the refactored café program in run-time order.",
+    "explanation": "main.ts creates the store, passes it to the OrderService, asks for an order, and the service calls insert() on the store.",
+    "items": [
+      { "id": "insert", "text": "OrderService calls insert() on the store" },
+      { "id": "create", "text": "main.ts creates the SqliteOrderStore" },
+      { "id": "place", "text": "main.ts calls placeOrder()" },
+      { "id": "pass", "text": "main.ts passes the store to new OrderService()" }
+    ],
+    "answer": ["create", "pass", "place", "insert"]
+  },
+  {
+    "id": "rule-08",
+    "topic": "dependency-rule",
+    "lesson": "flow-of-control",
+    "type": "single-choice",
+    "prompt": "Why must the OrderStore interface not live in src/db/?",
+    "explanation": "The rules would have to import from db to use it, so their arrow would point outwards again. The interface belongs with the code that uses it.",
+    "options": [
+      { "id": "a", "text": "TypeScript does not allow interfaces in that folder" },
+      { "id": "b", "text": "The order rules would then import from db, pointing outwards again" },
+      { "id": "c", "text": "SQLite cannot implement interfaces" },
+      { "id": "d", "text": "It may live there; location does not matter" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "rule-09",
+    "topic": "dependency-rule",
+    "lesson": "tangled-dependencies",
+    "type": "single-choice",
+    "prompt": "A test of orderTotal() fails with \"unable to open database file\". What is the cause found in lesson 5.3?",
+    "explanation": "totals.ts imports db.ts, and importing a module runs its top-level code, which opens the database.",
+    "options": [
+      { "id": "a", "text": "The test framework needs a database" },
+      { "id": "b", "text": "totals.ts imports db.ts, whose top-level code opens the database on import" },
+      { "id": "c", "text": "The prices are stored in the database" },
+      { "id": "d", "text": "node --test cannot run TypeScript" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "rule-10",
+    "topic": "dependency-rule",
+    "lesson": "tangled-dependencies",
+    "type": "single-choice",
+    "prompt": "\"Log each total\" was moved out of orderTotal() instead of being put behind an interface. Why?",
+    "explanation": "Logging is a record-keeping feature, not part of how a total is worked out, so it belongs in the workflow code, not in the rule.",
+    "options": [
+      { "id": "a", "text": "Interfaces are not allowed in business rules" },
+      { "id": "b", "text": "Logging totals is not part of the business rule, so it belongs in the workflow code" },
+      { "id": "c", "text": "Moving code is always better than inverting it" },
+      { "id": "d", "text": "SQLite cannot be reached through an interface" }
+    ],
+    "answer": "b"
+  }
+]

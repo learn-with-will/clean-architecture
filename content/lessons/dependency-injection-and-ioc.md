@@ -24,11 +24,11 @@ Dependency Rule because it uses an injection framework. This lesson separates th
 
 > **Key idea:** a **principle**, a **technique** and a **general pattern**.
 
-| Name | What kind of thing | The question it answers |
-|---|---|---|
-| Dependency Inversion Principle (DIP) | A design principle | Which way should source-code dependencies point? |
-| Dependency injection (DI) | A coding technique | Where does an object get the things it uses? |
-| Inversion of control (IoC) | A general pattern | Who calls whom: your code, or a framework? |
+| Name | The question it answers |
+|---|---|
+| **Dependency Inversion Principle** (DIP), a design principle | Which way should imports point? |
+| **Dependency injection** (DI), a coding technique | Where does an object get what it uses? |
+| **Inversion of control** (IoC), a general pattern | Who calls whom: your code or a framework? |
 
 ## Dependency injection
 

@@ -94,14 +94,16 @@ changed is that each job has its own file, so the dependencies between jobs have
 
 Collect the imports of the café's own files:
 
-| Module | Imports (outgoing) | Imported by (incoming) |
+| Module | Imports | Imported by |
 |---|---|---|
 | `menu.ts` | nothing | `totals.ts`, `server.ts` |
 | `totals.ts` | `menu.ts` | `server.ts` |
-| `db.ts` | `node:sqlite` | `server.ts` |
-| `server.ts` | `menu.ts`, `totals.ts`, `db.ts`, `node:http` | nothing |
+| `db.ts` | SQLite | `server.ts` |
+| `server.ts` | `menu.ts`, `totals.ts`, `db.ts`, HTTP | nothing |
 
-An **outgoing** dependency is one a module has; an **incoming** dependency is one that other modules
+SQLite and HTTP stand for Node's `node:sqlite` and `node:http` modules. The middle column lists
+**outgoing** dependencies, the right one **incoming** dependencies. An
+outgoing dependency is one a module has; an **incoming** dependency is one that other modules
 have on it. Drawn as arrows, `server.ts` sits at the top with arrows going out to everything, and
 `menu.ts` sits at the bottom with arrows coming in from two places.
 

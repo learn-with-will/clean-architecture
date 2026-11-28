@@ -1,0 +1,9 @@
+[
+  {"term": "entities", "aliases": ["entity", "entities layer"], "definition": "The innermost layer: business rules that are true for the whole business, such as an order and its total.", "definedIn": "clean-architecture"},
+  {"term": "use cases", "aliases": ["use case", "use-case layer"], "definition": "The layer that holds what this application does, step by step, such as placing an order.", "definedIn": "clean-architecture"},
+  {"term": "interface adapters", "aliases": ["adapter", "adapters"], "definition": "The layer that translates between the use cases and the tools: request handlers, SQL queries, output formats.", "definedIn": "clean-architecture"},
+  {"term": "frameworks and drivers", "aliases": [], "definition": "The outermost layer: the tools themselves (web server, database, devices) and main.ts.", "definedIn": "clean-architecture"},
+  {"term": "level", "aliases": [], "definition": "How far code is from the system's inputs and outputs; the further away, the higher the level.", "definedIn": "dependency-rule"},
+  {"term": "flow of control", "aliases": [], "definition": "The order in which code runs: which function calls which while the program is running.", "definedIn": "flow-of-control"},
+  {"term": "boundary", "aliases": ["boundaries"], "definition": "A line between two layers that source-code dependencies may only cross in one direction, inwards.", "definedIn": "flow-of-control"}
+]

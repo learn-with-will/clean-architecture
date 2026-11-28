@@ -49,9 +49,9 @@ _The one rule that defines Clean Architecture, and how control can flow outward 
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 5.1 | **The Dependency Rule** | `dependency-rule` | Concept | The rule, precisely; the four layers in detail; legal and illegal imports; ordering code by level. | L6 `the-dependency-rule`, L1 `what-is-clean-architecture` | ⬜ |
+| 5.1 | **The Dependency Rule** | `dependency-rule` | Concept | The rule, precisely; the four layers in detail; legal and illegal imports; ordering code by level. | L6 `the-dependency-rule`, L1 `what-is-clean-architecture` | ✅ |
 | 5.2 | **Flow of control and source-code dependencies** | `flow-of-control` | Concept | Control flows out to the database while the source arrow points in; how an interface makes that possible (stepped diagram). | L6 `the-dependency-rule`, L10 `crossing-boundaries` | ✅ |
-| 5.3 | **Tangled dependencies** | `tangled-dependencies` | Fix it | The café script breaks when the database changes: find the illegal arrows, then invert one with an interface. | *(new)* | ⬜ |
+| 5.3 | **Tangled dependencies** | `tangled-dependencies` | Fix it | The café script breaks when the database changes: find the illegal arrows, then invert one with an interface. | *(new)* | ✅ |
 
 ## Track: The layers (intermediate)
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 11 written.
+**41 lessons**, 13 written.
