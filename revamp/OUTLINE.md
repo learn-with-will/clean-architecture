@@ -50,7 +50,7 @@ _The one rule that defines Clean Architecture, and how control can flow outward 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
 | 5.1 | **The Dependency Rule** | `dependency-rule` | Concept | The rule, precisely; the four layers in detail; legal and illegal imports; ordering code by level. | L6 `the-dependency-rule`, L1 `what-is-clean-architecture` | ⬜ |
-| 5.2 | **Flow of control and source-code dependencies** | `flow-of-control` | Concept | Control flows out to the database while the source arrow points in; how an interface makes that possible (stepped diagram). | L6 `the-dependency-rule`, L10 `crossing-boundaries` | ⬜ |
+| 5.2 | **Flow of control and source-code dependencies** | `flow-of-control` | Concept | Control flows out to the database while the source arrow points in; how an interface makes that possible (stepped diagram). | L6 `the-dependency-rule`, L10 `crossing-boundaries` | ✅ |
 | 5.3 | **Tangled dependencies** | `tangled-dependencies` | Fix it | The café script breaks when the database changes: find the illegal arrows, then invert one with an interface. | *(new)* | ⬜ |
 
 ## Track: The layers (intermediate)
@@ -74,7 +74,7 @@ _What the application does with the entities, written as one class per job._
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
 | 7.1 | **Use cases** | `use-cases` | Concept | Application rules (place an order) vs. business rules; what a use case may and may not know; sorting rules into the two. | L7 `entities-and-use-cases` | ⬜ |
-| 7.2 | **Use-case interactors** | `use-case-interactors` | How-to | Writing PlaceOrder: input → load → let the entities decide → save → report. The interactor coordinates, the entities decide. | L11 `use-case-interactors` | ⬜ |
+| 7.2 | **Use-case interactors** | `use-case-interactors` | How-to | Writing PlaceOrder: input → load → let the entities decide → save → report. The interactor coordinates, the entities decide. | L11 `use-case-interactors` | ✅ |
 | 7.3 | **Request and response models** | `request-and-response-models` | Concept | The plain data that crosses a boundary; why entities never go out and HTTP requests never come in. | L10 `crossing-boundaries`, L6 `the-dependency-rule`, L23 `pitfalls-and-tradeoffs` | ⬜ |
 
 ### 8. Ports and boundaries
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 0 written.
+**41 lessons**, 2 written.
