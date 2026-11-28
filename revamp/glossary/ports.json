@@ -1,0 +1,8 @@
+[
+  {"term": "port", "aliases": ["ports"], "definition": "An interface at the edge of the application for one purposeful conversation, such as placing an order or storing orders.", "definedIn": "ports-and-adapters"},
+  {"term": "driving side", "aliases": ["driving adapter", "primary side"], "definition": "The side of the application where adapters start conversations, such as the website, the terminal and tests.", "definedIn": "ports-and-adapters"},
+  {"term": "driven side", "aliases": ["driven adapter", "secondary side"], "definition": "The side of the application where adapters are used by it, such as a database adapter.", "definedIn": "ports-and-adapters"},
+  {"term": "input port", "aliases": ["input ports", "input boundary"], "definition": "The interface callers use to start a use case, such as PlaceOrderUseCase; declared in the use-case layer and implemented by the interactor.", "definedIn": "input-and-output-ports"},
+  {"term": "output port", "aliases": ["output ports", "output boundary"], "definition": "The interface a use case reports its results through, such as PlaceOrderOutput; declared in the use-case layer and implemented by a presenter.", "definedIn": "input-and-output-ports"},
+  {"term": "union type", "aliases": [], "definition": "A TypeScript type whose value is exactly one of several shapes, often told apart by a field such as reason.", "definedIn": "input-and-output-ports"}
+]

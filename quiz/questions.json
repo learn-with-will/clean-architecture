@@ -1701,5 +1701,215 @@
       "accidental",
       "false"
     ]
+  },
+  {
+    "id": "ports-01",
+    "topic": "ports",
+    "lesson": "ports-and-adapters",
+    "type": "single-choice",
+    "prompt": "What is the stated aim of Cockburn's Ports and Adapters pattern?",
+    "explanation": "To let an application be driven equally by users, programs, automated tests or batch scripts, and be developed and tested without its eventual devices and databases.",
+    "options": [
+      {
+        "id": "a",
+        "text": "To split a system into exactly six services"
+      },
+      {
+        "id": "b",
+        "text": "To let users, programs, tests or scripts drive the application equally, and test it without its real devices and databases"
+      },
+      {
+        "id": "c",
+        "text": "To make the database the centre of the design"
+      },
+      {
+        "id": "d",
+        "text": "To replace object-oriented design"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "ports-02",
+    "topic": "ports",
+    "lesson": "ports-and-adapters",
+    "type": "single-choice",
+    "prompt": "Why is the pattern drawn as a hexagon?",
+    "explanation": "Cockburn says the number six is not important; the shape leaves room to draw as many ports and adapters as needed.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every system has six ports"
+      },
+      {
+        "id": "b",
+        "text": "The number six is not important; the shape leaves room to draw ports"
+      },
+      {
+        "id": "c",
+        "text": "It stands for six layers"
+      },
+      {
+        "id": "d",
+        "text": "It was the logo of Cockburn's company"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "ports-03",
+    "topic": "ports",
+    "lesson": "ports-and-adapters",
+    "type": "match-pair",
+    "prompt": "Match each café adapter to its side of the hexagon.",
+    "explanation": "The web and terminal adapters start conversations (driving side). The SQLite adapter is used by the application (driven side).",
+    "pairs": [
+      {
+        "left": "Web adapter",
+        "right": "Driving (primary)"
+      },
+      {
+        "left": "SQLite adapter",
+        "right": "Driven (secondary)"
+      }
+    ]
+  },
+  {
+    "id": "ports-04",
+    "topic": "ports",
+    "lesson": "ports-and-adapters",
+    "type": "single-choice",
+    "prompt": "Which is the better name for the port the café uses to store orders?",
+    "explanation": "Ports are named after their purpose (the conversation), not after the technology of an adapter.",
+    "options": [
+      {
+        "id": "a",
+        "text": "SqlPort"
+      },
+      {
+        "id": "b",
+        "text": "OrderRepository"
+      },
+      {
+        "id": "c",
+        "text": "SqliteDriver"
+      },
+      {
+        "id": "d",
+        "text": "HttpPort"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "ports-05",
+    "topic": "ports",
+    "lesson": "input-and-output-ports",
+    "type": "match-pair",
+    "prompt": "Match each port to what implements it.",
+    "explanation": "The interactor implements the input port (PlaceOrderUseCase); a presenter implements the output port (PlaceOrderOutput).",
+    "pairs": [
+      {
+        "left": "Input port",
+        "right": "The interactor"
+      },
+      {
+        "left": "Output port",
+        "right": "A presenter"
+      }
+    ]
+  },
+  {
+    "id": "ports-06",
+    "topic": "ports",
+    "lesson": "input-and-output-ports",
+    "type": "single-choice",
+    "prompt": "In which layer are PlaceOrderUseCase and PlaceOrderOutput declared?",
+    "explanation": "Both ports belong to the use-case layer, so the adapters' dependencies on them point inwards.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The use-case layer"
+      },
+      {
+        "id": "b",
+        "text": "The web adapter"
+      },
+      {
+        "id": "c",
+        "text": "Frameworks and drivers"
+      },
+      {
+        "id": "d",
+        "text": "One in the use cases, one in the web adapter"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "ports-07",
+    "topic": "ports",
+    "lesson": "input-and-output-ports",
+    "type": "single-choice",
+    "prompt": "Why does PlaceOrder report \"sold out\" through output.rejected() instead of throwing an error?",
+    "explanation": "Sold out is a normal outcome. Reporting it as data lets callers handle it without parsing error messages; exceptions are kept for real failures.",
+    "options": [
+      {
+        "id": "a",
+        "text": "TypeScript cannot throw errors from async functions"
+      },
+      {
+        "id": "b",
+        "text": "Sold out is a normal outcome, so it is reported as data, not as a failure"
+      },
+      {
+        "id": "c",
+        "text": "Errors are slower"
+      },
+      {
+        "id": "d",
+        "text": "The database cannot store errors"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "ports-08",
+    "topic": "ports",
+    "lesson": "input-and-output-ports",
+    "type": "fill-blank",
+    "prompt": "A type such as PlaceOrderRejection, which is exactly one of several shapes told apart by a field, is a ____ type.",
+    "explanation": "A union type; here the reason field tells the shapes apart.",
+    "answer": [
+      "union",
+      "discriminated union"
+    ]
+  },
+  {
+    "id": "ports-09",
+    "topic": "ports",
+    "lesson": "input-and-output-ports",
+    "type": "single-choice",
+    "prompt": "Why does each request get a fresh presenter, passed to execute()?",
+    "explanation": "A presenter holds the answer for one request. A new one per request keeps two customers' answers apart.",
+    "options": [
+      {
+        "id": "a",
+        "text": "To keep the answers of different requests apart"
+      },
+      {
+        "id": "b",
+        "text": "Presenters cannot be reused in TypeScript"
+      },
+      {
+        "id": "c",
+        "text": "To make the use case faster"
+      },
+      {
+        "id": "d",
+        "text": "Because the database requires it"
+      }
+    ],
+    "answer": "a"
   }
 ]

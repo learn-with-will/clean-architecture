@@ -83,8 +83,8 @@ _The interfaces at the edge of the core, and how a request crosses them._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 8.1 | **Ports and adapters** | `ports-and-adapters` | Concept | Cockburn's Hexagonal architecture; driving and driven sides; how it maps onto Clean Architecture's layers. | L9 `ports-and-adapters-hexagonal` | ⬜ |
-| 8.2 | **Input and output ports** | `input-and-output-ports` | How-to | The use case's input interface, the output (presenter) interface, gateway interfaces, and who owns each; one request crossing step by step. | L10 `crossing-boundaries` | ⬜ |
+| 8.1 | **Ports and adapters** | `ports-and-adapters` | Concept | Cockburn's Hexagonal architecture; driving and driven sides; how it maps onto Clean Architecture's layers. | L9 `ports-and-adapters-hexagonal` | ✅ |
+| 8.2 | **Input and output ports** | `input-and-output-ports` | How-to | The use case's input interface, the output (presenter) interface, gateway interfaces, and who owns each; one request crossing step by step. | L10 `crossing-boundaries` | ✅ |
 
 ### 9. Interface adapters
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 18 written.
+**41 lessons**, 20 written.
