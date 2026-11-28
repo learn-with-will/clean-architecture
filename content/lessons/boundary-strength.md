@@ -29,8 +29,8 @@ Martin describes the forms a boundary can take, from weakest to strongest:
 
 | Boundary | The two sides are… | In the café |
 |---|---|---|
-| Source code | Files and folders in one program | `orders/` vs `web/` today |
-| Deployment unit | Separately built packages, loaded into one program | `@cafe/orders` as an npm package |
+| Source code | Files and folders in one program | The café's folders today |
+| Deployment unit | Separately built packages, loaded into one program | The orders code as an npm package |
 | Local process | Separate programs on one machine, talking through sockets or pipes | A kitchen screen program next to the till |
 | Service | Programs talking over a network | An online-ordering service in the cloud |
 
