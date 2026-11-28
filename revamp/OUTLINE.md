@@ -134,9 +134,9 @@ _Folders and packages that show what the system does, and checks that keep the r
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 13.1 | **Screaming architecture** | `screaming-architecture` | Concept | Folders that say "café orders", not "controllers / services"; package by layer vs. by feature; it does not mean "no framework". | L17 `screaming-architecture` | ⬜ |
-| 13.2 | **Packaging strategies** | `packaging-strategies` | Concept | By layer, by feature, ports and adapters, by component (Simon Brown's chapter in the book); the modular monolith. | L19 `organizing-modules-and-boundaries` | ⬜ |
-| 13.3 | **Enforcing the Dependency Rule** | `enforcing-the-dependency-rule` | How-to | Making an illegal import fail: package exports, separate packages in a workspace, and a dependency check in CI. | L19 `organizing-modules-and-boundaries` | ⬜ |
+| 13.1 | **Screaming architecture** | `screaming-architecture` | Concept | Folders that say "café orders", not "controllers / services"; package by layer vs. by feature; it does not mean "no framework". | L17 `screaming-architecture` | ✅ |
+| 13.2 | **Packaging strategies** | `packaging-strategies` | Concept | By layer, by feature, ports and adapters, by component (Simon Brown's chapter in the book); the modular monolith. | L19 `organizing-modules-and-boundaries` | ✅ |
+| 13.3 | **Enforcing the Dependency Rule** | `enforcing-the-dependency-rule` | How-to | Making an illegal import fail: package exports, separate packages in a workspace, and a dependency check in CI. | L19 `organizing-modules-and-boundaries` | ✅ |
 
 ### 14. Boundaries
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 30 written.
+**41 lessons**, 33 written.

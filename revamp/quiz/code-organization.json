@@ -1,0 +1,136 @@
+[
+  {
+    "id": "org-01",
+    "topic": "code-organization",
+    "lesson": "screaming-architecture",
+    "type": "single-choice",
+    "prompt": "According to Screaming Architecture (2011), what should a project's structure scream?",
+    "explanation": "Its use cases and purpose (orders, menu, loyalty), not the framework it uses.",
+    "options": [
+      { "id": "a", "text": "The framework it is built with" },
+      { "id": "b", "text": "Its use cases and purpose" },
+      { "id": "c", "text": "The database vendor" },
+      { "id": "d", "text": "The programming language" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "org-02",
+    "topic": "code-organization",
+    "lesson": "screaming-architecture",
+    "type": "single-choice",
+    "prompt": "Folders named controllers/, services/, models/ and repositories/ are an example of…",
+    "explanation": "Package by layer: grouping by technical role, which hides what the system does.",
+    "options": [
+      { "id": "a", "text": "Package by layer" },
+      { "id": "b", "text": "Package by feature" },
+      { "id": "c", "text": "Package by component" },
+      { "id": "d", "text": "A screaming architecture" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "org-03",
+    "topic": "code-organization",
+    "lesson": "screaming-architecture",
+    "type": "single-choice",
+    "prompt": "What does package by feature NOT give you on its own?",
+    "explanation": "Inside a feature folder, the entity and the SQLite gateway sit side by side, and nothing stops the entity importing the gateway. The Dependency Rule still needs protecting.",
+    "options": [
+      { "id": "a", "text": "Protection of the Dependency Rule inside the feature" },
+      { "id": "b", "text": "A structure that shows the system's purpose" },
+      { "id": "c", "text": "Code that changes together kept together" },
+      { "id": "d", "text": "Easier addition of a new feature" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "org-04",
+    "topic": "code-organization",
+    "lesson": "packaging-strategies",
+    "type": "match-pair",
+    "prompt": "Match each packaging strategy to its description.",
+    "explanation": "By layer groups by technical role; by feature groups everything about one feature; ports and adapters separates the inside from adapters; by component hides a feature's storage behind one public interface.",
+    "pairs": [
+      { "left": "Package by layer", "right": "One folder per technical layer" },
+      { "left": "Package by feature", "right": "Everything about one feature in one place" },
+      { "left": "Ports and adapters", "right": "The inside kept apart from the adapters" },
+      { "left": "Package by component", "right": "Logic and storage behind one public interface" }
+    ]
+  },
+  {
+    "id": "org-05",
+    "topic": "code-organization",
+    "lesson": "packaging-strategies",
+    "type": "single-choice",
+    "prompt": "What is a modular monolith?",
+    "explanation": "A system deployed as one unit whose inside is split into well-separated modules with public interfaces and private internals.",
+    "options": [
+      { "id": "a", "text": "A set of microservices sharing one database" },
+      { "id": "b", "text": "One deployable program split inside into well-separated modules" },
+      { "id": "c", "text": "A program with no modules" },
+      { "id": "d", "text": "A monolith rewritten in a new language" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "org-06",
+    "topic": "code-organization",
+    "lesson": "packaging-strategies",
+    "type": "single-choice",
+    "prompt": "Why does Simon Brown warn that all four strategies can collapse into the same thing?",
+    "explanation": "If every class is public, any file can import any other, so the layout is only a suggestion. TypeScript needs package exports or an automated check.",
+    "options": [
+      { "id": "a", "text": "Because folders are slow" },
+      { "id": "b", "text": "Because if everything is public, anything can import anything" },
+      { "id": "c", "text": "Because all four use the same folder names" },
+      { "id": "d", "text": "Because compilers ignore folders" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "org-07",
+    "topic": "code-organization",
+    "lesson": "enforcing-the-dependency-rule",
+    "type": "single-choice",
+    "prompt": "dependency-cruiser reported \"0 modules cruised\" on the café. What was wrong?",
+    "explanation": "It could not read .ts files: the installed TypeScript 7.0.2 was outside the versions dependency-cruiser 18.9.0 supports. Installing typescript@5.9 fixed it.",
+    "options": [
+      { "id": "a", "text": "The café had no imports" },
+      { "id": "b", "text": "It could not read .ts files with the installed TypeScript version" },
+      { "id": "c", "text": "The rule was too strict" },
+      { "id": "d", "text": "Node 24 is not supported" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "org-08",
+    "topic": "code-organization",
+    "lesson": "enforcing-the-dependency-rule",
+    "type": "single-choice",
+    "prompt": "Why does the rule need `tsPreCompilationDeps: true`?",
+    "explanation": "By default dependency-cruiser looks at the code after compilation, which removes type-only and unused imports, so `import type` from an adapter would slip through.",
+    "options": [
+      { "id": "a", "text": "To make the check faster" },
+      { "id": "b", "text": "So type-only and unused imports are counted too" },
+      { "id": "c", "text": "To check JavaScript files" },
+      { "id": "d", "text": "To compile the project before testing" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "org-09",
+    "topic": "code-organization",
+    "lesson": "enforcing-the-dependency-rule",
+    "type": "multiple-choice",
+    "prompt": "What does a package's `exports` field do in an npm workspace? Select all that apply.",
+    "explanation": "It hides files not listed (deep imports fail with ERR_PACKAGE_PATH_NOT_EXPORTED). It does not stop one workspace package importing another, because npm links them all into node_modules.",
+    "options": [
+      { "id": "a", "text": "Hides files that are not listed" },
+      { "id": "b", "text": "Makes deep imports fail with ERR_PACKAGE_PATH_NOT_EXPORTED" },
+      { "id": "c", "text": "Stops the package importing other workspace packages" },
+      { "id": "d", "text": "Enforces the direction of dependencies" }
+    ],
+    "answer": ["a", "b"]
+  }
+]

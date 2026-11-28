@@ -176,6 +176,12 @@
     "definedIn": "clean-architecture"
   },
   {
+    "term": "dependency-cruiser",
+    "aliases": [],
+    "definition": "An open-source tool that reads a project's imports and fails when they break rules you write.",
+    "definedIn": "enforcing-the-dependency-rule"
+  },
+  {
     "term": "detail",
     "aliases": [
       "details"
@@ -435,6 +441,14 @@
     "definedIn": "test-doubles-and-test-pyramid"
   },
   {
+    "term": "modular monolith",
+    "aliases": [
+      "monolith"
+    ],
+    "definition": "A system deployed as one unit whose inside is split into well-separated modules with public interfaces and private internals.",
+    "definedIn": "packaging-strategies"
+  },
+  {
     "term": "module",
     "aliases": [
       "modules"
@@ -472,6 +486,32 @@
     ],
     "definition": "The interface a use case reports its results through, such as PlaceOrderOutput; declared in the use-case layer and implemented by a presenter.",
     "definedIn": "input-and-output-ports"
+  },
+  {
+    "term": "package by component",
+    "aliases": [],
+    "definition": "Simon Brown's strategy: a feature's logic and storage in one package behind a single public interface, with the web layer apart.",
+    "definedIn": "packaging-strategies"
+  },
+  {
+    "term": "package by feature",
+    "aliases": [],
+    "definition": "Grouping all the code for one feature, from web to storage, in one place.",
+    "definedIn": "screaming-architecture"
+  },
+  {
+    "term": "package by layer",
+    "aliases": [],
+    "definition": "Grouping code into one folder per technical role, such as controllers, services and repositories.",
+    "definedIn": "screaming-architecture"
+  },
+  {
+    "term": "package exports",
+    "aliases": [
+      "exports field"
+    ],
+    "definition": "The exports field in package.json, which hides every file of a package that is not listed.",
+    "definedIn": "enforcing-the-dependency-rule"
   },
   {
     "term": "port",
@@ -528,6 +568,12 @@
     ],
     "definition": "A domain model whose objects hold data together with the rules about it, so the rules cannot be skipped.",
     "definedIn": "rich-and-anemic-models"
+  },
+  {
+    "term": "screaming architecture",
+    "aliases": [],
+    "definition": "A structure whose top-level folders show what the system does (its use cases), not which framework it uses (Robert C. Martin, 2011).",
+    "definedIn": "screaming-architecture"
   },
   {
     "term": "Single Responsibility Principle",
