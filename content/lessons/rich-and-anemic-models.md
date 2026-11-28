@@ -3,7 +3,7 @@ slug: rich-and-anemic-models
 title: "Rich and anemic domain models"
 topic: entities
 kind: concept
-summary: "Objects that only hold data force every caller to repeat the rules, and one caller forgets. Where business rules should live, and how this relates to Domain-Driven Design."
+summary: "Objects that only hold data force every caller to repeat the rules, and one caller forgets. Where business rules belong, and how DDD fits in."
 goal: "Recognise an anemic domain model and move rules into the entities so no caller can skip them."
 requires: [value-objects]
 tags: [domain-model, anemic, entities, ddd]
