@@ -24,10 +24,10 @@ lesson gives the use case proper ports on both sides, so every outcome is report
 
 > **Key idea:** the **input port** is how you call a use case; the **output port** is how it answers.
 
-| Port | Declared by | Implemented by | In the café |
-|---|---|---|---|
-| Input port | The use case | The interactor | `PlaceOrderUseCase` |
-| Output port | The use case | A presenter (lesson 9.2) | `PlaceOrderOutput` |
+- **Input port** (`PlaceOrderUseCase` in the café): declared by the use case, implemented by the
+  interactor.
+- **Output port** (`PlaceOrderOutput`): declared by the use case, implemented by a presenter
+  (lesson 9.2).
 
 Both are declared in the use-case layer, next to the use case. Controllers depend on the input port;
 presenters implement the output port; the dependencies of both point inwards. The `Menu` and

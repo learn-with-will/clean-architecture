@@ -26,13 +26,16 @@ Gerard Meszaros introduced the general term **test double** (after a stunt doubl
 names for its five kinds. Martin Fowler's articles made them widely known. Here they are, with the
 café's examples:
 
-| Kind | What it does | In the café |
-|---|---|---|
-| **Dummy** | Is passed in but never used, only to fill a parameter | An output `{ placed() {}, rejected() {} }` in a test that only checks storage |
-| **Stub** | Gives fixed answers to calls | A menu whose `findItem()` always returns a sold-out scone |
-| **Spy** | Is a stub that also records how it was called | `SpyPlaceOrderOutput` from lesson 11.1 |
-| **Mock** | Is set up with expectations beforehand and fails if they are not met | Usually made with a library |
-| **Fake** | Really works, but with a shortcut unfit for production | `InMemoryOrders`: a real repository, kept in a `Map` |
+- **Dummy:** passed in but never used, only to fill a parameter. Café example: an output
+  `{ placed() {}, rejected() {} }` in a test that only checks storage.
+- **Stub:** gives fixed answers to calls. Example: a menu whose `findItem()` always returns a
+  sold-out scone.
+- **Spy:** a stub that also records how it was called. Example: `SpyPlaceOrderOutput` from lesson
+  11.1.
+- **Mock:** set up with expectations beforehand, and fails if they are not met. Usually made with a
+  library.
+- **Fake:** really works, but with a shortcut unfit for production. Example: `InMemoryOrders`, a real
+  repository kept in a `Map`.
 
 Clean Architecture makes all five easy, because every port is a small interface you can implement in
 a few lines.
@@ -88,11 +91,11 @@ expect *before* the code runs. The test also uses a **fake** (`InMemoryOrders`) 
 The **test pyramid** became widely known through Mike Cohn's book *Succeeding with Agile* (2009). Its
 shape says how many tests of each size to write. Mapped onto the café:
 
-| Level | What it tests | Café tests | Time each |
-|---|---|---|---|
-| Top: end to end | The whole system through a real adapter | One test through the real web server | about 49 ms |
-| Middle: adapters | One adapter against the real technology | The SQLite round trip (lesson 9.3) | about 2 ms |
-| Bottom: rules | Entities and use cases, with doubles | Order and use-case tests | about 1 ms |
+| Level | Café tests | Time each |
+|---|---|---|
+| Top: end to end | One test through the real web server | about 49 ms |
+| Middle: adapters | The SQLite round trip (lesson 9.3) | about 2 ms |
+| Bottom: rules | Entity and use-case tests, with doubles | about 1 ms |
 
 The times are from one run of the café's tests on this course's machine; yours will differ, but the
 ratio is typical. Here is the one end-to-end test, which starts the real server on a free port:
