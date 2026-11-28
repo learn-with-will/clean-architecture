@@ -1911,5 +1911,247 @@
       }
     ],
     "answer": "a"
+  },
+  {
+    "id": "adapt-01",
+    "topic": "interface-adapters",
+    "lesson": "controllers",
+    "type": "ordering",
+    "prompt": "Put a controller's job in order.",
+    "explanation": "Read the outside input, check its shape and build the request model, then call the input port with a presenter.",
+    "items": [
+      {
+        "id": "call",
+        "text": "Call the use case's input port with a presenter"
+      },
+      {
+        "id": "read",
+        "text": "Read the input in the outside format (JSON, text)"
+      },
+      {
+        "id": "build",
+        "text": "Check its shape and build the request model"
+      }
+    ],
+    "answer": [
+      "read",
+      "build",
+      "call"
+    ]
+  },
+  {
+    "id": "adapt-02",
+    "topic": "interface-adapters",
+    "lesson": "controllers",
+    "type": "single-choice",
+    "prompt": "Which check belongs in the web controller rather than in the use case?",
+    "explanation": "The controller checks the shape of the input, such as whether quantity is a whole number. Availability is a use-case question.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether quantity is a whole number of at least 1"
+      },
+      {
+        "id": "b",
+        "text": "Whether the scone is sold out"
+      },
+      {
+        "id": "c",
+        "text": "Whether the order can still be cancelled"
+      },
+      {
+        "id": "d",
+        "text": "How to add up the total"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "adapt-03",
+    "topic": "interface-adapters",
+    "lesson": "controllers",
+    "type": "single-choice",
+    "prompt": "The web JSON {customer, items} and the terminal line \"Mai latte:2 croissant\" both reach PlaceOrder as what?",
+    "explanation": "Each controller translates its own input into the same request model, PlaceOrderInput.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The same PlaceOrderInput request model"
+      },
+      {
+        "id": "b",
+        "text": "The raw JSON and the raw text"
+      },
+      {
+        "id": "c",
+        "text": "An Order entity"
+      },
+      {
+        "id": "d",
+        "text": "An HTTP request object"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "adapt-04",
+    "topic": "interface-adapters",
+    "lesson": "presenters-and-view-models",
+    "type": "match-pair",
+    "prompt": "Match each term to an example from the café.",
+    "explanation": "The response model holds facts (totalCents: 1200); the view model holds what to show ({status: 201, total: \"$12.00\"}); the presenter builds one from the other.",
+    "pairs": [
+      {
+        "left": "Response model",
+        "right": "{ totalCents: 1200 }"
+      },
+      {
+        "left": "View model",
+        "right": "{ status: 201, body: { total: \"$12.00\" } }"
+      },
+      {
+        "left": "Presenter",
+        "right": "JsonPlaceOrderPresenter"
+      }
+    ]
+  },
+  {
+    "id": "adapt-05",
+    "topic": "interface-adapters",
+    "lesson": "presenters-and-view-models",
+    "type": "single-choice",
+    "prompt": "In the Humble Object split, which part is the humble object in the café's web adapter?",
+    "explanation": "The lines in web-server.ts that copy the view model to the response (writeHead, end) make no decisions; the presenter makes them all.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The lines in web-server.ts that write the view model to the response"
+      },
+      {
+        "id": "b",
+        "text": "JsonPlaceOrderPresenter"
+      },
+      {
+        "id": "c",
+        "text": "The PlaceOrder use case"
+      },
+      {
+        "id": "d",
+        "text": "The Order entity"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "adapt-06",
+    "topic": "interface-adapters",
+    "lesson": "presenters-and-view-models",
+    "type": "multiple-choice",
+    "prompt": "Which decisions belong in a presenter? Select all that apply.",
+    "explanation": "Status codes, wording and money formatting are presentation. Whether an item is sold out is decided by the use case.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Which HTTP status a rejection gets"
+      },
+      {
+        "id": "b",
+        "text": "The sentence the customer reads"
+      },
+      {
+        "id": "c",
+        "text": "Showing cents as \"$12.00\""
+      },
+      {
+        "id": "d",
+        "text": "Whether the scone is sold out"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "adapt-07",
+    "topic": "interface-adapters",
+    "lesson": "gateways-and-repositories",
+    "type": "single-choice",
+    "prompt": "Where does the mapping between `unit_price_cents` rows and `Money` objects happen?",
+    "explanation": "Only in the gateway (SqliteOrders). It is the one place that knows both the table layout and the entity.",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the SqliteOrders gateway"
+      },
+      {
+        "id": "b",
+        "text": "In the PlaceOrder use case"
+      },
+      {
+        "id": "c",
+        "text": "In the Order entity"
+      },
+      {
+        "id": "d",
+        "text": "In the web controller"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "adapt-08",
+    "topic": "interface-adapters",
+    "lesson": "gateways-and-repositories",
+    "type": "single-choice",
+    "prompt": "Why does SqliteOrders.save() use BEGIN and COMMIT?",
+    "explanation": "An order spans two tables. A transaction makes sure either every row is written or none is, so no half-saved order remains.",
+    "options": [
+      {
+        "id": "a",
+        "text": "To make queries faster"
+      },
+      {
+        "id": "b",
+        "text": "So that either every row of the order is saved or none is"
+      },
+      {
+        "id": "c",
+        "text": "Because node:sqlite requires it for every insert"
+      },
+      {
+        "id": "d",
+        "text": "To lock out other gateways"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "adapt-09",
+    "topic": "interface-adapters",
+    "lesson": "gateways-and-repositories",
+    "type": "single-choice",
+    "prompt": "Why does a gateway use Order.restore() instead of setting the status itself?",
+    "explanation": "The status is private, and restore() still goes through the constructor, so a stored order is checked by the same rules as a new one.",
+    "options": [
+      {
+        "id": "a",
+        "text": "restore() is faster"
+      },
+      {
+        "id": "b",
+        "text": "The status is private, and restore() still runs the entity's checks"
+      },
+      {
+        "id": "c",
+        "text": "SQLite cannot store statuses"
+      },
+      {
+        "id": "d",
+        "text": "The use case requires it"
+      }
+    ],
+    "answer": "b"
   }
 ]

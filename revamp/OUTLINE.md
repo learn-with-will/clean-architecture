@@ -92,9 +92,9 @@ _The translators between the core and the outside world: controllers, presenters
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 9.1 | **Controllers** | `controllers` | How-to | Turning a web request (node:http) and a counter-terminal command into the same request model; keeping controllers thin. | L8 `interface-adapters-and-frameworks` | ⬜ |
-| 9.2 | **Presenters and view models** | `presenters-and-view-models` | How-to | Response model → view model; the Humble Object pattern; a JSON presenter and a printed-receipt presenter for one use case. | L15 `presenters-and-the-ui` | ⬜ |
-| 9.3 | **Gateways and repositories** | `gateways-and-repositories` | How-to | OrderRepository owned by the use case; an in-memory and a SQLite version; mapping rows to entities inside the gateway; swapping the database without touching the use case. | L14 `gateways-and-persistence` | ⬜ |
+| 9.1 | **Controllers** | `controllers` | How-to | Turning a web request (node:http) and a counter-terminal command into the same request model; keeping controllers thin. | L8 `interface-adapters-and-frameworks` | ✅ |
+| 9.2 | **Presenters and view models** | `presenters-and-view-models` | How-to | Response model → view model; the Humble Object pattern; a JSON presenter and a printed-receipt presenter for one use case. | L15 `presenters-and-the-ui` | ✅ |
+| 9.3 | **Gateways and repositories** | `gateways-and-repositories` | How-to | OrderRepository owned by the use case; an in-memory and a SQLite version; mapping rows to entities inside the gateway; swapping the database without touching the use case. | L14 `gateways-and-persistence` | ✅ |
 
 ### 10. The composition root
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 20 written.
+**41 lessons**, 23 written.

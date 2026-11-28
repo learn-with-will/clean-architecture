@@ -1,0 +1,9 @@
+[
+  {"term": "controller", "aliases": ["controllers"], "definition": "A driving adapter that reads outside input, checks its shape, builds the request model and calls a use case's input port.", "definedIn": "controllers"},
+  {"term": "presenter", "aliases": ["presenters"], "definition": "An adapter that implements a use case's output port and turns the response model into a view model.", "definedIn": "presenters-and-view-models"},
+  {"term": "view model", "aliases": ["view models"], "definition": "Data ready to be shown on one screen or device, already formatted, such as an HTTP status and body or receipt text.", "definedIn": "presenters-and-view-models"},
+  {"term": "Humble Object", "aliases": ["humble object"], "definition": "A pattern (Gerard Meszaros) that splits hard-to-test code into a testable part with all the logic and a humble part that only touches the device.", "definedIn": "presenters-and-view-models"},
+  {"term": "gateway", "aliases": ["gateways", "database gateway"], "definition": "A driven adapter that implements a port the use case declared, using one storage technology.", "definedIn": "gateways-and-repositories"},
+  {"term": "repository", "aliases": ["repositories"], "definition": "A port that looks like a collection of entities (find, save) and hides where they are stored.", "definedIn": "gateways-and-repositories"},
+  {"term": "transaction", "aliases": ["transactions"], "definition": "A group of database changes that are saved together or not at all.", "definedIn": "gateways-and-repositories"}
+]
