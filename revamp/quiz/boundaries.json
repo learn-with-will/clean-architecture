@@ -1,0 +1,129 @@
+[
+  {
+    "id": "bound-01",
+    "topic": "boundaries",
+    "lesson": "boundary-strength",
+    "type": "ordering",
+    "prompt": "Order these kinds of boundary from weakest to strongest.",
+    "explanation": "Source code (one program), deployment unit (separate package, same process), local process (separate program, same machine), service (over a network).",
+    "items": [
+      { "id": "service", "text": "Service over a network" },
+      { "id": "source", "text": "Source code: folders and interfaces" },
+      { "id": "process", "text": "Local process on the same machine" },
+      { "id": "deploy", "text": "Deployment unit such as a package" }
+    ],
+    "answer": ["source", "deploy", "process", "service"]
+  },
+  {
+    "id": "bound-02",
+    "topic": "boundaries",
+    "lesson": "boundary-strength",
+    "type": "single-choice",
+    "prompt": "Measured on the café, how did placing an order through HTTP on localhost compare with a direct function call?",
+    "explanation": "About 2 µs as a function call versus about 2.3 ms through HTTP on the same machine: over a thousand times slower, before any real network.",
+    "options": [
+      { "id": "a", "text": "About the same" },
+      { "id": "b", "text": "About twice as slow" },
+      { "id": "c", "text": "Over a thousand times slower" },
+      { "id": "d", "text": "Faster, because of caching" }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "bound-03",
+    "topic": "boundaries",
+    "lesson": "boundary-strength",
+    "type": "single-choice",
+    "prompt": "Which mode of decoupling does Martin suggest starting with?",
+    "explanation": "The source level: one program separated by interfaces and imports. Move to stronger modes only when a real need appears.",
+    "options": [
+      { "id": "a", "text": "Source level" },
+      { "id": "b", "text": "Deployment level" },
+      { "id": "c", "text": "Service level" },
+      { "id": "d", "text": "Thread level" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "bound-04",
+    "topic": "boundaries",
+    "lesson": "partial-boundaries",
+    "type": "match-pair",
+    "prompt": "Match each partial boundary to its café example.",
+    "explanation": "Skip the last step: ports and folders but one program (the café today). One-sided: KitchenDisplay (Strategy). Facade: CafeOrders in front of the use cases.",
+    "pairs": [
+      { "left": "Skip the last step", "right": "Ports and folders, shipped as one program" },
+      { "left": "One-sided boundary", "right": "KitchenDisplay implemented by the printer" },
+      { "left": "Facade", "right": "CafeOrders in front of the use cases" }
+    ]
+  },
+  {
+    "id": "bound-05",
+    "topic": "boundaries",
+    "lesson": "partial-boundaries",
+    "type": "single-choice",
+    "prompt": "What does a facade NOT do?",
+    "explanation": "A facade simplifies calls, but it depends on every class behind it, so it does not invert any dependency.",
+    "options": [
+      { "id": "a", "text": "Give clients one simple entry point" },
+      { "id": "b", "text": "Invert the direction of dependencies" },
+      { "id": "c", "text": "Pass calls on to the classes behind it" },
+      { "id": "d", "text": "Hide which use case class handles a call" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "bound-06",
+    "topic": "boundaries",
+    "lesson": "partial-boundaries",
+    "type": "single-choice",
+    "prompt": "Why can partial boundaries be worth it?",
+    "explanation": "They keep the option of a full boundary open at a fraction of the cost: if the need comes, most of the work is done; if not, little was spent.",
+    "options": [
+      { "id": "a", "text": "They are always faster at run time" },
+      { "id": "b", "text": "They keep the option of a full boundary open at a small cost" },
+      { "id": "c", "text": "They remove the need for tests" },
+      { "id": "d", "text": "They are required by the Dependency Rule" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "bound-07",
+    "topic": "boundaries",
+    "lesson": "services",
+    "type": "fill-blank",
+    "prompt": "Martin (2014): \"Micro-services are a ____ option, not an architecture.\"",
+    "explanation": "Deployment: services are a way of deploying parts of a system; the architecture is in its boundaries and dependencies.",
+    "answer": ["deployment"]
+  },
+  {
+    "id": "bound-08",
+    "topic": "boundaries",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "The orders service adds a notes field to the order JSON, and the kitchen service must change. Which fallacy does this show?",
+    "explanation": "The decoupling fallacy: services still share data, and both sides depend on its shape.",
+    "options": [
+      { "id": "a", "text": "The decoupling fallacy" },
+      { "id": "b", "text": "The Liskov fallacy" },
+      { "id": "c", "text": "The facade fallacy" },
+      { "id": "d", "text": "None; services are fully independent" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "bound-09",
+    "topic": "boundaries",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "Gift boxes need changes in the orders, kitchen and delivery services. What is the lesson's suggested fix?",
+    "explanation": "Design for extension (Open-Closed) inside each service, with components and ports, so a new kind of item plugs in instead of editing everything.",
+    "options": [
+      { "id": "a", "text": "Merge all services into one database" },
+      { "id": "b", "text": "Design for extension inside each service with components and ports" },
+      { "id": "c", "text": "Add a new service for every feature" },
+      { "id": "d", "text": "Forbid new features" }
+    ],
+    "answer": "b"
+  }
+]

@@ -182,6 +182,14 @@
     "definedIn": "enforcing-the-dependency-rule"
   },
   {
+    "term": "deployment unit",
+    "aliases": [
+      "deployment units"
+    ],
+    "definition": "A separately built and versioned part, such as a package or library, that still runs inside one program.",
+    "definedIn": "boundary-strength"
+  },
+  {
     "term": "detail",
     "aliases": [
       "details"
@@ -244,6 +252,12 @@
     ],
     "definition": "The innermost layer: business rules that are true for the whole business, such as an order and its total.",
     "definedIn": "clean-architecture"
+  },
+  {
+    "term": "facade",
+    "aliases": [],
+    "definition": "A single class that passes each call on to the right class behind it, giving clients one simple entry point.",
+    "definedIn": "partial-boundaries"
   },
   {
     "term": "fake",
@@ -391,6 +405,12 @@
     "definedIn": "dependency-injection-and-ioc"
   },
   {
+    "term": "kitty problem",
+    "aliases": [],
+    "definition": "Martin's example of a new feature that cuts across every service, forcing all of them to change together.",
+    "definedIn": "services"
+  },
+  {
     "term": "level",
     "aliases": [],
     "definition": "How far code is from the system's inputs and outputs; the further away, the higher the level.",
@@ -439,6 +459,12 @@
     ],
     "definition": "A test double set up with expectations before the code runs, which fails if they are not met.",
     "definedIn": "test-doubles-and-test-pyramid"
+  },
+  {
+    "term": "modes of decoupling",
+    "aliases": [],
+    "definition": "Martin's three levels at which parts can be separated: source level, deployment level and service level.",
+    "definedIn": "boundary-strength"
   },
   {
     "term": "modular monolith",
@@ -514,6 +540,14 @@
     "definedIn": "enforcing-the-dependency-rule"
   },
   {
+    "term": "partial boundary",
+    "aliases": [
+      "partial boundaries"
+    ],
+    "definition": "A cheaper form of boundary that prepares for separation: skipping the last step, a one-sided boundary, or a facade.",
+    "definedIn": "partial-boundaries"
+  },
+  {
     "term": "port",
     "aliases": [
       "ports"
@@ -574,6 +608,15 @@
     "aliases": [],
     "definition": "A structure whose top-level folders show what the system does (its use cases), not which framework it uses (Robert C. Martin, 2011).",
     "definedIn": "screaming-architecture"
+  },
+  {
+    "term": "service",
+    "aliases": [
+      "services",
+      "microservices"
+    ],
+    "definition": "A part of a system that runs on its own and is reached over a network; a deployment option, not an architecture.",
+    "definedIn": "services"
   },
   {
     "term": "Single Responsibility Principle",

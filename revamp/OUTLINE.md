@@ -144,9 +144,9 @@ _How strong a boundary should be, cheaper partial boundaries, and what services 
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 14.1 | **Boundary strength** | `boundary-strength` | Concept | From folders to packages to processes to services: what each kind of boundary costs and buys. | L19 `organizing-modules-and-boundaries`, L21 `microservices-and-boundaries` | ⬜ |
-| 14.2 | **Partial boundaries** | `partial-boundaries` | Concept | When a full boundary costs too much: skip the last step, a one-sided boundary, a facade; boundaries as options you take later. | L20 `partial-and-evolving-boundaries` | ⬜ |
-| 14.3 | **Services** | `services` | Concept | A service boundary is a deployment decision, not an architecture; the "services decouple everything" fallacy; Clean Architecture inside each service. | L21 `microservices-and-boundaries` | ⬜ |
+| 14.1 | **Boundary strength** | `boundary-strength` | Concept | From folders to packages to processes to services: what each kind of boundary costs and buys. | L19 `organizing-modules-and-boundaries`, L21 `microservices-and-boundaries` | ✅ |
+| 14.2 | **Partial boundaries** | `partial-boundaries` | Concept | When a full boundary costs too much: skip the last step, a one-sided boundary, a facade; boundaries as options you take later. | L20 `partial-and-evolving-boundaries` | ✅ |
+| 14.3 | **Services** | `services` | Concept | A service boundary is a deployment decision, not an architecture; the "services decouple everything" fallacy; Clean Architecture inside each service. | L21 `microservices-and-boundaries` | ✅ |
 
 ### 15. Details
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 33 written.
+**41 lessons**, 36 written.
