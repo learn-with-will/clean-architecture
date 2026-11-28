@@ -14,6 +14,33 @@
     "definedIn": "clean-architecture"
   },
   {
+    "term": "cohesion",
+    "aliases": [
+      "high cohesion",
+      "low cohesion"
+    ],
+    "definition": "How well the things inside one module belong together and change for the same reasons.",
+    "definedIn": "coupling-and-cohesion"
+  },
+  {
+    "term": "coupling",
+    "aliases": [
+      "tight coupling",
+      "loose coupling"
+    ],
+    "definition": "How much one module must know about another; the tighter the coupling, the more often they must change together.",
+    "definedIn": "coupling-and-cohesion"
+  },
+  {
+    "term": "dependency",
+    "aliases": [
+      "dependencies",
+      "depends on"
+    ],
+    "definition": "Module A depends on module B when A's code names something from B, usually through an import; if B changes what A uses, A breaks.",
+    "definedIn": "dependencies"
+  },
+  {
     "term": "Dependency Rule",
     "aliases": [
       "the Dependency Rule"
@@ -38,10 +65,34 @@
     "definedIn": "clean-architecture"
   },
   {
+    "term": "incoming dependency",
+    "aliases": [
+      "incoming dependencies"
+    ],
+    "definition": "A dependency that another module has on this one: an arrow pointing at it.",
+    "definedIn": "dependencies"
+  },
+  {
+    "term": "module",
+    "aliases": [
+      "modules"
+    ],
+    "definition": "In this course, one file of code with its own imports and exports.",
+    "definedIn": "dependencies"
+  },
+  {
     "term": "Onion architecture",
     "aliases": [],
     "definition": "Jeffrey Palermo's design (2008): layers like an onion with the domain model in the centre.",
     "definedIn": "clean-architecture"
+  },
+  {
+    "term": "outgoing dependency",
+    "aliases": [
+      "outgoing dependencies"
+    ],
+    "definition": "A dependency this module has on another one: an arrow leaving it.",
+    "definedIn": "dependencies"
   },
   {
     "term": "software architecture",
@@ -58,5 +109,19 @@
     ],
     "definition": "One file naming another: an import, a class name or a type written in the code.",
     "definedIn": "clean-architecture"
+  },
+  {
+    "term": "stable",
+    "aliases": [],
+    "definition": "Describes a module that many others depend on, which makes it hard to change.",
+    "definedIn": "dependencies"
+  },
+  {
+    "term": "volatile",
+    "aliases": [
+      "unstable"
+    ],
+    "definition": "Describes a module that is easy to change and changes often, typically one with many outgoing and few incoming dependencies.",
+    "definedIn": "dependencies"
   }
 ]

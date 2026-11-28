@@ -223,5 +223,232 @@
       }
     ],
     "answer": "a"
+  },
+  {
+    "id": "deps-01",
+    "topic": "dependencies",
+    "lesson": "dependencies",
+    "type": "single-choice",
+    "prompt": "When does module A depend on module B?",
+    "explanation": "A depends on B when A's code names something from B, usually through an import. If B changes what A uses, A breaks.",
+    "options": [
+      {
+        "id": "a",
+        "text": "When A and B are in the same folder"
+      },
+      {
+        "id": "b",
+        "text": "When A's code names something from B, for example through an import"
+      },
+      {
+        "id": "c",
+        "text": "When B was written after A"
+      },
+      {
+        "id": "d",
+        "text": "When both use the same database"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "deps-02",
+    "topic": "dependencies",
+    "lesson": "dependencies",
+    "type": "single-choice",
+    "prompt": "In the café's split code, menu.ts is imported by totals.ts and server.ts and imports nothing. Which statement is true?",
+    "explanation": "Two modules depend on menu.ts, so it has many incoming dependencies: it is stable, meaning expensive to change, not that it never changes.",
+    "options": [
+      {
+        "id": "a",
+        "text": "menu.ts is stable: changing its shape can break two other modules"
+      },
+      {
+        "id": "b",
+        "text": "menu.ts is volatile: nothing depends on it"
+      },
+      {
+        "id": "c",
+        "text": "menu.ts has three outgoing dependencies"
+      },
+      {
+        "id": "d",
+        "text": "menu.ts can be renamed freely"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "deps-03",
+    "topic": "dependencies",
+    "lesson": "dependencies",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "explanation": "Outgoing dependencies are the ones a module has; incoming dependencies are the ones other modules have on it. Many incoming arrows make a module stable (hard to change).",
+    "pairs": [
+      {
+        "left": "Outgoing dependency",
+        "right": "A module this module imports"
+      },
+      {
+        "left": "Incoming dependency",
+        "right": "A module that imports this module"
+      },
+      {
+        "left": "Stable module",
+        "right": "Hard to change because many modules depend on it"
+      }
+    ]
+  },
+  {
+    "id": "deps-04",
+    "topic": "dependencies",
+    "lesson": "dependencies",
+    "type": "single-choice",
+    "prompt": "Someone adds `import { saveOrder } from './db.ts'` to totals.ts. What is the main problem?",
+    "explanation": "The café's rules now depend on the database tool: the arrow points from the rules to a detail, the direction the Dependency Rule forbids.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It adds one more line to the file"
+      },
+      {
+        "id": "b",
+        "text": "The arrow now points from the café's rules to the database tool"
+      },
+      {
+        "id": "c",
+        "text": "TypeScript cannot import from db.ts"
+      },
+      {
+        "id": "d",
+        "text": "server.ts can no longer import totals.ts"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "deps-05",
+    "topic": "dependencies",
+    "lesson": "dependencies",
+    "type": "fill-blank",
+    "prompt": "server.ts imports totals.ts, which imports menu.ts. A change to menu.ts can therefore reach ____.ts through the chain.",
+    "explanation": "Dependencies travel along chains: server.ts depends on menu.ts indirectly through totals.ts.",
+    "answer": [
+      "server",
+      "server.ts"
+    ]
+  },
+  {
+    "id": "deps-06",
+    "topic": "dependencies",
+    "lesson": "coupling-and-cohesion",
+    "type": "single-choice",
+    "prompt": "receipt.ts runs `SELECT customer, total_cents FROM orders` itself. What does that show?",
+    "explanation": "The receipt knows the database file, table and columns, so a storage change breaks it: tight coupling.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tight coupling to how orders are stored"
+      },
+      {
+        "id": "b",
+        "text": "High cohesion"
+      },
+      {
+        "id": "c",
+        "text": "Loose coupling, because it has only one import"
+      },
+      {
+        "id": "d",
+        "text": "Nothing; SQL in every module is normal"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "deps-07",
+    "topic": "dependencies",
+    "lesson": "coupling-and-cohesion",
+    "type": "multiple-choice",
+    "prompt": "Which are signs of tight coupling? Select all that apply.",
+    "explanation": "Knowing another module's storage, sharing changeable global data and having to call another module's steps in a fixed order all make modules change together.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Writing SQL against another module's table"
+      },
+      {
+        "id": "b",
+        "text": "Two modules editing one shared object at run time"
+      },
+      {
+        "id": "c",
+        "text": "Having to call open(), load() and close() in that exact order"
+      },
+      {
+        "id": "d",
+        "text": "Calling one small function that returns plain data"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "deps-08",
+    "topic": "dependencies",
+    "lesson": "coupling-and-cohesion",
+    "type": "single-choice",
+    "prompt": "What does high cohesion mean for a module?",
+    "explanation": "High cohesion means everything inside the module serves one purpose and changes for the same reasons.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It has many imports"
+      },
+      {
+        "id": "b",
+        "text": "Everything in it serves one purpose and changes for the same reasons"
+      },
+      {
+        "id": "c",
+        "text": "It is imported by many modules"
+      },
+      {
+        "id": "d",
+        "text": "It is very short"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "deps-09",
+    "topic": "dependencies",
+    "lesson": "coupling-and-cohesion",
+    "type": "single-choice",
+    "prompt": "Which combination do good designs aim for?",
+    "explanation": "Loose coupling between modules and high cohesion inside each one keep changes inside one module.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tight coupling and high cohesion"
+      },
+      {
+        "id": "b",
+        "text": "Loose coupling and high cohesion"
+      },
+      {
+        "id": "c",
+        "text": "Loose coupling and low cohesion"
+      },
+      {
+        "id": "d",
+        "text": "As few files as possible"
+      }
+    ],
+    "answer": "b"
   }
 ]

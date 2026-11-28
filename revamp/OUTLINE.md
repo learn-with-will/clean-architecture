@@ -21,8 +21,8 @@ _What a dependency is, which way it points, and how tangled code becomes hard to
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 2.1 | **Dependencies** | `dependencies` | Concept | What a dependency is (an import, a name mentioned); drawing arrows; incoming and outgoing; stable vs. likely-to-change modules; why direction matters most. | L3 `coupling-cohesion-and-dependencies` | ⬜ |
-| 2.2 | **Coupling and cohesion** | `coupling-and-cohesion` | Concept | Tight vs. loose coupling, high vs. low cohesion, shown on the café script. | L3 `coupling-cohesion-and-dependencies` | ⬜ |
+| 2.1 | **Dependencies** | `dependencies` | Concept | What a dependency is (an import, a name mentioned); drawing arrows; incoming and outgoing; stable vs. likely-to-change modules; why direction matters most. | L3 `coupling-cohesion-and-dependencies` | ✅ |
+| 2.2 | **Coupling and cohesion** | `coupling-and-cohesion` | Concept | Tight vs. loose coupling, high vs. low cohesion, shown on the café script. | L3 `coupling-cohesion-and-dependencies` | ✅ |
 
 ### 3. SOLID principles
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 4 written.
+**41 lessons**, 6 written.
