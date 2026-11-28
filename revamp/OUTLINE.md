@@ -30,9 +30,9 @@ _Five design principles for classes and modules that Clean Architecture builds o
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 3.1 | **The Single Responsibility Principle** | `single-responsibility-principle` | Concept | "One reason to change" = one group of people who ask for changes; the "do one thing" misreading. | L4 `solid-principles-overview` | ⬜ |
-| 3.2 | **The Open-Closed Principle** | `open-closed-principle` | Concept | Adding behaviour without editing working code; protecting important code from changes in less important code. | L4 `solid-principles-overview` | ⬜ |
-| 3.3 | **Liskov substitution and interface segregation** | `liskov-and-interface-segregation` | Concept | Subtypes that keep their promises; small interfaces so code doesn't depend on what it doesn't use. | L4 `solid-principles-overview` | ⬜ |
+| 3.1 | **The Single Responsibility Principle** | `single-responsibility-principle` | Concept | "One reason to change" = one group of people who ask for changes; the "do one thing" misreading. | L4 `solid-principles-overview` | ✅ |
+| 3.2 | **The Open-Closed Principle** | `open-closed-principle` | Concept | Adding behaviour without editing working code; protecting important code from changes in less important code. | L4 `solid-principles-overview` | ✅ |
+| 3.3 | **Liskov substitution and interface segregation** | `liskov-and-interface-segregation` | Concept | Subtypes that keep their promises; small interfaces so code doesn't depend on what it doesn't use. | L4 `solid-principles-overview` | ✅ |
 
 ### 4. Dependency inversion
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 6 written.
+**41 lessons**, 9 written.

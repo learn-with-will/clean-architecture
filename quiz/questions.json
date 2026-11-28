@@ -450,5 +450,267 @@
       }
     ],
     "answer": "b"
+  },
+  {
+    "id": "solid-01",
+    "topic": "solid",
+    "lesson": "single-responsibility-principle",
+    "type": "single-choice",
+    "prompt": "In Clean Architecture, how does Robert C. Martin phrase the Single Responsibility Principle?",
+    "explanation": "A module should be responsible to one, and only one, actor: one group of people who would ask for it to change.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every function should do exactly one thing"
+      },
+      {
+        "id": "b",
+        "text": "A module should be responsible to one, and only one, actor"
+      },
+      {
+        "id": "c",
+        "text": "A class should have at most one method"
+      },
+      {
+        "id": "d",
+        "text": "Each file should import only one module"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "solid-02",
+    "topic": "solid",
+    "lesson": "single-responsibility-principle",
+    "type": "single-choice",
+    "prompt": "OrderRecord has kitchenTicket(), vatCents() and save(). Why does it break SRP?",
+    "explanation": "The three methods serve three actors (kitchen, accountant, whoever runs the database), so one actor's change can break another's feature.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It has more than two methods"
+      },
+      {
+        "id": "b",
+        "text": "It serves three different groups of people who ask for changes"
+      },
+      {
+        "id": "c",
+        "text": "It uses TypeScript classes"
+      },
+      {
+        "id": "d",
+        "text": "Its methods return different types"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "solid-03",
+    "topic": "solid",
+    "lesson": "single-responsibility-principle",
+    "type": "match-pair",
+    "prompt": "Match each SOLID letter to its principle.",
+    "explanation": "S: Single Responsibility, O: Open-Closed, L: Liskov Substitution, I: Interface Segregation, D: Dependency Inversion.",
+    "pairs": [
+      {
+        "left": "S",
+        "right": "Single Responsibility"
+      },
+      {
+        "left": "O",
+        "right": "Open-Closed"
+      },
+      {
+        "left": "L",
+        "right": "Liskov Substitution"
+      },
+      {
+        "left": "I",
+        "right": "Interface Segregation"
+      },
+      {
+        "left": "D",
+        "right": "Dependency Inversion"
+      }
+    ]
+  },
+  {
+    "id": "solid-04",
+    "topic": "solid",
+    "lesson": "open-closed-principle",
+    "type": "single-choice",
+    "prompt": "Who coined the Open-Closed Principle, and where?",
+    "explanation": "Bertrand Meyer, in Object-Oriented Software Construction (1988). Martin later restated it in terms of interfaces.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bertrand Meyer, Object-Oriented Software Construction (1988)"
+      },
+      {
+        "id": "b",
+        "text": "Barbara Liskov, in a 1987 keynote"
+      },
+      {
+        "id": "c",
+        "text": "Martin Fowler, in a 2004 article"
+      },
+      {
+        "id": "d",
+        "text": "Alistair Cockburn, in 2005"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "solid-05",
+    "topic": "solid",
+    "lesson": "open-closed-principle",
+    "type": "single-choice",
+    "prompt": "After the refactoring in lesson 3.2, how is an SMS receipt format added?",
+    "explanation": "A new class implementing ReceiptFormat is added in its own file; receipt.ts is not edited.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a new case to the switch in receipt.ts"
+      },
+      {
+        "id": "b",
+        "text": "Add a new class that implements ReceiptFormat, without editing receipt.ts"
+      },
+      {
+        "id": "c",
+        "text": "Copy receipt.ts and change the copy"
+      },
+      {
+        "id": "d",
+        "text": "Add an instanceof check in receipt.ts"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "solid-06",
+    "topic": "solid",
+    "lesson": "open-closed-principle",
+    "type": "single-choice",
+    "prompt": "Where should the ReceiptFormat interface live?",
+    "explanation": "Next to receipt.ts, the code that uses it, so the formats import the stable part and not the other way round.",
+    "options": [
+      {
+        "id": "a",
+        "text": "In each format's file"
+      },
+      {
+        "id": "b",
+        "text": "With receipt.ts, the code that uses it"
+      },
+      {
+        "id": "c",
+        "text": "In a global utils.ts"
+      },
+      {
+        "id": "d",
+        "text": "It does not matter"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "solid-07",
+    "topic": "solid",
+    "lesson": "liskov-and-interface-segregation",
+    "type": "single-choice",
+    "prompt": "GiftCard implements PaymentMethod but its refund() always throws. Which principle does it break?",
+    "explanation": "It has the right shape but breaks the interface's promise, so callers can no longer use any PaymentMethod safely: a Liskov substitution violation.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Liskov substitution"
+      },
+      {
+        "id": "b",
+        "text": "Open-closed"
+      },
+      {
+        "id": "c",
+        "text": "Single responsibility"
+      },
+      {
+        "id": "d",
+        "text": "None; it compiles"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "solid-08",
+    "topic": "solid",
+    "lesson": "liskov-and-interface-segregation",
+    "type": "multiple-choice",
+    "prompt": "Which are signs of a Liskov substitution problem? Select all that apply.",
+    "explanation": "Throwing \"not supported\", refusing input the interface allows, and callers checking instanceof all show an implementation that does not keep the promise.",
+    "options": [
+      {
+        "id": "a",
+        "text": "An implementation throws \"not supported\" from an interface method"
+      },
+      {
+        "id": "b",
+        "text": "Callers check `instanceof` to treat one implementation specially"
+      },
+      {
+        "id": "c",
+        "text": "An implementation refuses input the interface allows"
+      },
+      {
+        "id": "d",
+        "text": "Two implementations store data differently but behave the same"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "solid-09",
+    "topic": "solid",
+    "lesson": "liskov-and-interface-segregation",
+    "type": "single-choice",
+    "prompt": "The receipt only calls find(), but takes a five-method OrderStore. What does interface segregation suggest?",
+    "explanation": "Declare a small OrderFinder interface next to the receipt, so it depends only on the method it uses.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add more methods to OrderStore"
+      },
+      {
+        "id": "b",
+        "text": "Declare a small interface with just find() next to the receipt code"
+      },
+      {
+        "id": "c",
+        "text": "Make the receipt import the database class directly"
+      },
+      {
+        "id": "d",
+        "text": "Remove find() from OrderStore"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "solid-10",
+    "topic": "solid",
+    "lesson": "liskov-and-interface-segregation",
+    "type": "fill-blank",
+    "prompt": "TypeScript checks interfaces by ____, which is why a type can match an interface and still break its promises.",
+    "explanation": "TypeScript compares shapes (structure). Liskov substitution is about behaviour, which the type checker cannot see.",
+    "answer": [
+      "shape",
+      "structure"
+    ]
   }
 ]

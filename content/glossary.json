@@ -1,5 +1,13 @@
 [
   {
+    "term": "actor",
+    "aliases": [
+      "actors"
+    ],
+    "definition": "A group of people who would ask for a module to change for the same reasons, such as the kitchen or the accountant.",
+    "definedIn": "single-responsibility-principle"
+  },
+  {
     "term": "business rule",
     "aliases": [
       "business rules"
@@ -73,6 +81,32 @@
     "definedIn": "dependencies"
   },
   {
+    "term": "interface",
+    "aliases": [
+      "interfaces"
+    ],
+    "definition": "A list of methods and their types with no code behind them; classes or objects implement it.",
+    "definedIn": "open-closed-principle"
+  },
+  {
+    "term": "Interface Segregation Principle",
+    "aliases": [
+      "ISP",
+      "interface segregation"
+    ],
+    "definition": "No code should be forced to depend on methods it does not use; prefer small interfaces shaped by each caller.",
+    "definedIn": "liskov-and-interface-segregation"
+  },
+  {
+    "term": "Liskov Substitution Principle",
+    "aliases": [
+      "LSP",
+      "Liskov substitution"
+    ],
+    "definition": "Every implementation of a type must keep its promises, so code that works with the type works with any implementation (Barbara Liskov, 1987).",
+    "definedIn": "liskov-and-interface-segregation"
+  },
+  {
     "term": "module",
     "aliases": [
       "modules"
@@ -87,6 +121,14 @@
     "definedIn": "clean-architecture"
   },
   {
+    "term": "Open-Closed Principle",
+    "aliases": [
+      "OCP"
+    ],
+    "definition": "A module should be open for extension but closed for modification: new behaviour arrives as new code, not as edits to working code (Bertrand Meyer, 1988).",
+    "definedIn": "open-closed-principle"
+  },
+  {
     "term": "outgoing dependency",
     "aliases": [
       "outgoing dependencies"
@@ -95,12 +137,26 @@
     "definedIn": "dependencies"
   },
   {
+    "term": "Single Responsibility Principle",
+    "aliases": [
+      "SRP"
+    ],
+    "definition": "A module should be responsible to one, and only one, actor: one group of people who would ask for it to change.",
+    "definedIn": "single-responsibility-principle"
+  },
+  {
     "term": "software architecture",
     "aliases": [
       "architecture"
     ],
     "definition": "The way a system is divided into parts and the way those parts may talk to and depend on each other: the decisions that are expensive to change later.",
     "definedIn": "software-architecture"
+  },
+  {
+    "term": "SOLID",
+    "aliases": [],
+    "definition": "Five design principles for arranging code into modules: Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation and Dependency Inversion.",
+    "definedIn": "single-responsibility-principle"
   },
   {
     "term": "source-code dependency",
