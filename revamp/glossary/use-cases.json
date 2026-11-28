@@ -1,0 +1,7 @@
+[
+  {"term": "application-specific business rules", "aliases": ["application rules"], "definition": "Rules that exist because of this application, such as the steps for placing an order; they live in the use cases.", "definedIn": "use-cases"},
+  {"term": "interactor", "aliases": ["interactors", "use-case interactor"], "definition": "An object that carries out one use case: it takes plain input, works with entities through interfaces it declares, and reports plain output.", "definedIn": "use-case-interactors"},
+  {"term": "request model", "aliases": ["request models"], "definition": "The plain data that goes into a use case, such as PlaceOrderInput.", "definedIn": "request-and-response-models"},
+  {"term": "response model", "aliases": ["response models"], "definition": "The plain data that comes out of a use case, such as PlaceOrderResult; never an entity.", "definedIn": "request-and-response-models"},
+  {"term": "accidental duplication", "aliases": [], "definition": "Code or data that looks the same today but changes for different reasons, so it should stay separate.", "definedIn": "request-and-response-models"}
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "uc-01",
+    "topic": "use-cases",
+    "lesson": "use-cases",
+    "type": "single-choice",
+    "prompt": "What does Martin call the rules in the use-case layer?",
+    "explanation": "Application-specific business rules: rules that exist because of this application, not because of the business itself.",
+    "options": [
+      { "id": "a", "text": "Enterprise business rules" },
+      { "id": "b", "text": "Application-specific business rules" },
+      { "id": "c", "text": "Presentation rules" },
+      { "id": "d", "text": "Database rules" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "uc-02",
+    "topic": "use-cases",
+    "lesson": "use-cases",
+    "type": "match-pair",
+    "prompt": "Match each café rule to the layer it belongs in.",
+    "explanation": "\"Cancel only before preparing\" is always true (entity). \"Look up each item on today's menu first\" is this app's workflow (use case). \"Show totals with a dollar sign\" is about display (interface adapter).",
+    "pairs": [
+      { "left": "Cancel only before the kitchen starts", "right": "Entity" },
+      { "left": "Look up each item on today's menu first", "right": "Use case" },
+      { "left": "Show totals with a dollar sign", "right": "Interface adapter" }
+    ]
+  },
+  {
+    "id": "uc-03",
+    "topic": "use-cases",
+    "lesson": "use-cases",
+    "type": "multiple-choice",
+    "prompt": "Which may a use case know about? Select all that apply.",
+    "explanation": "A use case may use entities, interfaces it declares itself, and plain data. It may not know SQL, HTTP or HTML.",
+    "options": [
+      { "id": "a", "text": "The Order entity" },
+      { "id": "b", "text": "An interface it declares for saving orders" },
+      { "id": "c", "text": "The SQL table layout" },
+      { "id": "d", "text": "The HTTP request object" }
+    ],
+    "answer": ["a", "b"]
+  },
+  {
+    "id": "uc-04",
+    "topic": "use-cases",
+    "lesson": "use-cases",
+    "type": "single-choice",
+    "prompt": "In \"cancel an order\", who decides whether the order may still be cancelled?",
+    "explanation": "The Order entity owns that rule (canBeCancelled()). The use case only decides the order of the steps.",
+    "options": [
+      { "id": "a", "text": "The Order entity" },
+      { "id": "b", "text": "The use case, by checking the status field" },
+      { "id": "c", "text": "The database" },
+      { "id": "d", "text": "The web page" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "uc-05",
+    "topic": "use-cases",
+    "lesson": "use-case-interactors",
+    "type": "ordering",
+    "prompt": "Put the four steps of the PlaceOrder interactor in order.",
+    "explanation": "Load what the rules need, let the entity decide, save the result, report back with plain data.",
+    "items": [
+      { "id": "save", "text": "Save the order" },
+      { "id": "load", "text": "Look up each item on the menu" },
+      { "id": "report", "text": "Return the order id and total" },
+      { "id": "decide", "text": "Create the Order, which checks its rules" }
+    ],
+    "answer": ["load", "decide", "save", "report"]
+  },
+  {
+    "id": "uc-06",
+    "topic": "use-cases",
+    "lesson": "use-case-interactors",
+    "type": "single-choice",
+    "prompt": "How does the PlaceOrder interactor reach the menu and the order store?",
+    "explanation": "Through two interfaces it declares itself (Menu and OrderRepository), received in its constructor. It imports no concrete database class.",
+    "options": [
+      { "id": "a", "text": "It imports the SQLite classes directly" },
+      { "id": "b", "text": "Through interfaces it declares, passed into its constructor" },
+      { "id": "c", "text": "Through global variables" },
+      { "id": "d", "text": "The web controller does it for the interactor" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "uc-07",
+    "topic": "use-cases",
+    "lesson": "use-case-interactors",
+    "type": "single-choice",
+    "prompt": "Why can't the café's lesson code write `constructor(private menu: Menu)`?",
+    "explanation": "That shorthand (a parameter property) is not supported when Node runs .ts files directly; it fails with ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX. Fields are declared and assigned explicitly instead.",
+    "options": [
+      { "id": "a", "text": "TypeScript does not allow it" },
+      { "id": "b", "text": "Node's built-in type stripping does not support parameter properties" },
+      { "id": "c", "text": "It breaks the Dependency Rule" },
+      { "id": "d", "text": "It makes the field public" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "uc-08",
+    "topic": "use-cases",
+    "lesson": "request-and-response-models",
+    "type": "multiple-choice",
+    "prompt": "What goes wrong when PlaceOrder returns the Order entity and the web code turns it into JSON? Select all that apply.",
+    "explanation": "JSON.stringify exposes the private _status field, leaves out the total (a method), and any outer code holding the Order can call cancel() directly.",
+    "options": [
+      { "id": "a", "text": "The private field _status appears in the API" },
+      { "id": "b", "text": "The total is missing, because total() is a method" },
+      { "id": "c", "text": "Outer code can call cancel() and bypass the use cases" },
+      { "id": "d", "text": "The order is saved twice" }
+    ],
+    "answer": ["a", "b", "c"]
+  },
+  {
+    "id": "uc-09",
+    "topic": "use-cases",
+    "lesson": "request-and-response-models",
+    "type": "single-choice",
+    "prompt": "Why does PlaceOrderResult contain totalCents: 1200 instead of total: \"$12.00\"?",
+    "explanation": "Formatting belongs to the presenters. The response model gives the raw fact, and each outer adapter formats it its own way.",
+    "options": [
+      { "id": "a", "text": "Strings are slower than numbers" },
+      { "id": "b", "text": "Each presenter formats the fact its own way; formatting is not the use case's job" },
+      { "id": "c", "text": "JSON cannot contain dollar signs" },
+      { "id": "d", "text": "The database stores cents" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "uc-10",
+    "topic": "use-cases",
+    "lesson": "request-and-response-models",
+    "type": "fill-blank",
+    "prompt": "Types that look alike today but change for different reasons are what Martin calls ____ duplication.",
+    "explanation": "Accidental duplication: keeping such types separate lets each change on its own.",
+    "answer": ["accidental", "false"]
+  }
+]
