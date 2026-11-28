@@ -1,0 +1,135 @@
+[
+  {
+    "id": "test-01",
+    "topic": "testing",
+    "lesson": "testing-through-the-boundary",
+    "type": "single-choice",
+    "prompt": "Where does lesson 11.1 test the café's rules?",
+    "explanation": "At the use case's boundary: the test calls the input port and checks what a spy output received, with in-memory gateways on the driven side.",
+    "options": [
+      { "id": "a", "text": "Through the website, with real HTTP requests" },
+      { "id": "b", "text": "At the use case's ports, with a spy output and in-memory gateways" },
+      { "id": "c", "text": "By reading the SQLite file after each request" },
+      { "id": "d", "text": "Only by hand, at the counter" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "test-02",
+    "topic": "testing",
+    "lesson": "testing-through-the-boundary",
+    "type": "single-choice",
+    "prompt": "Which assertion is the more stable one for a sold-out scone?",
+    "explanation": "The reason code is a fact the use case owns. The sentence belongs to the presenter and may be reworded at any time.",
+    "options": [
+      { "id": "a", "text": "rejections equals [{ reason: 'sold-out', itemName: 'Scone' }]" },
+      { "id": "b", "text": "The body equals \"Sorry, Scone is sold out today.\"" },
+      { "id": "c", "text": "The HTTP status is 422" },
+      { "id": "d", "text": "The log contains the word scone" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "test-03",
+    "topic": "testing",
+    "lesson": "testing-through-the-boundary",
+    "type": "single-choice",
+    "prompt": "According to lesson 11.1, what is testability in Clean Architecture?",
+    "explanation": "A result: code whose rules do not depend on details is easy to test without adding anything for testing.",
+    "options": [
+      { "id": "a", "text": "The main goal of the architecture" },
+      { "id": "b", "text": "A result of keeping rules independent of details" },
+      { "id": "c", "text": "Something only a DI container provides" },
+      { "id": "d", "text": "Impossible without a mocking library" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "test-04",
+    "topic": "testing",
+    "lesson": "test-doubles-and-test-pyramid",
+    "type": "match-pair",
+    "prompt": "Match each test double to its café example.",
+    "explanation": "A stub gives fixed answers (the sold-out menu), a spy records calls (SpyPlaceOrderOutput), a fake really works with a shortcut (InMemoryOrders), a dummy only fills a parameter.",
+    "pairs": [
+      { "left": "Stub", "right": "A menu that always returns a sold-out scone" },
+      { "left": "Spy", "right": "SpyPlaceOrderOutput" },
+      { "left": "Fake", "right": "InMemoryOrders" },
+      { "left": "Dummy", "right": "An output that is passed in but never checked" }
+    ]
+  },
+  {
+    "id": "test-05",
+    "topic": "testing",
+    "lesson": "test-doubles-and-test-pyramid",
+    "type": "single-choice",
+    "prompt": "node:test's mock.fn() records calls that the test checks afterwards. In Meszaros' vocabulary, that is closest to a…",
+    "explanation": "A spy: it records how it was called and is checked afterwards. A strict mock is given expectations before the code runs.",
+    "options": [
+      { "id": "a", "text": "Spy" },
+      { "id": "b", "text": "Fake" },
+      { "id": "c", "text": "Dummy" },
+      { "id": "d", "text": "Stub" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "test-06",
+    "topic": "testing",
+    "lesson": "test-doubles-and-test-pyramid",
+    "type": "ordering",
+    "prompt": "Order the café's test levels from the most tests to the fewest.",
+    "explanation": "Many rule tests (entities and use cases), some adapter tests (SQLite round trip), very few end-to-end tests (through the web server).",
+    "items": [
+      { "id": "e2e", "text": "End to end through the web server" },
+      { "id": "rules", "text": "Entity and use-case tests" },
+      { "id": "adapter", "text": "Adapter tests such as the SQLite round trip" }
+    ],
+    "answer": ["rules", "adapter", "e2e"]
+  },
+  {
+    "id": "test-07",
+    "topic": "testing",
+    "lesson": "test-doubles-and-test-pyramid",
+    "type": "single-choice",
+    "prompt": "What is the fragile test problem?",
+    "explanation": "Tests that go through the UI or know internal structure break in large numbers after harmless changes, so teams become afraid to change code.",
+    "options": [
+      { "id": "a", "text": "Tests that fail randomly because of slow networks only" },
+      { "id": "b", "text": "Many tests breaking after harmless changes because they depend on details" },
+      { "id": "c", "text": "Tests that are too fast to trust" },
+      { "id": "d", "text": "Tests that cannot run on Windows" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "test-08",
+    "topic": "testing",
+    "lesson": "project-cafe-order-system",
+    "type": "single-choice",
+    "prompt": "How does CancelOrder decide whether an order may be cancelled?",
+    "explanation": "It asks the entity, order.canBeCancelled(), instead of checking the status itself, so the rule lives in one place.",
+    "options": [
+      { "id": "a", "text": "It checks order.status === 'placed' itself" },
+      { "id": "b", "text": "It asks the entity with order.canBeCancelled()" },
+      { "id": "c", "text": "It asks the web controller" },
+      { "id": "d", "text": "It runs a SQL query" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "test-09",
+    "topic": "testing",
+    "lesson": "project-cafe-order-system",
+    "type": "single-choice",
+    "prompt": "In the traced request, which file turns 450 cents into \"$4.50\"?",
+    "explanation": "The presenter (json-presenters.ts) does all formatting; the use case reports cents.",
+    "options": [
+      { "id": "a", "text": "json-presenters.ts" },
+      { "id": "b", "text": "place-order.ts" },
+      { "id": "c", "text": "order.ts" },
+      { "id": "d", "text": "sqlite-orders.ts" }
+    ],
+    "answer": "a"
+  }
+]

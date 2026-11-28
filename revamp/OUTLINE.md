@@ -111,9 +111,9 @@ _Fast tests through the use case's boundary, and the whole order system put toge
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 11.1 | **Testing through the boundary** | `testing-through-the-boundary` | How-to | Testing PlaceOrder with an in-memory gateway and a spy presenter, using node:test; testability as a result, not the goal. | L16 `testing-across-boundaries` | ⬜ |
-| 11.2 | **Test doubles and the test pyramid** | `test-doubles-and-test-pyramid` | Concept | Dummy, stub, spy, mock, fake; many fast tests in the middle, few slow ones at the edges; the fragile-test problem. | L16 `testing-across-boundaries` | ⬜ |
-| 11.3 | **Project: the café order system** | `project-cafe-order-system` | Project | Put Track 2 together: place and cancel an order, web API and counter terminal, SQLite, tests; trace one request through every file. | L24 `capstone-end-to-end` | ⬜ |
+| 11.1 | **Testing through the boundary** | `testing-through-the-boundary` | How-to | Testing PlaceOrder with an in-memory gateway and a spy presenter, using node:test; testability as a result, not the goal. | L16 `testing-across-boundaries` | ✅ |
+| 11.2 | **Test doubles and the test pyramid** | `test-doubles-and-test-pyramid` | Concept | Dummy, stub, spy, mock, fake; many fast tests in the middle, few slow ones at the edges; the fragile-test problem. | L16 `testing-across-boundaries` | ✅ |
+| 11.3 | **Project: the café order system** | `project-cafe-order-system` | Project | Put Track 2 together: place and cancel an order, web API and counter terminal, SQLite, tests; trace one request through every file. | L24 `capstone-end-to-end` | ✅ |
 
 ## Track: Architecture at scale (advanced)
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 25 written.
+**41 lessons**, 28 written.

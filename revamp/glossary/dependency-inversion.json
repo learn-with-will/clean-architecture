@@ -6,5 +6,5 @@
   {"term": "low-level module", "aliases": ["low-level modules", "mechanism"], "definition": "Code that holds mechanism, such as how a ticket reaches a printer.", "definedIn": "dependency-inversion-principle"},
   {"term": "dependency injection", "aliases": ["DI", "constructor injection"], "definition": "A technique where an object receives its collaborators from outside, usually through its constructor, instead of creating them (name from Martin Fowler, 2004).", "definedIn": "dependency-injection-and-ioc"},
   {"term": "inversion of control", "aliases": ["IoC", "Hollywood Principle"], "definition": "A general pattern where a framework calls your code instead of your code calling it: \"Don't call us, we'll call you.\"", "definedIn": "dependency-injection-and-ioc"},
-  {"term": "fake", "aliases": ["fakes"], "definition": "A small stand-in object used in tests in place of a real collaborator such as a printer or database.", "definedIn": "dependency-injection-and-ioc"}
+  {"term": "fake", "aliases": ["fakes"], "definition": "A test double that really works but takes a shortcut that makes it unfit for production, such as InMemoryOrders.", "definedIn": "dependency-injection-and-ioc"}
 ]

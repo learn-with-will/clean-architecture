@@ -1,0 +1,9 @@
+[
+  {"term": "spy", "aliases": ["spies"], "definition": "A test double that records how it was called so the test can check it afterwards, such as SpyPlaceOrderOutput.", "definedIn": "testing-through-the-boundary"},
+  {"term": "test double", "aliases": ["test doubles"], "definition": "Any object that stands in for a real one during a test (Gerard Meszaros); the five kinds are dummy, stub, spy, mock and fake.", "definedIn": "test-doubles-and-test-pyramid"},
+  {"term": "stub", "aliases": ["stubs"], "definition": "A test double that gives fixed answers to calls.", "definedIn": "test-doubles-and-test-pyramid"},
+  {"term": "mock", "aliases": ["mocks"], "definition": "A test double set up with expectations before the code runs, which fails if they are not met.", "definedIn": "test-doubles-and-test-pyramid"},
+  {"term": "dummy", "aliases": [], "definition": "A test double that is passed in only to fill a parameter and is never used.", "definedIn": "test-doubles-and-test-pyramid"},
+  {"term": "test pyramid", "aliases": [], "definition": "The guideline, popularised by Mike Cohn (2009), to write many small fast tests, fewer middle-sized ones and very few end-to-end tests.", "definedIn": "test-doubles-and-test-pyramid"},
+  {"term": "fragile test problem", "aliases": ["fragile tests"], "definition": "Many tests breaking after harmless changes because they depend on the UI or internal structure.", "definedIn": "test-doubles-and-test-pyramid"}
+]
