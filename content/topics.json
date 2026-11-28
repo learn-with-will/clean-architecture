@@ -1,0 +1,187 @@
+[
+  {
+    "id": "software-architecture",
+    "title": "Software architecture",
+    "blurb": "What architecture is, why the cost of change matters, and the big picture of Clean Architecture.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "software-architecture",
+      "clean-architecture"
+    ]
+  },
+  {
+    "id": "dependencies",
+    "title": "Dependencies",
+    "blurb": "What a dependency is, which way it points, and how tangled code becomes hard to change.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "dependencies",
+      "coupling-and-cohesion"
+    ]
+  },
+  {
+    "id": "solid",
+    "title": "SOLID principles",
+    "blurb": "Five design principles for classes and modules that Clean Architecture builds on.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "single-responsibility-principle",
+      "open-closed-principle",
+      "liskov-and-interface-segregation"
+    ]
+  },
+  {
+    "id": "dependency-inversion",
+    "title": "Dependency inversion",
+    "blurb": "Making important code depend on an interface instead of on the details it uses.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "dependency-inversion-principle",
+      "dependency-injection-and-ioc"
+    ]
+  },
+  {
+    "id": "dependency-rule",
+    "title": "The Dependency Rule",
+    "blurb": "The one rule that defines Clean Architecture, and how control can flow outward while code points inward.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "dependency-rule",
+      "flow-of-control",
+      "tangled-dependencies"
+    ]
+  },
+  {
+    "id": "entities",
+    "title": "Entities",
+    "blurb": "The business rules at the centre: objects that would exist even without the app.",
+    "order": 6,
+    "track": "layers",
+    "lessons": [
+      "entities",
+      "value-objects",
+      "rich-and-anemic-models"
+    ]
+  },
+  {
+    "id": "use-cases",
+    "title": "Use cases",
+    "blurb": "What the application does with the entities, written as one class per job.",
+    "order": 7,
+    "track": "layers",
+    "lessons": [
+      "use-cases",
+      "use-case-interactors",
+      "request-and-response-models"
+    ]
+  },
+  {
+    "id": "ports",
+    "title": "Ports and boundaries",
+    "blurb": "The interfaces at the edge of the core, and how a request crosses them.",
+    "order": 8,
+    "track": "layers",
+    "lessons": [
+      "ports-and-adapters",
+      "input-and-output-ports"
+    ]
+  },
+  {
+    "id": "interface-adapters",
+    "title": "Interface adapters",
+    "blurb": "The translators between the core and the outside world: controllers, presenters and gateways.",
+    "order": 9,
+    "track": "layers",
+    "lessons": [
+      "controllers",
+      "presenters-and-view-models",
+      "gateways-and-repositories"
+    ]
+  },
+  {
+    "id": "composition-root",
+    "title": "The composition root",
+    "blurb": "The one place that creates the concrete classes and plugs them together.",
+    "order": 10,
+    "track": "layers",
+    "lessons": [
+      "main-component",
+      "di-containers"
+    ]
+  },
+  {
+    "id": "testing",
+    "title": "Testing",
+    "blurb": "Fast tests through the use case's boundary, and the whole order system put together.",
+    "order": 11,
+    "track": "layers",
+    "lessons": [
+      "testing-through-the-boundary",
+      "test-doubles-and-test-pyramid",
+      "project-cafe-order-system"
+    ]
+  },
+  {
+    "id": "components",
+    "title": "Components",
+    "blurb": "Which classes belong in one component, and how components may depend on each other.",
+    "order": 12,
+    "track": "at-scale",
+    "lessons": [
+      "component-cohesion",
+      "component-coupling"
+    ]
+  },
+  {
+    "id": "code-organization",
+    "title": "Code organization",
+    "blurb": "Folders and packages that show what the system does, and checks that keep the rule from breaking.",
+    "order": 13,
+    "track": "at-scale",
+    "lessons": [
+      "screaming-architecture",
+      "packaging-strategies",
+      "enforcing-the-dependency-rule"
+    ]
+  },
+  {
+    "id": "boundaries",
+    "title": "Boundaries",
+    "blurb": "How strong a boundary should be, cheaper partial boundaries, and what services really change.",
+    "order": 14,
+    "track": "at-scale",
+    "lessons": [
+      "boundary-strength",
+      "partial-boundaries",
+      "services"
+    ]
+  },
+  {
+    "id": "details",
+    "title": "Details",
+    "blurb": "Frameworks, databases and the web as tools at the edge, not the centre of the design.",
+    "order": 15,
+    "track": "at-scale",
+    "lessons": [
+      "frameworks-as-details",
+      "database-and-web-as-details"
+    ]
+  },
+  {
+    "id": "trade-offs",
+    "title": "Trade-offs",
+    "blurb": "What Clean Architecture costs, when not to use all of it, and a final feature end to end.",
+    "order": 16,
+    "track": "at-scale",
+    "lessons": [
+      "cost-of-clean-architecture",
+      "choosing-how-much-architecture",
+      "project-new-feature"
+    ]
+  }
+]

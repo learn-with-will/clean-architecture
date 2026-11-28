@@ -1,0 +1,213 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "what-is-clean-architecture",
+    "title": "What Is Clean Architecture?",
+    "lessons": [
+      "clean-architecture",
+      "dependency-rule"
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "slug": "why-architecture-matters",
+    "title": "Why Architecture Matters",
+    "lessons": [
+      "software-architecture"
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "slug": "coupling-cohesion-and-dependencies",
+    "title": "Coupling, Cohesion, and Dependencies",
+    "lessons": [
+      "dependencies",
+      "coupling-and-cohesion"
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "slug": "solid-principles-overview",
+    "title": "The SOLID Principles",
+    "lessons": [
+      "single-responsibility-principle",
+      "open-closed-principle",
+      "liskov-and-interface-segregation"
+    ]
+  },
+  {
+    "id": "lesson-05",
+    "slug": "dependency-inversion-principle",
+    "title": "The Dependency Inversion Principle",
+    "lessons": [
+      "dependency-inversion-principle",
+      "dependency-injection-and-ioc"
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "slug": "the-dependency-rule",
+    "title": "The Dependency Rule",
+    "lessons": [
+      "dependency-rule",
+      "flow-of-control"
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "slug": "entities-and-use-cases",
+    "title": "Entities and Use Cases",
+    "lessons": [
+      "entities",
+      "use-cases"
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "slug": "interface-adapters-and-frameworks",
+    "title": "Interface Adapters and Frameworks",
+    "lessons": [
+      "controllers",
+      "main-component"
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "slug": "ports-and-adapters-hexagonal",
+    "title": "Ports and Adapters (Hexagonal)",
+    "lessons": [
+      "ports-and-adapters"
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "slug": "crossing-boundaries",
+    "title": "Crossing Boundaries",
+    "lessons": [
+      "request-and-response-models",
+      "input-and-output-ports"
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "slug": "use-case-interactors",
+    "title": "Use-Case Interactors",
+    "lessons": [
+      "use-case-interactors"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "slug": "entities-and-domain-model",
+    "title": "Entities and the Domain Model",
+    "lessons": [
+      "value-objects",
+      "rich-and-anemic-models"
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "slug": "dependency-injection-and-wiring",
+    "title": "Dependency Injection and Wiring",
+    "lessons": [
+      "main-component",
+      "di-containers"
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "slug": "gateways-and-persistence",
+    "title": "Gateways and Persistence",
+    "lessons": [
+      "gateways-and-repositories"
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "slug": "presenters-and-the-ui",
+    "title": "Presenters and the UI",
+    "lessons": [
+      "presenters-and-view-models"
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "slug": "testing-across-boundaries",
+    "title": "Testing Across Boundaries",
+    "lessons": [
+      "testing-through-the-boundary",
+      "test-doubles-and-test-pyramid"
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "slug": "screaming-architecture",
+    "title": "Screaming Architecture",
+    "lessons": [
+      "screaming-architecture"
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "slug": "component-principles",
+    "title": "Component Cohesion and Coupling",
+    "lessons": [
+      "component-cohesion",
+      "component-coupling"
+    ]
+  },
+  {
+    "id": "lesson-19",
+    "slug": "organizing-modules-and-boundaries",
+    "title": "Organizing Modules and Boundaries",
+    "lessons": [
+      "packaging-strategies",
+      "enforcing-the-dependency-rule",
+      "boundary-strength"
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "slug": "partial-and-evolving-boundaries",
+    "title": "Partial and Evolving Boundaries",
+    "lessons": [
+      "partial-boundaries"
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "slug": "microservices-and-boundaries",
+    "title": "Services and Boundaries",
+    "lessons": [
+      "boundary-strength",
+      "services"
+    ]
+  },
+  {
+    "id": "lesson-22",
+    "slug": "frameworks-and-details",
+    "title": "Frameworks and Databases as Details",
+    "lessons": [
+      "frameworks-as-details",
+      "database-and-web-as-details"
+    ]
+  },
+  {
+    "id": "lesson-23",
+    "slug": "pitfalls-and-tradeoffs",
+    "title": "Pitfalls and Trade-offs",
+    "lessons": [
+      "cost-of-clean-architecture",
+      "choosing-how-much-architecture"
+    ]
+  },
+  {
+    "id": "lesson-24",
+    "slug": "capstone-end-to-end",
+    "title": "Capstone: A System End to End",
+    "lessons": [
+      "project-cafe-order-system",
+      "project-new-feature"
+    ]
+  }
+]

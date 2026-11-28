@@ -1,0 +1,3556 @@
+[
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What is the single non-negotiable rule of Clean Architecture?",
+  "options": [
+   {
+    "id": "a",
+    "text": "There must be exactly four layers"
+   },
+   {
+    "id": "b",
+    "text": "Source-code dependencies must point only inward, toward higher-level policy"
+   },
+   {
+    "id": "c",
+    "text": "You must not use any framework"
+   },
+   {
+    "id": "d",
+    "text": "Every class needs an interface"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The Dependency Rule — source-code dependencies point only inward — is the mandatory core. The number of layers is illustrative, and frameworks/interfaces are means, not the rule.",
+  "oldLesson": "lesson-01"
+ },
+ {
+  "id": "q2",
+  "type": "multiple-choice",
+  "prompt": "According to Clean Architecture, which of these are 'details' the core should be independent of? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "The database"
+   },
+   {
+    "id": "b",
+    "text": "The web/UI"
+   },
+   {
+    "id": "c",
+    "text": "The framework"
+   },
+   {
+    "id": "d",
+    "text": "The business rules themselves"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "The database, UI, and frameworks are volatile details kept at the edge. The business rules are the core value the architecture protects, not a detail.",
+  "oldLesson": "lesson-01"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The rule that source-code dependencies may point only inward is called the ______ Rule.",
+  "answer": [
+   "Dependency",
+   "dependency"
+  ],
+  "explanation": "The Dependency Rule is the defining constraint of Clean Architecture.",
+  "oldLesson": "lesson-01"
+ },
+ {
+  "id": "q4",
+  "type": "ordering",
+  "prompt": "Order the four example layers from innermost (highest-level) to outermost (lowest-level).",
+  "items": [
+   {
+    "id": "entities",
+    "text": "Entities"
+   },
+   {
+    "id": "usecases",
+    "text": "Use Cases"
+   },
+   {
+    "id": "adapters",
+    "text": "Interface Adapters"
+   },
+   {
+    "id": "frameworks",
+    "text": "Frameworks & Drivers"
+   }
+  ],
+  "answer": [
+   "entities",
+   "usecases",
+   "adapters",
+   "frameworks"
+  ],
+  "explanation": "From the core outward: Entities (enterprise rules), Use Cases (application rules), Interface Adapters (controllers/presenters/gateways), then Frameworks & Drivers (the volatile outside).",
+  "oldLesson": "lesson-01"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Match each architecture to the person who created it.",
+  "pairs": [
+   {
+    "left": "Clean Architecture",
+    "right": "Robert C. Martin"
+   },
+   {
+    "left": "Hexagonal / Ports & Adapters",
+    "right": "Alistair Cockburn"
+   },
+   {
+    "left": "Onion Architecture",
+    "right": "Jeffrey Palermo"
+   }
+  ],
+  "explanation": "These three are related but distinct: Clean (Martin), Hexagonal/Ports & Adapters (Cockburn), and Onion (Palermo). Attribute each correctly.",
+  "oldLesson": "lesson-01"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "Does 'independent of frameworks' mean a Clean Architecture app avoids frameworks entirely?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes — frameworks are forbidden"
+   },
+   {
+    "id": "b",
+    "text": "No — you still use frameworks, but keep them at the outer edge as replaceable details"
+   },
+   {
+    "id": "c",
+    "text": "Yes — you must write everything from scratch"
+   },
+   {
+    "id": "d",
+    "text": "No — because frameworks are part of the entities layer"
+   }
+  ],
+  "answer": "b",
+  "explanation": "You still use frameworks; the point is to keep them in the outer ring as replaceable details rather than building your business rules inside them.",
+  "oldLesson": "lesson-01"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "Which cost usually dominates a software system's lifetime?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cost of writing the first version"
+   },
+   {
+    "id": "b",
+    "text": "The cost of change — modifying the system over time"
+   },
+   {
+    "id": "c",
+    "text": "The cost of the programming language license"
+   },
+   {
+    "id": "d",
+    "text": "The cost of naming the project"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Most of a system's cost is paid after it first works, in the repeated cost of change. Good architecture exists to keep that cost low.",
+  "oldLesson": "lesson-02"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "In Martin's framing, structure/architecture is best described as:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Urgent and important"
+   },
+   {
+    "id": "b",
+    "text": "Important but rarely urgent — so it's easy to neglect"
+   },
+   {
+    "id": "c",
+    "text": "Neither important nor urgent"
+   },
+   {
+    "id": "d",
+    "text": "Urgent but not important"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Behavior feels urgent; structure is important but rarely urgent, so teams that always chase the urgent let structure decay.",
+  "oldLesson": "lesson-02"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "Software is called 'soft' because, unlike hardware, it is meant to be easy to ______.",
+  "answer": [
+   "change",
+   "modify"
+  ],
+  "explanation": "The word 'software' contrasts with 'hardware': software should be easy to change, and architecture keeps it that way.",
+  "oldLesson": "lesson-02"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Which are genuine benefits of investing in architecture? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Keeping options open by deferring decisions"
+   },
+   {
+    "id": "b",
+    "text": "Making each change cheaper and more localized"
+   },
+   {
+    "id": "c",
+    "text": "Guaranteeing the first version ships fastest"
+   },
+   {
+    "id": "d",
+    "text": "Reducing the risk of each change"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "Architecture lowers the cost and risk of change and keeps options open. It does NOT guarantee the fastest first version — that often costs a bit more up front.",
+  "oldLesson": "lesson-02"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order these tasks from how urgent stakeholders typically feel them (most urgent first) — the trap that lets structure rot.",
+  "items": [
+   {
+    "id": "bug",
+    "text": "Fix a visible production bug"
+   },
+   {
+    "id": "feature",
+    "text": "Add a requested feature"
+   },
+   {
+    "id": "refactor",
+    "text": "Refactor for better structure"
+   }
+  ],
+  "answer": [
+   "bug",
+   "feature",
+   "refactor"
+  ],
+  "explanation": "Behavior (bugs, features) feels most urgent; structural work feels least urgent — which is exactly why it gets neglected even though it's important.",
+  "oldLesson": "lesson-02"
+ },
+ {
+  "id": "q6",
+  "type": "match-pair",
+  "prompt": "Match each term to its meaning.",
+  "pairs": [
+   {
+    "left": "Behavior",
+    "right": "What the software does right now"
+   },
+   {
+    "left": "Structure",
+    "right": "How cheaply the behavior can be changed"
+   },
+   {
+    "left": "Optionality",
+    "right": "The ability to defer or reverse a decision cheaply"
+   },
+   {
+    "left": "Over-engineering",
+    "right": "Paying architecture's cost with no payoff"
+   }
+  ],
+  "explanation": "Behavior is present value; structure governs the cost of change; optionality is deferring decisions; over-engineering is architecture without benefit.",
+  "oldLesson": "lesson-02"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What is the difference between a source-code dependency and a runtime dependency?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are the same thing"
+   },
+   {
+    "id": "b",
+    "text": "A source-code dependency is what your code imports/mentions at compile time; a runtime dependency is which code calls which at run time"
+   },
+   {
+    "id": "c",
+    "text": "A source-code dependency only exists in compiled languages"
+   },
+   {
+    "id": "d",
+    "text": "A runtime dependency is always the reverse of coupling"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Source-code dependencies (imports) are fixed at compile time; runtime dependencies are actual calls. They often point the same way — but architecture's key trick is making them oppose.",
+  "oldLesson": "lesson-03"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "A module has many INCOMING dependencies (many things depend on it). This makes it:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Volatile — easy to change"
+   },
+   {
+    "id": "b",
+    "text": "Stable — costly to change because much relies on it"
+   },
+   {
+    "id": "c",
+    "text": "Cohesive by definition"
+   },
+   {
+    "id": "d",
+    "text": "Loosely coupled by definition"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Many incoming (afferent) dependencies make a module stable: changing it disrupts everything that depends on it, so you avoid changing it often.",
+  "oldLesson": "lesson-03"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "You want low coupling and ______ cohesion.",
+  "answer": [
+   "high"
+  ],
+  "explanation": "Good design aims for loose coupling (modules don't rely on each other's internals) and high cohesion (a module's parts belong together).",
+  "oldLesson": "lesson-03"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Which are signs of LOOSE coupling? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "A class depends on a small interface rather than a concrete implementation"
+   },
+   {
+    "id": "b",
+    "text": "You can swap a collaborator (e.g., for a test fake) without editing the class"
+   },
+   {
+    "id": "c",
+    "text": "A class constructs its collaborators with `new` and calls their private helpers"
+   },
+   {
+    "id": "d",
+    "text": "A change to a collaborator's internals doesn't break the class"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "Loose coupling means depending on small stable contracts and being able to swap implementations. Constructing concretes and using their internals is tight coupling.",
+  "oldLesson": "lesson-03"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order these from MOST volatile to MOST stable in a healthy dependency chain (dependencies should point from volatile toward stable).",
+  "items": [
+   {
+    "id": "framework",
+    "text": "Web framework / DB driver"
+   },
+   {
+    "id": "adapter",
+    "text": "Interface adapter"
+   },
+   {
+    "id": "usecase",
+    "text": "Use case"
+   },
+   {
+    "id": "entity",
+    "text": "Entity"
+   }
+  ],
+  "answer": [
+   "framework",
+   "adapter",
+   "usecase",
+   "entity"
+  ],
+  "explanation": "Volatile details (frameworks) should depend toward stable policy (entities). Stability increases as you move inward, which is why dependencies point that way.",
+  "oldLesson": "lesson-03"
+ },
+ {
+  "id": "q6",
+  "type": "match-pair",
+  "prompt": "Match each term to its definition.",
+  "pairs": [
+   {
+    "left": "Coupling",
+    "right": "How much one module relies on another's details"
+   },
+   {
+    "left": "Cohesion",
+    "right": "How well the parts inside a module belong together"
+   },
+   {
+    "left": "Afferent coupling",
+    "right": "Incoming dependencies — things that depend on you"
+   },
+   {
+    "left": "Efferent coupling",
+    "right": "Outgoing dependencies — things you depend on"
+   }
+  ],
+  "explanation": "Coupling is between modules; cohesion is within one. Afferent = incoming, efferent = outgoing.",
+  "oldLesson": "lesson-03"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "Which statement of the Single Responsibility Principle (SRP) is correct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A function should do only one thing"
+   },
+   {
+    "id": "b",
+    "text": "A module should have one reason to change — be responsible to one actor"
+   },
+   {
+    "id": "c",
+    "text": "A class should have only one method"
+   },
+   {
+    "id": "d",
+    "text": "A file should contain only one class"
+   }
+  ],
+  "answer": "b",
+  "explanation": "SRP is about having a single reason to change / responsibility to one actor. 'Do one thing' is a common misquote.",
+  "oldLesson": "lesson-04"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "The Liskov Substitution Principle is named after Barbara Liskov and requires that:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Subtypes must be substitutable for their base types without breaking callers"
+   },
+   {
+    "id": "b",
+    "text": "Every class must have a base class"
+   },
+   {
+    "id": "c",
+    "text": "Interfaces must be small"
+   },
+   {
+    "id": "d",
+    "text": "High-level modules depend on abstractions"
+   }
+  ],
+  "answer": "a",
+  "explanation": "LSP (Barbara Liskov) is about substitutability: code using a base type must keep working with any subtype. Small interfaces are ISP; depending on abstractions is DIP.",
+  "oldLesson": "lesson-04"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The Open-Closed Principle says software should be open for extension but ______ for modification.",
+  "answer": [
+   "closed"
+  ],
+  "explanation": "OCP: add new behavior by adding code, not by modifying existing, depended-on code.",
+  "oldLesson": "lesson-04"
+ },
+ {
+  "id": "q4",
+  "type": "match-pair",
+  "prompt": "Match each SOLID letter to its principle.",
+  "pairs": [
+   {
+    "left": "S",
+    "right": "Single Responsibility (one reason to change)"
+   },
+   {
+    "left": "O",
+    "right": "Open-Closed (extend without modifying)"
+   },
+   {
+    "left": "L",
+    "right": "Liskov Substitution (subtypes substitutable)"
+   },
+   {
+    "left": "I",
+    "right": "Interface Segregation (no fat interfaces)"
+   },
+   {
+    "left": "D",
+    "right": "Dependency Inversion (depend on abstractions)"
+   }
+  ],
+  "explanation": "SOLID = SRP, OCP, LSP, ISP, DIP. Clean Architecture applies these at the scale of components and layers.",
+  "oldLesson": "lesson-04"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order the SOLID principles as the acronym spells them.",
+  "items": [
+   {
+    "id": "srp",
+    "text": "Single Responsibility"
+   },
+   {
+    "id": "ocp",
+    "text": "Open-Closed"
+   },
+   {
+    "id": "lsp",
+    "text": "Liskov Substitution"
+   },
+   {
+    "id": "isp",
+    "text": "Interface Segregation"
+   },
+   {
+    "id": "dip",
+    "text": "Dependency Inversion"
+   }
+  ],
+  "answer": [
+   "srp",
+   "ocp",
+   "lsp",
+   "isp",
+   "dip"
+  ],
+  "explanation": "S-O-L-I-D: Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.",
+  "oldLesson": "lesson-04"
+ },
+ {
+  "id": "q6",
+  "type": "multiple-choice",
+  "prompt": "Which statements about the Interface Segregation Principle (ISP) are true? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Don't force clients to depend on methods they don't use"
+   },
+   {
+    "id": "b",
+    "text": "Prefer several small, focused interfaces over one fat interface"
+   },
+   {
+    "id": "c",
+    "text": "Every class must implement every interface"
+   },
+   {
+    "id": "d",
+    "text": "A client depending on a fat interface can be forced to recompile when unrelated methods change"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "ISP argues against fat interfaces because clients get coupled to methods they never call, spreading unrelated changes. Requiring every class to implement every interface is not ISP.",
+  "oldLesson": "lesson-04"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "Which best states the Dependency Inversion Principle (DIP)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "High-level modules should depend on low-level modules"
+   },
+   {
+    "id": "b",
+    "text": "High-level and low-level modules should both depend on abstractions; details depend on abstractions, not vice versa"
+   },
+   {
+    "id": "c",
+    "text": "You should use a dependency-injection container"
+   },
+   {
+    "id": "d",
+    "text": "Control should be inverted to the framework"
+   }
+  ],
+  "answer": "b",
+  "explanation": "DIP is about the direction of dependencies: both high- and low-level code depend on abstractions. Using a container is DI/IoC tooling, not the principle.",
+  "oldLesson": "lesson-05"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "A web framework calls your route handler when a request arrives. Which idea is that primarily an example of?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Inversion of Control (IoC)"
+   },
+   {
+    "id": "b",
+    "text": "The Dependency Inversion Principle"
+   },
+   {
+    "id": "c",
+    "text": "The Single Responsibility Principle"
+   },
+   {
+    "id": "d",
+    "text": "A value object"
+   }
+  ],
+  "answer": "a",
+  "explanation": "The framework controlling when your code runs ('don't call us, we'll call you') is Inversion of Control. It is not, by itself, DIP or DI.",
+  "oldLesson": "lesson-05"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "In DIP, the abstraction (interface) should be owned by the high-level ______, not by the low-level detail.",
+  "answer": [
+   "policy",
+   "client",
+   "module"
+  ],
+  "explanation": "The client/policy owns the interface it needs; the detail implements it, so the source-code dependency points inward.",
+  "oldLesson": "lesson-05"
+ },
+ {
+  "id": "q4",
+  "type": "match-pair",
+  "prompt": "Match each term to its precise description.",
+  "pairs": [
+   {
+    "left": "DIP",
+    "right": "A design principle: depend on abstractions, not concretions"
+   },
+   {
+    "left": "Dependency Injection",
+    "right": "A technique: supply a component's dependencies from outside"
+   },
+   {
+    "left": "Inversion of Control",
+    "right": "A broad idea: a framework/runtime controls the flow"
+   }
+  ],
+  "explanation": "DIP is the goal, DI is a technique that helps reach it, and IoC is the wider family DI belongs to. They are related but not synonyms.",
+  "oldLesson": "lesson-05"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order the steps to invert a dependency from policy → detail into a compliant design.",
+  "items": [
+   {
+    "id": "identify",
+    "text": "Identify the volatile detail the policy calls"
+   },
+   {
+    "id": "declare",
+    "text": "Declare an interface owned by the policy"
+   },
+   {
+    "id": "implement",
+    "text": "Have the detail implement that interface"
+   },
+   {
+    "id": "inject",
+    "text": "Inject the implementation at the composition root"
+   }
+  ],
+  "answer": [
+   "identify",
+   "declare",
+   "implement",
+   "inject"
+  ],
+  "explanation": "You define an interface the policy owns, implement it in the detail (flipping the source dependency inward), and supply the concrete via injection.",
+  "oldLesson": "lesson-05"
+ },
+ {
+  "id": "q6",
+  "type": "multiple-choice",
+  "prompt": "Which statements are TRUE about DIP, DI, and IoC? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "DIP is a design principle about depending on abstractions rather than concretions"
+   },
+   {
+    "id": "b",
+    "text": "Dependency Injection is a technique for supplying a component's dependencies from outside"
+   },
+   {
+    "id": "c",
+    "text": "Using a DI/IoC container guarantees you are following DIP"
+   },
+   {
+    "id": "d",
+    "text": "You can follow DIP with no framework at all, just by passing arguments"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "DIP is the principle, DI is a technique that helps achieve it, and both are distinct from IoC. A container only delivers objects — if inner code still imports concretions, DIP is violated regardless.",
+  "oldLesson": "lesson-05"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "The Dependency Rule constrains which kind of dependency?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Source-code (compile-time) dependencies — what imports/mentions what"
+   },
+   {
+    "id": "b",
+    "text": "The runtime flow of control — who calls whom"
+   },
+   {
+    "id": "c",
+    "text": "Network dependencies only"
+   },
+   {
+    "id": "d",
+    "text": "Database foreign keys"
+   }
+  ],
+  "answer": "a",
+  "explanation": "The rule governs source-code dependencies (imports). It says nothing about the runtime flow of control, which often points the other way.",
+  "oldLesson": "lesson-06"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "How can a use case cause a presenter to run without violating the Dependency Rule?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By importing the presenter class directly"
+   },
+   {
+    "id": "b",
+    "text": "By calling through an output port — an interface the use case owns that the presenter implements"
+   },
+   {
+    "id": "c",
+    "text": "It cannot; use cases may never trigger presenters"
+   },
+   {
+    "id": "d",
+    "text": "By putting the presenter in the entities layer"
+   }
+  ],
+  "answer": "b",
+  "explanation": "An output port lets control flow outward to the presenter while the source-code dependency (presenter → interface) still points inward.",
+  "oldLesson": "lesson-06"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "Data that crosses a boundary should be a simple data structure, often called a ______ — never an entity or an ORM row.",
+  "answer": [
+   "DTO",
+   "dto",
+   "data transfer object"
+  ],
+  "explanation": "A DTO (Data Transfer Object) / request-response model crosses boundaries so neither side depends on the other's internals.",
+  "oldLesson": "lesson-06"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Which imports are ILLEGAL under the Dependency Rule (inner mentioning outer)? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "An entity imports the Postgres driver"
+   },
+   {
+    "id": "b",
+    "text": "A use case imports an HTTP controller"
+   },
+   {
+    "id": "c",
+    "text": "A use case imports an entity"
+   },
+   {
+    "id": "d",
+    "text": "An entity imports a use case"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "Inner code may not mention outer code: an entity importing a driver, a use case importing a controller, and an entity importing a use case are all illegal. A use case importing an entity points inward and is fine.",
+  "oldLesson": "lesson-06"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order these from highest-level (furthest from I/O) to lowest-level (closest to I/O).",
+  "items": [
+   {
+    "id": "entities",
+    "text": "Entities"
+   },
+   {
+    "id": "usecases",
+    "text": "Use Cases"
+   },
+   {
+    "id": "adapters",
+    "text": "Interface Adapters"
+   },
+   {
+    "id": "frameworks",
+    "text": "Frameworks & Drivers"
+   }
+  ],
+  "answer": [
+   "entities",
+   "usecases",
+   "adapters",
+   "frameworks"
+  ],
+  "explanation": "'Level' is distance from inputs and outputs; entities are highest-level (furthest from I/O), frameworks lowest. Lower levels depend on higher, never the reverse.",
+  "oldLesson": "lesson-06"
+ },
+ {
+  "id": "q6",
+  "type": "match-pair",
+  "prompt": "Match each concept to its description.",
+  "pairs": [
+   {
+    "left": "Source-code dependency",
+    "right": "What a module imports/mentions"
+   },
+   {
+    "left": "Flow of control",
+    "right": "Which code calls which at run time"
+   },
+   {
+    "left": "Output port",
+    "right": "An inner-owned interface control crosses outward through"
+   },
+   {
+    "left": "Level",
+    "right": "A module's distance from inputs and outputs"
+   }
+  ],
+  "explanation": "The rule constrains source-code dependencies; control flow can oppose them via ports; level orders the system by distance from I/O.",
+  "oldLesson": "lesson-06"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What is a good test for whether a rule belongs in an Entity?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Whether it involves the database"
+   },
+   {
+    "id": "b",
+    "text": "Whether the rule would still exist if this application were never built"
+   },
+   {
+    "id": "c",
+    "text": "Whether it is triggered by an HTTP request"
+   },
+   {
+    "id": "d",
+    "text": "Whether it formats data for the screen"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Entities hold enterprise business rules — general rules that would hold even without this app (on paper or in another system). App-specific orchestration belongs in use cases.",
+  "oldLesson": "lesson-07"
+ },
+ {
+  "id": "q2",
+  "type": "multiple-choice",
+  "prompt": "Which things must a use case NOT know about? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Who or what triggered it (web, CLI, job)"
+   },
+   {
+    "id": "b",
+    "text": "Where its data is stored (the database/ORM)"
+   },
+   {
+    "id": "c",
+    "text": "How its results are presented (the UI)"
+   },
+   {
+    "id": "d",
+    "text": "The entities it orchestrates"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "A use case is ignorant of its caller, its storage, and its presentation. It DOES know the entities it orchestrates (an inward dependency).",
+  "oldLesson": "lesson-07"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "Another common name for a use case is an ______.",
+  "answer": [
+   "interactor"
+  ],
+  "explanation": "A use case is implemented by an interactor, which orchestrates entities to fulfill one user goal.",
+  "oldLesson": "lesson-07"
+ },
+ {
+  "id": "q4",
+  "type": "match-pair",
+  "prompt": "Match each rule to whether it's an Entity rule or a Use Case.",
+  "pairs": [
+   {
+    "left": "An order's total is the sum of its line items minus discounts",
+    "right": "Entity (enterprise rule)"
+   },
+   {
+    "left": "Placing an order: validate cart, reserve stock, charge, confirm",
+    "right": "Use Case (application rule)"
+   },
+   {
+    "left": "A coupon can't be applied twice to the same order",
+    "right": "Entity (enterprise rule)"
+   },
+   {
+    "left": "On checkout, email a receipt and enqueue fulfillment",
+    "right": "Use Case (application rule)"
+   }
+  ],
+  "explanation": "General rules that hold regardless of the app are entity rules; app-specific workflows that orchestrate them are use cases.",
+  "oldLesson": "lesson-07"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order these by level, from the innermost (most stable) outward.",
+  "items": [
+   {
+    "id": "entity",
+    "text": "Entity (enterprise business rules)"
+   },
+   {
+    "id": "usecase",
+    "text": "Use case (application business rules)"
+   },
+   {
+    "id": "controller",
+    "text": "Controller (interface adapter)"
+   },
+   {
+    "id": "framework",
+    "text": "Web framework"
+   }
+  ],
+  "answer": [
+   "entity",
+   "usecase",
+   "controller",
+   "framework"
+  ],
+  "explanation": "Stability decreases outward: entities change least, then use cases, then adapters, then frameworks.",
+  "oldLesson": "lesson-07"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "Why must entities be free of ORM/framework code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It would make the innermost layer depend on an outer detail, violating the Dependency Rule"
+   },
+   {
+    "id": "b",
+    "text": "ORMs are always slow"
+   },
+   {
+    "id": "c",
+    "text": "Entities can't have methods"
+   },
+   {
+    "id": "d",
+    "text": "It would make the entities layer the outermost ring"
+   }
+  ],
+  "answer": "a",
+  "explanation": "Putting an ORM/framework into an entity makes the most stable, innermost code depend on a volatile outer detail — the exact violation the architecture prevents.",
+  "oldLesson": "lesson-07"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What is the single job of the Interface Adapters layer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To hold the enterprise business rules"
+   },
+   {
+    "id": "b",
+    "text": "To convert data between the inner (use-case/entity) form and the outer (web/DB/UI) form"
+   },
+   {
+    "id": "c",
+    "text": "To store data permanently"
+   },
+   {
+    "id": "d",
+    "text": "To orchestrate use cases"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Interface Adapters are a two-way translation membrane, converting data between the form use cases like and the form external agencies like.",
+  "oldLesson": "lesson-08"
+ },
+ {
+  "id": "q2",
+  "type": "match-pair",
+  "prompt": "Match each adapter to what it converts.",
+  "pairs": [
+   {
+    "left": "Controller",
+    "right": "External input → a use-case request model"
+   },
+   {
+    "left": "Presenter",
+    "right": "A use-case response model → a view model"
+   },
+   {
+    "left": "Gateway",
+    "right": "Entities ⇄ an external store (rows/documents)"
+   }
+  ],
+  "explanation": "Controllers take input in, presenters format output out, and gateways translate between entities and storage.",
+  "oldLesson": "lesson-08"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "SQL and ORM code belong in a ______ (the repository implementation), never in a use case or entity.",
+  "answer": [
+   "gateway",
+   "Gateway"
+  ],
+  "explanation": "Gateways in the Interface Adapters layer are the only place database code lives.",
+  "oldLesson": "lesson-08"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Which statements about the Frameworks & Drivers layer are true? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "It contains volatile details like the web framework, database, and UI"
+   },
+   {
+    "id": "b",
+    "text": "You should write as little code there as possible — mostly glue and config"
+   },
+   {
+    "id": "c",
+    "text": "It is where business rules should live"
+   },
+   {
+    "id": "d",
+    "text": "It is kept at arm's length so it stays replaceable"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "The outer ring holds replaceable details with minimal code. Business rules must NOT live there.",
+  "oldLesson": "lesson-08"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order the components a request passes through, from the outside in and back out.",
+  "items": [
+   {
+    "id": "controller",
+    "text": "Controller (request in)"
+   },
+   {
+    "id": "usecase",
+    "text": "Use case"
+   },
+   {
+    "id": "gateway",
+    "text": "Gateway (⇄ database)"
+   },
+   {
+    "id": "presenter",
+    "text": "Presenter (result out)"
+   },
+   {
+    "id": "view",
+    "text": "Humble view"
+   }
+  ],
+  "answer": [
+   "controller",
+   "usecase",
+   "gateway",
+   "presenter",
+   "view"
+  ],
+  "explanation": "Control enters at the controller, runs the use case (which uses a gateway), then the presenter formats a view model the humble view renders.",
+  "oldLesson": "lesson-08"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "Why keep controllers thin (no business rules)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So business rules stay in use cases (reusable across delivery mechanisms) and the framework stays swappable"
+   },
+   {
+    "id": "b",
+    "text": "Because controllers cannot contain code"
+   },
+   {
+    "id": "c",
+    "text": "So the database can be the core of the system"
+   },
+   {
+    "id": "d",
+    "text": "Because presenters require it by law"
+   }
+  ],
+  "answer": "a",
+  "explanation": "A fat controller traps rules in the web framework, killing reuse (e.g., by a CLI or job) and coupling logic to the framework.",
+  "oldLesson": "lesson-08"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "Who created Hexagonal Architecture, and what is its other name?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Robert C. Martin; 'Clean Architecture'"
+   },
+   {
+    "id": "b",
+    "text": "Alistair Cockburn; 'Ports and Adapters'"
+   },
+   {
+    "id": "c",
+    "text": "Jeffrey Palermo; 'Onion Architecture'"
+   },
+   {
+    "id": "d",
+    "text": "Eric Evans; 'Domain-Driven Design'"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Alistair Cockburn introduced Hexagonal Architecture, also called Ports and Adapters. It is related to, but distinct from, Clean and Onion.",
+  "oldLesson": "lesson-09"
+ },
+ {
+  "id": "q2",
+  "type": "multiple-choice",
+  "prompt": "Which of these are PRIMARY (driving) adapters — actors that call INTO the application? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "A web controller handling an HTTP request"
+   },
+   {
+    "id": "b",
+    "text": "A CLI command"
+   },
+   {
+    "id": "c",
+    "text": "An automated test driving a port"
+   },
+   {
+    "id": "d",
+    "text": "The database the application writes to"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Driving/primary adapters initiate action and call into the app (web, CLI, tests). The database is driven by the app, so it is a secondary/driven adapter.",
+  "oldLesson": "lesson-09"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "A ______ is an interface the application owns; an adapter is an implementation that connects it to a specific technology.",
+  "answer": [
+   "port",
+   "Port"
+  ],
+  "explanation": "Ports are the application-owned interfaces; adapters plug into them from the outside.",
+  "oldLesson": "lesson-09"
+ },
+ {
+  "id": "q4",
+  "type": "single-choice",
+  "prompt": "What does the hexagon's six-sided shape signify?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Six mandatory layers"
+   },
+   {
+    "id": "b",
+    "text": "Six ports"
+   },
+   {
+    "id": "c",
+    "text": "Nothing special — it's just room to draw multiple ports on different edges"
+   },
+   {
+    "id": "d",
+    "text": "Six adapters"
+   }
+  ],
+  "answer": "c",
+  "explanation": "Cockburn chose a hexagon only to leave room for several ports and to break the top-to-bottom 'layers' picture. The six sides carry no technical meaning.",
+  "oldLesson": "lesson-09"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Map Hexagonal concepts to their Clean Architecture counterparts.",
+  "pairs": [
+   {
+    "left": "Inside the hexagon",
+    "right": "Use cases + entities"
+   },
+   {
+    "left": "Ports",
+    "right": "Boundary interfaces (input/output, gateways)"
+   },
+   {
+    "left": "Adapters",
+    "right": "The Interface Adapters layer"
+   },
+   {
+    "left": "Driving vs driven",
+    "right": "Controllers (in) vs gateways/presenters (out)"
+   }
+  ],
+  "explanation": "The two approaches map closely, though they are distinct works; Clean Architecture adds explicit layering and component principles.",
+  "oldLesson": "lesson-09"
+ },
+ {
+  "id": "q6",
+  "type": "ordering",
+  "prompt": "Order the flow for a request in a ports-and-adapters system.",
+  "items": [
+   {
+    "id": "driving",
+    "text": "Driving adapter (e.g., web controller)"
+   },
+   {
+    "id": "port_in",
+    "text": "Driving port (into the app)"
+   },
+   {
+    "id": "app",
+    "text": "Application (use case)"
+   },
+   {
+    "id": "port_out",
+    "text": "Driven port (out of the app)"
+   },
+   {
+    "id": "driven",
+    "text": "Driven adapter (e.g., database)"
+   }
+  ],
+  "answer": [
+   "driving",
+   "port_in",
+   "app",
+   "port_out",
+   "driven"
+  ],
+  "explanation": "A driving adapter calls a driving port into the app; the app calls out through a driven port to a driven adapter. Both sides use the same ports-and-adapters mechanism.",
+  "oldLesson": "lesson-09"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "When control flows OUTWARD across a boundary, which way does the source-code dependency point, and why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Outward too, because control and dependencies always match"
+   },
+   {
+    "id": "b",
+    "text": "Inward, because the inner component calls through an interface it owns that the outer component implements"
+   },
+   {
+    "id": "c",
+    "text": "It has no dependency"
+   },
+   {
+    "id": "d",
+    "text": "Inward, but only in compiled languages"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Calling 'against the flow' is handled by dependency inversion: the inner side calls through an owned interface, so control flows out while the source dependency points in.",
+  "oldLesson": "lesson-10"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "What is an OUTPUT port?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The interface a driver uses to invoke a use case"
+   },
+   {
+    "id": "b",
+    "text": "An interface the use case owns and calls to send results outward, implemented by an outer component"
+   },
+   {
+    "id": "c",
+    "text": "A database connection"
+   },
+   {
+    "id": "d",
+    "text": "The entity that holds the result"
+   }
+  ],
+  "answer": "b",
+  "explanation": "An output port is owned by the use case and called to report results; a presenter (outer) implements it. The interface a driver invokes is the input port.",
+  "oldLesson": "lesson-10"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The plain data structures created specifically to carry a use case's inputs and outputs across a boundary are the request and ______ models.",
+  "answer": [
+   "response"
+  ],
+  "explanation": "Request and response models are purpose-built structures that cross the boundary instead of entities or ORM objects.",
+  "oldLesson": "lesson-10"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "What should cross an architectural boundary? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "A purpose-built request model"
+   },
+   {
+    "id": "b",
+    "text": "A response model"
+   },
+   {
+    "id": "c",
+    "text": "An entity, passed as-is"
+   },
+   {
+    "id": "d",
+    "text": "A raw ORM row"
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": "Cross boundaries with plain, dedicated request/response models. Passing entities or ORM rows couples the two sides and can violate the Dependency Rule.",
+  "oldLesson": "lesson-10"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order a full boundary crossing for one feature.",
+  "items": [
+   {
+    "id": "controller",
+    "text": "Controller builds a request model"
+   },
+   {
+    "id": "input",
+    "text": "Calls the input port"
+   },
+   {
+    "id": "interactor",
+    "text": "Interactor runs"
+   },
+   {
+    "id": "output",
+    "text": "Calls the output port with a response model"
+   },
+   {
+    "id": "presenter",
+    "text": "Presenter renders it"
+   }
+  ],
+  "answer": [
+   "controller",
+   "input",
+   "interactor",
+   "output",
+   "presenter"
+  ],
+  "explanation": "Control marches from the controller through the input port to the interactor, then out through the output port to the presenter — while dependencies point inward.",
+  "oldLesson": "lesson-10"
+ },
+ {
+  "id": "q6",
+  "type": "match-pair",
+  "prompt": "Match each term to its role.",
+  "pairs": [
+   {
+    "left": "Input port",
+    "right": "Interface a use case exposes to be driven"
+   },
+   {
+    "left": "Output port",
+    "right": "Interface a use case calls to report results"
+   },
+   {
+    "left": "Request model",
+    "right": "Plain structure carrying inputs across the boundary"
+   },
+   {
+    "left": "Against the flow",
+    "right": "A crossing where control goes outward"
+   }
+  ],
+  "explanation": "Input/output ports and request/response models are the machinery that lets control cross a boundary while dependencies stay inward.",
+  "oldLesson": "lesson-10"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What is the interactor's job relative to entities?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It holds and enforces the domain rules itself"
+   },
+   {
+    "id": "b",
+    "text": "It orchestrates — coordinating steps and collaborators — while entities hold the domain rules"
+   },
+   {
+    "id": "c",
+    "text": "It formats data for the screen"
+   },
+   {
+    "id": "d",
+    "text": "It stores data in the database"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The interactor is a conductor: it orchestrates entities and gateways for one use case, while the entities enforce the actual domain rules.",
+  "oldLesson": "lesson-11"
+ },
+ {
+  "id": "q2",
+  "type": "multiple-choice",
+  "prompt": "What may an interactor depend on? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Entities"
+   },
+   {
+    "id": "b",
+    "text": "Interfaces it owns (gateways, the output boundary)"
+   },
+   {
+    "id": "c",
+    "text": "A web framework's Response object"
+   },
+   {
+    "id": "d",
+    "text": "A concrete ORM model"
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": "An interactor depends only inward: on entities and interfaces it owns. Framework objects and ORM models are outer details it must not import.",
+  "oldLesson": "lesson-11"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "An interactor reports its result — success or failure — through an ______ boundary, so it never needs to know about the UI.",
+  "answer": [
+   "output"
+  ],
+  "explanation": "The output boundary (output port) is an interface the interactor calls; a presenter implements it and decides how to display the result.",
+  "oldLesson": "lesson-11"
+ },
+ {
+  "id": "q4",
+  "type": "ordering",
+  "prompt": "Order the parts data flows through in a full interactor.",
+  "items": [
+   {
+    "id": "input",
+    "text": "Input boundary (input port)"
+   },
+   {
+    "id": "request",
+    "text": "Request model"
+   },
+   {
+    "id": "interactor",
+    "text": "Interactor"
+   },
+   {
+    "id": "output",
+    "text": "Output boundary (output port)"
+   },
+   {
+    "id": "response",
+    "text": "Response model"
+   }
+  ],
+  "answer": [
+   "input",
+   "request",
+   "interactor",
+   "output",
+   "response"
+  ],
+  "explanation": "A driver calls the input boundary with a request model; the interactor runs and reports via the output boundary with a response model.",
+  "oldLesson": "lesson-11"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Match each concern to where it belongs.",
+  "pairs": [
+   {
+    "left": "Password strength rule",
+    "right": "Entity (domain invariant)"
+   },
+   {
+    "left": "Uniqueness check ('email taken')",
+    "right": "Interactor (application rule via gateway)"
+   },
+   {
+    "left": "Formatting the result for a screen",
+    "right": "Presenter"
+   },
+   {
+    "left": "Executing SQL",
+    "right": "Gateway"
+   }
+  ],
+  "explanation": "General invariants live in entities; application-specific checks in the interactor; formatting in the presenter; SQL in the gateway.",
+  "oldLesson": "lesson-11"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "Why is a well-formed interactor easy to unit-test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because it imports the test framework directly"
+   },
+   {
+    "id": "b",
+    "text": "Because all its collaborators are interfaces, so tests supply in-memory fakes — no web server or database needed"
+   },
+   {
+    "id": "c",
+    "text": "Because it contains no code"
+   },
+   {
+    "id": "d",
+    "text": "Because it runs only in production"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Since every collaborator is an interface, a test injects in-memory fakes and a capturing output, exercising the rules with no framework or database.",
+  "oldLesson": "lesson-11"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "How does an entity differ from a value object?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An entity is immutable; a value object has identity"
+   },
+   {
+    "id": "b",
+    "text": "An entity has a persistent identity (compared by id); a value object has no identity and is compared by its attributes"
+   },
+   {
+    "id": "c",
+    "text": "They are the same thing"
+   },
+   {
+    "id": "d",
+    "text": "An entity lives in the database; a value object lives in the UI"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Entities have identity that persists as attributes change (compared by id); value objects are usually immutable and compared by value.",
+  "oldLesson": "lesson-12"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "What is an 'anemic domain model,' and why is it often an anti-pattern?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Objects rich with behavior; it's ideal"
+   },
+   {
+    "id": "b",
+    "text": "Data-only objects (getters/setters) with all rules in separate services, so objects can go invalid and logic gets duplicated"
+   },
+   {
+    "id": "c",
+    "text": "A model with too few tables"
+   },
+   {
+    "id": "d",
+    "text": "A model that uses value objects"
+   }
+  ],
+  "answer": "b",
+  "explanation": "When real rules exist, an anemic model (data-only objects + fat services) lets objects reach invalid states and scatters logic. A rich model keeps data and its rules together.",
+  "oldLesson": "lesson-12"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "A rule that must always hold for an object to be valid is called an ______, and the entity should protect its own.",
+  "answer": [
+   "invariant"
+  ],
+  "explanation": "Entities enforce their invariants by validating on creation and only allowing safe changes, making invalid states unrepresentable.",
+  "oldLesson": "lesson-12"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Which are true about Clean Architecture's 'Entities layer' vs DDD's 'Entity'? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "DDD's Entity is a specific kind of object (with identity)"
+   },
+   {
+    "id": "b",
+    "text": "Clean's Entities layer is a location holding all enterprise business rules"
+   },
+   {
+    "id": "c",
+    "text": "They are exactly the same term"
+   },
+   {
+    "id": "d",
+    "text": "Clean's Entities layer can include value objects and domain services"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "DDD's Entity is one kind of object; Clean's Entities layer is a place holding enterprise rules, which may include DDD entities, value objects, and domain services. They overlap but aren't identical.",
+  "oldLesson": "lesson-12"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order the steps by which an entity keeps itself valid.",
+  "items": [
+   {
+    "id": "validate",
+    "text": "Validate inputs on creation (reject invalid)"
+   },
+   {
+    "id": "construct",
+    "text": "Construct only if valid"
+   },
+   {
+    "id": "mutate",
+    "text": "Allow changes only through safe methods"
+   },
+   {
+    "id": "guard",
+    "text": "Reject any change that would break an invariant"
+   }
+  ],
+  "answer": [
+   "validate",
+   "construct",
+   "mutate",
+   "guard"
+  ],
+  "explanation": "Validate on creation, refuse to construct invalid objects, and gate all mutations so invariants always hold.",
+  "oldLesson": "lesson-12"
+ },
+ {
+  "id": "q6",
+  "type": "match-pair",
+  "prompt": "Classify each as an Entity or a Value Object.",
+  "pairs": [
+   {
+    "left": "Customer (keeps identity as details change)",
+    "right": "Entity"
+   },
+   {
+    "left": "Money($5, USD)",
+    "right": "Value object"
+   },
+   {
+    "left": "Passport (identified by number)",
+    "right": "Entity"
+   },
+   {
+    "left": "Color(#3366FF)",
+    "right": "Value object"
+   }
+  ],
+  "explanation": "Things with continuity/identity are entities; immutable things defined purely by their attributes are value objects.",
+  "oldLesson": "lesson-12"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What is special about the Main component's dependencies?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Everything depends on Main"
+   },
+   {
+    "id": "b",
+    "text": "Main depends on everything, but nothing depends on Main"
+   },
+   {
+    "id": "c",
+    "text": "Main depends on nothing and nothing depends on it"
+   },
+   {
+    "id": "d",
+    "text": "Main is an entity"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Main is the outermost, dirtiest module: it depends on everything and is depended on by nothing, so its concrete knowledge is quarantined.",
+  "oldLesson": "lesson-13"
+ },
+ {
+  "id": "q2",
+  "type": "multiple-choice",
+  "prompt": "Which statements about the composition root and Main are TRUE? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is the place where the `new` keyword for volatile concretions belongs"
+   },
+   {
+    "id": "b",
+    "text": "Nothing else in the system depends on Main"
+   },
+   {
+    "id": "c",
+    "text": "Inner layers should construct their own volatile dependencies with `new`"
+   },
+   {
+    "id": "d",
+    "text": "Constructor injection is the preferred way to supply dependencies"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "The composition root constructs concretions and Main is depended on by nothing; constructor injection is preferred. Inner layers should receive collaborators by injection, not construct volatile ones themselves.",
+  "oldLesson": "lesson-13"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The single place that constructs concrete implementations and injects them into abstractions is called the ______ root.",
+  "answer": [
+   "composition",
+   "Composition"
+  ],
+  "explanation": "The composition root, usually near the program's entry point, wires the object graph.",
+  "oldLesson": "lesson-13"
+ },
+ {
+  "id": "q4",
+  "type": "single-choice",
+  "prompt": "Does using a DI container guarantee you are following the Dependency Inversion Principle?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes — that's what containers are for"
+   },
+   {
+    "id": "b",
+    "text": "No — if inner code still imports concretions, DIP is violated regardless of how objects are built"
+   },
+   {
+    "id": "c",
+    "text": "Yes — as long as the container is popular"
+   },
+   {
+    "id": "d",
+    "text": "Only in statically typed languages"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A container only constructs objects. DIP is about what you depend on in source; importing concretions violates it even with a container.",
+  "oldLesson": "lesson-13"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Match each injection style or tool to its description.",
+  "pairs": [
+   {
+    "left": "Constructor injection",
+    "right": "Dependencies as required constructor parameters (preferred)"
+   },
+   {
+    "left": "Setter injection",
+    "right": "Dependencies set after construction (risks half-built objects)"
+   },
+   {
+    "left": "DI container",
+    "right": "A library that builds the object graph from registered mappings"
+   },
+   {
+    "left": "Composition root",
+    "right": "The one place concretions are wired to abstractions"
+   }
+  ],
+  "explanation": "Prefer constructor injection; a container is optional tooling; the composition root centralizes wiring.",
+  "oldLesson": "lesson-13"
+ },
+ {
+  "id": "q6",
+  "type": "ordering",
+  "prompt": "Order the construction steps in a composition root.",
+  "items": [
+   {
+    "id": "config",
+    "text": "Load configuration"
+   },
+   {
+    "id": "adapters",
+    "text": "Construct concrete driven adapters (gateways, mailer)"
+   },
+   {
+    "id": "usecases",
+    "text": "Construct use cases, injecting the interfaces"
+   },
+   {
+    "id": "controllers",
+    "text": "Construct driving adapters (controllers) with the use cases"
+   }
+  ],
+  "answer": [
+   "config",
+   "adapters",
+   "usecases",
+   "controllers"
+  ],
+  "explanation": "You build outward-to-inward-to-outward: config, then concrete driven adapters, inject them into use cases, then wire controllers to those use cases.",
+  "oldLesson": "lesson-13"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "Who owns the repository interface, and who implements it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The database owns it; the use case implements it"
+   },
+   {
+    "id": "b",
+    "text": "The use-case layer owns it (in domain terms); an outer gateway adapter implements it with the actual database code"
+   },
+   {
+    "id": "c",
+    "text": "The framework owns and implements it"
+   },
+   {
+    "id": "d",
+    "text": "Entities own and implement it"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The inner use-case layer owns the repository interface phrased in domain terms; the outer gateway implements it and is the only place SQL/ORM lives.",
+  "oldLesson": "lesson-14"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "What does 'the database is a detail' mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Databases are unimportant and should be avoided"
+   },
+   {
+    "id": "b",
+    "text": "Storage is an outer, replaceable concern the business rules shouldn't depend on, and its choice can be deferred and changed"
+   },
+   {
+    "id": "c",
+    "text": "The database is the core of the system"
+   },
+   {
+    "id": "d",
+    "text": "You must use a NoSQL database"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The database is a tool for storing and retrieving data — an outer detail. Business rules shouldn't know or care which database is used.",
+  "oldLesson": "lesson-14"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The pattern where a class is BOTH a domain object and its own database row (with .save() on it) — coupling the domain to the DB — is called ______ ______.",
+  "answer": [
+   "Active Record",
+   "active record"
+  ],
+  "explanation": "Active Record fuses the domain to the database. Clean Architecture prefers the Data Mapper style, where domain objects are persistence-ignorant.",
+  "oldLesson": "lesson-14"
+ },
+ {
+  "id": "q4",
+  "type": "match-pair",
+  "prompt": "Match each persistence term to its description.",
+  "pairs": [
+   {
+    "left": "Repository / gateway",
+    "right": "An interface owned by the use-case layer, phrased in domain terms"
+   },
+   {
+    "left": "Data Mapper",
+    "right": "Moves data between domain objects and the database, keeping them independent"
+   },
+   {
+    "left": "Active Record",
+    "right": "A class that is both a domain object and its own database row"
+   },
+   {
+    "left": "Persistence-ignorant",
+    "right": "A domain object with no knowledge of how it is stored"
+   }
+  ],
+  "explanation": "Clean Architecture prefers Data Mapper with persistence-ignorant domain objects behind a repository interface, rather than Active Record, which couples the domain to the database.",
+  "oldLesson": "lesson-14"
+ },
+ {
+  "id": "q5",
+  "type": "multiple-choice",
+  "prompt": "Which belong in the gateway rather than in a use case or entity? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "SQL queries"
+   },
+   {
+    "id": "b",
+    "text": "ORM calls"
+   },
+   {
+    "id": "c",
+    "text": "Mapping rows to domain objects"
+   },
+   {
+    "id": "d",
+    "text": "The enterprise business rule the entity enforces"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "SQL, ORM calls, and row↔object mapping all live in the gateway. The business rule stays in the entity.",
+  "oldLesson": "lesson-14"
+ },
+ {
+  "id": "q6",
+  "type": "ordering",
+  "prompt": "Order the steps a gateway takes to save an entity to a SQL database.",
+  "items": [
+   {
+    "id": "receive",
+    "text": "Receive the domain object via the repository interface"
+   },
+   {
+    "id": "map",
+    "text": "Map the domain object to a storage row"
+   },
+   {
+    "id": "exec",
+    "text": "Execute the INSERT/UPDATE"
+   },
+   {
+    "id": "return",
+    "text": "Return control to the use case"
+   }
+  ],
+  "answer": [
+   "receive",
+   "map",
+   "exec",
+   "return"
+  ],
+  "explanation": "The gateway receives a domain object, maps it to a row, runs the SQL, and returns — keeping all storage detail out of the use case.",
+  "oldLesson": "lesson-14"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What does a presenter produce, and from what?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A response model, from a view model"
+   },
+   {
+    "id": "b",
+    "text": "A display-ready view model, from a use case's response model"
+   },
+   {
+    "id": "c",
+    "text": "An entity, from a database row"
+   },
+   {
+    "id": "d",
+    "text": "SQL, from a request model"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A presenter converts the use case's response model into a logic-free view model that a humble view can render directly.",
+  "oldLesson": "lesson-15"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "What is the Humble Object pattern?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making every object small"
+   },
+   {
+    "id": "b",
+    "text": "Isolating hard-to-test boundary code (the view) by reducing it to a logic-free shell and moving all logic into a testable companion (the presenter)"
+   },
+   {
+    "id": "c",
+    "text": "Avoiding inheritance"
+   },
+   {
+    "id": "d",
+    "text": "Putting logic into templates"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The Humble Object pattern splits behavior so the untestable view holds no logic and the testable presenter holds all of it.",
+  "oldLesson": "lesson-15"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "A passive, logic-free data structure containing exactly what the view should display is a ______ model.",
+  "answer": [
+   "view"
+  ],
+  "explanation": "The presenter builds a view model with pre-formatted strings and pre-computed flags; the humble view just renders it.",
+  "oldLesson": "lesson-15"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Where should each of these be done? Select everything that should happen in the PRESENTER (not the view or use case).",
+  "options": [
+   {
+    "id": "a",
+    "text": "Formatting a number as '$105.99'"
+   },
+   {
+    "id": "b",
+    "text": "Computing a boolean like 'overdue' for the view to obey"
+   },
+   {
+    "id": "c",
+    "text": "Turning a raw date into 'Due in 3 days'"
+   },
+   {
+    "id": "d",
+    "text": "Enforcing the enterprise business rule"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Formatting and pre-computing display flags are the presenter's job. Enforcing business rules belongs in entities.",
+  "oldLesson": "lesson-15"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order the flow from a use case's result to the screen.",
+  "items": [
+   {
+    "id": "response",
+    "text": "Use case emits a response model"
+   },
+   {
+    "id": "presenter",
+    "text": "Presenter converts it"
+   },
+   {
+    "id": "viewmodel",
+    "text": "View model produced"
+   },
+   {
+    "id": "view",
+    "text": "Humble view renders it"
+   }
+  ],
+  "answer": [
+   "response",
+   "presenter",
+   "viewmodel",
+   "view"
+  ],
+  "explanation": "The response model flows to the presenter, which builds a view model that the humble view renders.",
+  "oldLesson": "lesson-15"
+ },
+ {
+  "id": "q6",
+  "type": "match-pair",
+  "prompt": "Match each UI-pattern piece to where it lives / what its 'model' is.",
+  "pairs": [
+   {
+    "left": "Controller",
+    "right": "Interface Adapters: input → request model"
+   },
+   {
+    "left": "Presenter",
+    "right": "Interface Adapters: response model → view model"
+   },
+   {
+    "left": "View",
+    "right": "Humble: renders the view model, no logic"
+   },
+   {
+    "left": "The view's 'model'",
+    "right": "The view model, not the entities"
+   }
+  ],
+  "explanation": "MVC/MVP live in the Interface Adapters layer; the view's model is the view model, never your domain entities.",
+  "oldLesson": "lesson-15"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "What does 'the tests are the outermost circle' mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Tests are the most important business rules"
+   },
+   {
+    "id": "b",
+    "text": "Tests are the most peripheral, detailed part: they depend inward on everything, and nothing depends on them"
+   },
+   {
+    "id": "c",
+    "text": "Tests belong in the entities layer"
+   },
+   {
+    "id": "d",
+    "text": "Tests should be written last"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Tests are like another driving adapter — the outermost circle. They depend inward on the system, and nothing depends on them.",
+  "oldLesson": "lesson-16"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "How should you test a business rule quickly and reliably?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Through the real UI end-to-end"
+   },
+   {
+    "id": "b",
+    "text": "By driving the use case's port directly with a request model and in-memory doubles"
+   },
+   {
+    "id": "c",
+    "text": "By connecting to the production database"
+   },
+   {
+    "id": "d",
+    "text": "By reading the logs"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Driving the use-case port with doubles is fast, deterministic, and focused on the rule — no UI, HTTP, or real database involved.",
+  "oldLesson": "lesson-16"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "A test that breaks due to changes unrelated to its intent (e.g., coupling to exact SQL or over-specified mock calls) is called a ______ test.",
+  "answer": [
+   "fragile",
+   "brittle"
+  ],
+  "explanation": "Fragile tests come from coupling to volatile details; testing through stable boundaries and asserting state keeps tests robust.",
+  "oldLesson": "lesson-16"
+ },
+ {
+  "id": "q4",
+  "type": "match-pair",
+  "prompt": "Match each test double to its description.",
+  "pairs": [
+   {
+    "left": "Stub",
+    "right": "Returns canned answers to provide inputs"
+   },
+   {
+    "left": "Fake",
+    "right": "A working but simplified implementation (e.g., in-memory repo)"
+   },
+   {
+    "left": "Mock",
+    "right": "Verifies it was called in an expected way"
+   }
+  ],
+  "explanation": "Stubs feed inputs, fakes are simplified working implementations, and mocks assert interactions. Prefer state-based tests with stubs/fakes over heavy mocking.",
+  "oldLesson": "lesson-16"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order the testing pyramid from the widest base (most tests) to the narrow top (fewest).",
+  "items": [
+   {
+    "id": "unit",
+    "text": "Unit tests (use cases/entities with doubles)"
+   },
+   {
+    "id": "integration",
+    "text": "Integration tests (adapters against real tech)"
+   },
+   {
+    "id": "e2e",
+    "text": "End-to-end tests (through the real UI/DB)"
+   }
+  ],
+  "answer": [
+   "unit",
+   "integration",
+   "e2e"
+  ],
+  "explanation": "Many fast unit tests form the base, some integration tests in the middle, and few slow end-to-end tests at the top.",
+  "oldLesson": "lesson-16"
+ },
+ {
+  "id": "q6",
+  "type": "multiple-choice",
+  "prompt": "Which are sound testing practices in a clean architecture? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Test use cases at their ports with in-memory fakes"
+   },
+   {
+    "id": "b",
+    "text": "Keep end-to-end tests few and focused on critical paths"
+   },
+   {
+    "id": "c",
+    "text": "Use a real production database for every unit test"
+   },
+   {
+    "id": "d",
+    "text": "Prefer state-based assertions over over-specified mock interactions"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "Test rules at ports with fakes, keep e2e tests few, and prefer state assertions. Using a real database for every unit test is slow and non-deterministic, and over-mocking makes tests fragile.",
+  "oldLesson": "lesson-16"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "According to Screaming Architecture, what should a system's top-level structure 'scream'?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Which web framework it uses"
+   },
+   {
+    "id": "b",
+    "text": "What the system is for — its use cases and domain"
+   },
+   {
+    "id": "c",
+    "text": "Which database it uses"
+   },
+   {
+    "id": "d",
+    "text": "The programming language"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The loudest thing about the structure should be the system's purpose (e.g., 'health-care system'), not the framework, which is a delivery detail.",
+  "oldLesson": "lesson-17"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "Does Screaming Architecture mean you should avoid frameworks?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes — remove all frameworks"
+   },
+   {
+    "id": "b",
+    "text": "No — it means don't let the framework be the organizing principle; keep it an outer, replaceable detail"
+   },
+   {
+    "id": "c",
+    "text": "Yes — hand-roll everything the framework does"
+   },
+   {
+    "id": "d",
+    "text": "No — because frameworks belong in the entities layer"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It's about organizing around intent and keeping the framework at the edge — not about discarding frameworks.",
+  "oldLesson": "lesson-17"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "Organizing top-level folders by domain capability (billing/, accounts/) rather than technical role is called package-by-______.",
+  "answer": [
+   "feature"
+  ],
+  "explanation": "Package-by-feature groups a capability's parts together and screams the domain; package-by-layer scatters features and screams the framework.",
+  "oldLesson": "lesson-17"
+ },
+ {
+  "id": "q4",
+  "type": "ordering",
+  "prompt": "Order the steps to refactor a top-level structure from package-by-layer to an intent-revealing package-by-feature.",
+  "items": [
+   {
+    "id": "identify",
+    "text": "Identify a domain capability (e.g., 'billing')"
+   },
+   {
+    "id": "gather",
+    "text": "Gather its use cases, entity, gateway, and adapter into one folder"
+   },
+   {
+    "id": "expose",
+    "text": "Expose a single public entry point for the feature"
+   },
+   {
+    "id": "enforce",
+    "text": "Add a lint rule enforcing the feature's boundary"
+   }
+  ],
+  "answer": [
+   "identify",
+   "gather",
+   "expose",
+   "enforce"
+  ],
+  "explanation": "Group each capability's parts together behind one entry point and enforce the boundary, so the structure screams the domain rather than the framework.",
+  "oldLesson": "lesson-17"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Match each term to its meaning.",
+  "pairs": [
+   {
+    "left": "Delivery mechanism",
+    "right": "The framework/UI used to deliver the app — a detail"
+   },
+   {
+    "left": "Package-by-layer",
+    "right": "Grouping by technical role; screams the framework"
+   },
+   {
+    "left": "Package-by-feature",
+    "right": "Grouping by capability; screams the domain"
+   },
+   {
+    "left": "Intent-revealing structure",
+    "right": "A layout that documents what the system does"
+   }
+  ],
+  "explanation": "Screaming Architecture favors intent-revealing, feature-based structure with the delivery mechanism kept as an outer detail.",
+  "oldLesson": "lesson-17"
+ },
+ {
+  "id": "q6",
+  "type": "multiple-choice",
+  "prompt": "Which are benefits of an intent-revealing, package-by-feature structure? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Developers can find and change a capability quickly"
+   },
+   {
+    "id": "b",
+    "text": "A feature's parts stay cohesive and close together"
+   },
+   {
+    "id": "c",
+    "text": "The framework decision stays visible at the edge and replaceable"
+   },
+   {
+    "id": "d",
+    "text": "It forces you to hand-code routing and serialization"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Feature-based structure aids navigation, cohesion, and keeping the framework a replaceable detail. It does not require replacing what frameworks provide.",
+  "oldLesson": "lesson-17"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "The Common Closure Principle (CCP) is essentially which class-level principle, applied to components?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Single Responsibility Principle (group classes that change for the same reasons)"
+   },
+   {
+    "id": "b",
+    "text": "The Liskov Substitution Principle"
+   },
+   {
+    "id": "c",
+    "text": "The Open-Closed Principle"
+   },
+   {
+    "id": "d",
+    "text": "The Interface Segregation Principle"
+   }
+  ],
+  "answer": "a",
+  "explanation": "CCP is SRP for components: gather classes that change for the same reasons and at the same times, so a change touches as few components as possible.",
+  "oldLesson": "lesson-18"
+ },
+ {
+  "id": "q2",
+  "type": "ordering",
+  "prompt": "Given instability I = Ce/(Ca+Ce), order these components from MOST stable to MOST unstable.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Component A — I = 0.0"
+   },
+   {
+    "id": "b",
+    "text": "Component B — I = 0.5"
+   },
+   {
+    "id": "c",
+    "text": "Component C — I = 0.9"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Lower instability means more stable. I = 0 is maximally stable (much depends on it, it depends on nothing); dependencies should point from higher-I toward lower-I components.",
+  "oldLesson": "lesson-18"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The Acyclic Dependencies Principle says the component dependency graph must contain no ______.",
+  "answer": [
+   "cycles",
+   "cycle"
+  ],
+  "explanation": "The component graph must be a directed acyclic graph (DAG). Break a cycle with DIP or by extracting a new component.",
+  "oldLesson": "lesson-18"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Which are valid ways to break a dependency cycle in the component graph? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Apply DIP — invert one dependency with an interface"
+   },
+   {
+    "id": "b",
+    "text": "Extract a new component that both cyclic components depend on"
+   },
+   {
+    "id": "c",
+    "text": "Add another dependency to complete the loop"
+   },
+   {
+    "id": "d",
+    "text": "Permanently merge everything into one giant component"
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": "Inverting a dependency (DIP) or extracting a shared component restores an acyclic graph (ADP). Adding dependencies or merging everything does not properly break the cycle.",
+  "oldLesson": "lesson-18"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Match each component principle acronym to its idea.",
+  "pairs": [
+   {
+    "left": "REP",
+    "right": "The granule of reuse is the granule of release"
+   },
+   {
+    "left": "CRP",
+    "right": "Don't force clients to depend on classes they don't use"
+   },
+   {
+    "left": "SDP",
+    "right": "Depend in the direction of stability"
+   },
+   {
+    "left": "SAP",
+    "right": "A component's abstractness should match its stability"
+   }
+  ],
+  "explanation": "REP/CCP/CRP are the cohesion principles; ADP/SDP/SAP are the coupling principles. SDP + SAP mean stable components should be abstract.",
+  "oldLesson": "lesson-18"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "A concrete 'common' package (A ≈ 0) that everything depends on (I ≈ 0) sits in which zone?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Zone of Pain — stable and concrete, rigid but heavily depended on"
+   },
+   {
+    "id": "b",
+    "text": "The Zone of Uselessness — abstract and unstable"
+   },
+   {
+    "id": "c",
+    "text": "Exactly on the Main Sequence"
+   },
+   {
+    "id": "d",
+    "text": "Nowhere; the metrics don't apply"
+   }
+  ],
+  "answer": "a",
+  "explanation": "Low abstractness + low instability is the Zone of Pain: rigid yet universally depended upon. SAP says such a stable component should be abstract so it can be extended.",
+  "oldLesson": "lesson-18"
+ },
+ {
+  "id": "q1",
+  "type": "multiple-choice",
+  "prompt": "Which mechanisms enforce the Dependency Rule mechanically (so it can't erode)? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Module visibility that hides a component's internals so illegal imports won't compile"
+   },
+   {
+    "id": "b",
+    "text": "A dependency linter that fails the CI build on forbidden imports"
+   },
+   {
+    "id": "c",
+    "text": "Hoping developers remember the rule"
+   },
+   {
+    "id": "d",
+    "text": "Architecture tests (e.g., ArchUnit) asserting allowed dependencies"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "Module visibility, dependency linters, and architecture tests make the rule a build gate. Relying on memory or discipline alone is exactly what lets boundaries erode.",
+  "oldLesson": "lesson-19"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "What is a modular monolith?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Many microservices sharing one database"
+   },
+   {
+    "id": "b",
+    "text": "A single deployable unit with strong, enforced internal module boundaries"
+   },
+   {
+    "id": "c",
+    "text": "A codebase with no boundaries"
+   },
+   {
+    "id": "d",
+    "text": "A framework"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A modular monolith gives much of the changeability of separate services through enforced internal boundaries, without the network and deployment costs.",
+  "oldLesson": "lesson-19"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The same architectural boundary can be implemented at different strengths and later ______ (e.g., source → module → service) as pressure justifies.",
+  "answer": [
+   "upgraded",
+   "strengthened"
+  ],
+  "explanation": "Boundary strength is a spectrum; start with the cheapest effective form and upgrade only when a real force appears.",
+  "oldLesson": "lesson-19"
+ },
+ {
+  "id": "q4",
+  "type": "ordering",
+  "prompt": "Order the boundary forms from weakest/cheapest to strongest/costliest.",
+  "items": [
+   {
+    "id": "source",
+    "text": "Source-level discipline (an interface, a folder rule)"
+   },
+   {
+    "id": "module",
+    "text": "Package/module (compile-enforced)"
+   },
+   {
+    "id": "deploy",
+    "text": "Separately deployed component"
+   },
+   {
+    "id": "service",
+    "text": "Separate service (network process)"
+   }
+  ],
+  "answer": [
+   "source",
+   "module",
+   "deploy",
+   "service"
+  ],
+  "explanation": "From cheapest/weakest to strongest/costliest: a source convention, a compile-enforced module, a deployment component, then a separate service.",
+  "oldLesson": "lesson-19"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Match each packaging strategy to what it groups by.",
+  "pairs": [
+   {
+    "left": "Package by layer",
+    "right": "Technical role (controllers, models, repos)"
+   },
+   {
+    "left": "Package by feature",
+    "right": "Domain capability (billing, accounts)"
+   },
+   {
+    "left": "Package by component",
+    "right": "Encapsulated components with one public entry point"
+   }
+  ],
+  "explanation": "Most Clean Architecture codebases land on by-feature or by-component at the top, layering within a feature.",
+  "oldLesson": "lesson-19"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "A startup splits a small app into eight microservices 'for clean boundaries,' with no scaling or team-autonomy need. What's the likely result?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ideal architecture"
+   },
+   {
+    "id": "b",
+    "text": "Premature cost: lost local reasoning, coordinated deploys, and distributed debugging that a modular monolith would have avoided"
+   },
+   {
+    "id": "c",
+    "text": "Faster development guaranteed"
+   },
+   {
+    "id": "d",
+    "text": "Automatic decoupling"
+   }
+  ],
+  "answer": "b",
+  "explanation": "They jumped to the strongest, most expensive boundary form without a real force; a modular monolith would have given the same isolation far more cheaply.",
+  "oldLesson": "lesson-19"
+ },
+ {
+  "id": "q1",
+  "type": "match-pair",
+  "prompt": "Match each boundary form to its defining property.",
+  "pairs": [
+   {
+    "left": "Full boundary",
+    "right": "Reciprocal interfaces + DTOs + two managed components (max independence and cost)"
+   },
+   {
+    "left": "Skip the last step",
+    "right": "All interfaces and DTOs, but kept in one component"
+   },
+   {
+    "left": "One-dimensional boundary",
+    "right": "A single (Strategy-style) interface instead of reciprocal ports"
+   },
+   {
+    "left": "Facade",
+    "right": "A clean entry point that delegates to concretes — no dependency inversion"
+   }
+  ],
+  "explanation": "Boundary strength and cost decrease from a full boundary, through skip-the-last-step and a one-dimensional interface, to a facade (which provides no inversion). Full boundaries cost the most, so you don't build them everywhere.",
+  "oldLesson": "lesson-20"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "Which partial boundary provides NO dependency inversion?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Skip the last step"
+   },
+   {
+    "id": "b",
+    "text": "One-dimensional boundary"
+   },
+   {
+    "id": "c",
+    "text": "Facade"
+   },
+   {
+    "id": "d",
+    "text": "Full boundary"
+   }
+  ],
+  "answer": "c",
+  "explanation": "A facade depends on the concrete services and clients depend on the facade, so no dependency is inverted; it tidies structure but doesn't buy independence.",
+  "oldLesson": "lesson-20"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The partial boundary that creates all the interfaces and DTOs but keeps everything in a single component is called 'skip the last ______'.",
+  "answer": [
+   "step"
+  ],
+  "explanation": "'Skip the last step' saves the cost of managing two components while leaving the code ready to split later.",
+  "oldLesson": "lesson-20"
+ },
+ {
+  "id": "q4",
+  "type": "multiple-choice",
+  "prompt": "Which of these are partial-boundary techniques (cheaper than a full boundary)? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Skip the last step (interfaces/DTOs in one component)"
+   },
+   {
+    "id": "b",
+    "text": "A one-dimensional (single-interface) boundary"
+   },
+   {
+    "id": "c",
+    "text": "A facade"
+   },
+   {
+    "id": "d",
+    "text": "A full reciprocal boundary with two managed components"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Skip-the-last-step, one-dimensional boundaries, and facades are partial boundaries — cheap seams you can strengthen later. A full reciprocal boundary with two components is the full (most expensive) form, not a partial one.",
+  "oldLesson": "lesson-20"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order these partial-boundary options from strongest/costliest to weakest/cheapest.",
+  "items": [
+   {
+    "id": "full",
+    "text": "Full boundary (reciprocal interfaces + two components)"
+   },
+   {
+    "id": "skip",
+    "text": "Skip the last step (interfaces/DTOs, one component)"
+   },
+   {
+    "id": "oned",
+    "text": "One-dimensional boundary (single interface)"
+   },
+   {
+    "id": "facade",
+    "text": "Facade (no inversion)"
+   }
+  ],
+  "answer": [
+   "full",
+   "skip",
+   "oned",
+   "facade"
+  ],
+  "explanation": "Cost and strength decrease from a full boundary, to skip-the-last-step, to a one-dimensional interface, to a facade.",
+  "oldLesson": "lesson-20"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "Is deciding which boundaries to build a one-time, up-front task?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes — decide everything before coding"
+   },
+   {
+    "id": "b",
+    "text": "No — it's ongoing; watch for friction and strengthen boundaries when the cost becomes justified"
+   },
+   {
+    "id": "c",
+    "text": "Yes — the framework decides for you"
+   },
+   {
+    "id": "d",
+    "text": "No — you should never revisit a boundary"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Martin stresses this is ongoing judgment: watch for real friction (a second implementation, scaling, team splits) and strengthen boundaries then — avoiding both over- and under-engineering.",
+  "oldLesson": "lesson-20"
+ },
+ {
+  "id": "q1",
+  "type": "single-choice",
+  "prompt": "Is a microservice boundary primarily an architectural or a deployment decision?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Primarily a deployment/operational decision — physical separation doesn't guarantee architectural independence"
+   },
+   {
+    "id": "b",
+    "text": "Primarily an architectural decision that guarantees decoupling"
+   },
+   {
+    "id": "c",
+    "text": "Neither; it's a language choice"
+   },
+   {
+    "id": "d",
+    "text": "It's the same as the Dependency Rule"
+   }
+  ],
+  "answer": "a",
+  "explanation": "A service boundary is about how the system is deployed and operated. Services can still be tightly coupled through shared data and cross-cutting features.",
+  "oldLesson": "lesson-21"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "What is the 'service fallacy'?",
+  "options": [
+   {
+    "id": "a",
+    "text": "That services are always slower than a monolith"
+   },
+   {
+    "id": "b",
+    "text": "The belief that splitting into services automatically yields decoupling and independent development"
+   },
+   {
+    "id": "c",
+    "text": "That microservices can't scale"
+   },
+   {
+    "id": "d",
+    "text": "That services must share a database"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Shared data and cross-cutting features can still force coordinated changes across services, so 'we used microservices' doesn't by itself mean the system is decoupled.",
+  "oldLesson": "lesson-21"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "Many services sharing one database and calling each other for every request, so features need coordinated cross-service changes, is derisively called a distributed ______.",
+  "answer": [
+   "monolith"
+  ],
+  "explanation": "A distributed monolith has all the costs of services with none of the independence, because shared data and chatty contracts recouple the services.",
+  "oldLesson": "lesson-21"
+ },
+ {
+  "id": "q4",
+  "type": "match-pair",
+  "prompt": "Match each decoupling mode to its description.",
+  "pairs": [
+   {
+    "left": "Source-level",
+    "right": "Interfaces within one process"
+   },
+   {
+    "left": "Deployment-level",
+    "right": "Separately deployable units (jars/packages)"
+   },
+   {
+    "left": "Service-level",
+    "right": "Separate processes communicating over a network"
+   }
+  ],
+  "explanation": "A microservice is decoupling pushed to the service level — the strongest and most expensive form of the boundary spectrum.",
+  "oldLesson": "lesson-21"
+ },
+ {
+  "id": "q5",
+  "type": "multiple-choice",
+  "prompt": "Which are genuine costs that the service level adds over in-process decoupling? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Network latency and partial failure"
+   },
+   {
+    "id": "b",
+    "text": "Distributed data / eventual consistency"
+   },
+   {
+    "id": "c",
+    "text": "Harder debugging, tracing, and testing"
+   },
+   {
+    "id": "d",
+    "text": "Automatic architectural decoupling"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Services add network, consistency, and operational costs. They do NOT provide automatic architectural decoupling — that still requires good design.",
+  "oldLesson": "lesson-21"
+ },
+ {
+  "id": "q6",
+  "type": "ordering",
+  "prompt": "Order the 'monolith-first' steps for arriving at a well-justified service.",
+  "items": [
+   {
+    "id": "build",
+    "text": "Build a modular monolith with clean internal boundaries"
+   },
+   {
+    "id": "force",
+    "text": "Identify a concrete force on one module (e.g., independent scaling)"
+   },
+   {
+    "id": "extract",
+    "text": "Extract that module as a separate service"
+   },
+   {
+    "id": "connect",
+    "text": "Connect it via a driving adapter (endpoint) and its own driven adapter (store)"
+   }
+  ],
+  "answer": [
+   "build",
+   "force",
+   "extract",
+   "connect"
+  ],
+  "explanation": "Start with a modular monolith and extract a service only when a real force appears; the extracted service's endpoint becomes a driving adapter and its database a driven adapter, with entities and use cases inside.",
+  "oldLesson": "lesson-21"
+ },
+ {
+  "id": "q1",
+  "type": "ordering",
+  "prompt": "Order these locations by how APPROPRIATE it is for framework code to appear (most appropriate first).",
+  "items": [
+   {
+    "id": "main",
+    "text": "Main / composition root"
+   },
+   {
+    "id": "adapter",
+    "text": "Controller / adapter"
+   },
+   {
+    "id": "usecase",
+    "text": "Use case"
+   },
+   {
+    "id": "entity",
+    "text": "Entity"
+   }
+  ],
+  "answer": [
+   "main",
+   "adapter",
+   "usecase",
+   "entity"
+  ],
+  "explanation": "Framework code belongs at the edge (Main and adapters). It should not appear in use cases, and least of all in entities, where it would drag a volatile detail into the core.",
+  "oldLesson": "lesson-22"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "What is the 'asymmetric marriage' with a framework?",
+  "options": [
+   {
+    "id": "a",
+    "text": "You and the framework share risk equally"
+   },
+   {
+    "id": "b",
+    "text": "You commit heavily to the framework, but it doesn't commit to you — its authors change and deprecate it on their schedule, so you carry the risk"
+   },
+   {
+    "id": "c",
+    "text": "The framework depends on your code"
+   },
+   {
+    "id": "d",
+    "text": "Frameworks never change"
+   }
+  ],
+  "answer": "b",
+  "explanation": "You inherit, annotate, and structure around the framework; it evolves for its own reasons. Keeping it out of the core protects your most valuable code.",
+  "oldLesson": "lesson-22"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The advice to keep a framework at arm's length so it can't dictate or invade your core is often phrased: don't ______ the framework.",
+  "answer": [
+   "marry"
+  ],
+  "explanation": "'Don't marry the framework' — use it from the edge, behind your own abstractions, so it stays a replaceable plugin.",
+  "oldLesson": "lesson-22"
+ },
+ {
+  "id": "q4",
+  "type": "match-pair",
+  "prompt": "Match each term to its meaning.",
+  "pairs": [
+   {
+    "left": "Framework (in Clean Architecture)",
+    "right": "A detail/tool in the outer ring the core must not depend on"
+   },
+   {
+    "left": "Asymmetric marriage",
+    "right": "You commit to the framework, but it doesn't commit to you"
+   },
+   {
+    "left": "Wrapping",
+    "right": "Hiding a framework capability behind your own interface"
+   },
+   {
+    "left": "Blast radius",
+    "right": "How far a change (like an upgrade) can reach into your code"
+   }
+  ],
+  "explanation": "Treat frameworks as details, wrap the capabilities the core needs behind your own interfaces, and keep them at the edge to shrink the blast radius of framework changes.",
+  "oldLesson": "lesson-22"
+ },
+ {
+  "id": "q5",
+  "type": "multiple-choice",
+  "prompt": "Which practices keep a framework's blast radius small? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Keep entities and use cases framework-free"
+   },
+   {
+    "id": "b",
+    "text": "Use the framework in adapters and Main"
+   },
+   {
+    "id": "c",
+    "text": "Wrap framework capabilities behind your own interfaces"
+   },
+   {
+    "id": "d",
+    "text": "Annotate entities with ORM and serialization decorators"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Confining the framework to adapters/Main and wrapping it behind interfaces limits blast radius. Annotating entities drags the framework into the core.",
+  "oldLesson": "lesson-22"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "Does 'don't marry the framework' mean you should avoid frameworks?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes — never use a framework"
+   },
+   {
+    "id": "b",
+    "text": "No — use frameworks, but from the outer ring behind your own abstractions so they stay replaceable plugins"
+   },
+   {
+    "id": "c",
+    "text": "Yes — hand-code everything"
+   },
+   {
+    "id": "d",
+    "text": "No — put frameworks in the entities layer"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Frameworks are useful; the point is to keep them at the edge as plugins rather than letting them become the platform your app is built inside.",
+  "oldLesson": "lesson-22"
+ },
+ {
+  "id": "q1",
+  "type": "ordering",
+  "prompt": "Order these from the LEAST architectural investment deserved to the MOST (proportionate architecture).",
+  "items": [
+   {
+    "id": "spike",
+    "text": "A one-week throwaway spike"
+   },
+   {
+    "id": "crud",
+    "text": "A simple internal CRUD admin screen with no rules"
+   },
+   {
+    "id": "engine",
+    "text": "A long-lived pricing engine with complex, changing rules"
+   }
+  ],
+  "answer": [
+   "spike",
+   "crud",
+   "engine"
+  ],
+  "explanation": "Match investment to stakes: a throwaway spike needs almost none, simple CRUD needs little, and a complex long-lived engine justifies the full Clean Architecture stack.",
+  "oldLesson": "lesson-23"
+ },
+ {
+  "id": "q2",
+  "type": "multiple-choice",
+  "prompt": "When might a SIMPLER design (not full Clean Architecture) be the right call? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Short-lived or throwaway code (a script or spike)"
+   },
+   {
+    "id": "b",
+    "text": "Simple CRUD with little business logic"
+   },
+   {
+    "id": "c",
+    "text": "A tiny app that fits in your head and won't grow"
+   },
+   {
+    "id": "d",
+    "text": "A large, long-lived system with complex, changing rules"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Simpler is often better for throwaway, trivial-CRUD, or tiny apps. A large, long-lived system with complex rules is exactly where full Clean Architecture pays off.",
+  "oldLesson": "lesson-23"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "The failure mode of TOO LITTLE structure — a haphazard, sprawling system with no discernible architecture — is called a Big Ball of ______.",
+  "answer": [
+   "Mud",
+   "mud"
+  ],
+  "explanation": "Foote & Yoder's 'Big Ball of Mud' is the risk of no architecture. The answer isn't 'no architecture' but proportionate architecture.",
+  "oldLesson": "lesson-23"
+ },
+ {
+  "id": "q4",
+  "type": "single-choice",
+  "prompt": "What is the real goal that all of Clean Architecture's rules serve?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Adding as many layers as possible"
+   },
+   {
+    "id": "b",
+    "text": "Minimizing the cost of change and keeping options open"
+   },
+   {
+    "id": "c",
+    "text": "Matching the four-circle diagram exactly"
+   },
+   {
+    "id": "d",
+    "text": "Making code run faster"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The measure is always the cost of change and keeping options open — not conformance to a diagram or a layer count. Abstractions that don't lower change cost should be removed.",
+  "oldLesson": "lesson-23"
+ },
+ {
+  "id": "q5",
+  "type": "match-pair",
+  "prompt": "Match each anti-pattern to its description.",
+  "pairs": [
+   {
+    "left": "Over-abstraction",
+    "right": "Interfaces/layers with no real need — a YAGNI violation"
+   },
+   {
+    "left": "Leaking entities",
+    "right": "Passing entities or ORM rows across boundaries, recoupling layers"
+   },
+   {
+    "left": "Anemic use case",
+    "right": "A use case that only forwards to a gateway, adding a pointless boundary"
+   },
+   {
+    "left": "Dogma over judgment",
+    "right": "Following the rules as laws instead of serving the cost-of-change goal"
+   }
+  ],
+  "explanation": "These are the common ways Clean Architecture is misapplied; each trades real cost for no benefit.",
+  "oldLesson": "lesson-23"
+ },
+ {
+  "id": "q6",
+  "type": "single-choice",
+  "prompt": "Should Clean Architecture's rules be treated as strict, unbreakable laws?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes — always add a port, never skip a layer"
+   },
+   {
+    "id": "b",
+    "text": "No — they're heuristics serving the cost-of-change goal; architects decide which boundaries to implement and which to ignore"
+   },
+   {
+    "id": "c",
+    "text": "Yes — the diagram is the law"
+   },
+   {
+    "id": "d",
+    "text": "No — you should ignore them entirely"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The rules are heuristics. Where a rule stops serving cheap change in a given spot, it's the wrong rule there — but the answer is proportionate architecture, not none.",
+  "oldLesson": "lesson-23"
+ },
+ {
+  "id": "q1",
+  "type": "multiple-choice",
+  "prompt": "Which may the CheckOutBook interactor depend on? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Member and BookCopy entities"
+   },
+   {
+    "id": "b",
+    "text": "The gateway interfaces it owns"
+   },
+   {
+    "id": "c",
+    "text": "The output port (an interface it owns)"
+   },
+   {
+    "id": "d",
+    "text": "The web framework's request/response objects"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "The interactor depends only inward — on entities and interfaces it owns (gateways, the output port). Framework request/response objects are outer details it must not import.",
+  "oldLesson": "lesson-24"
+ },
+ {
+  "id": "q2",
+  "type": "single-choice",
+  "prompt": "Where are the concrete adapters (SQL gateways, presenter) constructed and connected?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Inside each entity"
+   },
+   {
+    "id": "b",
+    "text": "At the composition root — the single wiring point near the entry point"
+   },
+   {
+    "id": "c",
+    "text": "Inside the use case"
+   },
+   {
+    "id": "d",
+    "text": "In the humble view"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The composition root is the only place that names concrete classes and injects them, so swapping SQL for in-memory (or web for CLI) is a one-place change.",
+  "oldLesson": "lesson-24"
+ },
+ {
+  "id": "q3",
+  "type": "fill-blank",
+  "prompt": "You add a 'return a book' feature by writing new code behind the same kinds of ports, leaving check-out untouched — an example of the ______-Closed Principle.",
+  "answer": [
+   "Open",
+   "open"
+  ],
+  "explanation": "New behavior is added by adding code behind the same boundaries (open for extension), without modifying the existing check-out code (closed for modification).",
+  "oldLesson": "lesson-24"
+ },
+ {
+  "id": "q4",
+  "type": "single-choice",
+  "prompt": "In a full request trace, how do control flow and source-code dependencies relate?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Both point outward"
+   },
+   {
+    "id": "b",
+    "text": "Control weaves outward (to the DB) and back (to the view), while every source-code dependency points inward"
+   },
+   {
+    "id": "c",
+    "text": "Both point inward"
+   },
+   {
+    "id": "d",
+    "text": "There are no dependencies"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The signature of a clean boundary: control can flow outward and back, but every source-code dependency points inward toward use cases and entities.",
+  "oldLesson": "lesson-24"
+ },
+ {
+  "id": "q5",
+  "type": "ordering",
+  "prompt": "Order the components a checkout request flows through, outside-in and back out.",
+  "items": [
+   {
+    "id": "controller",
+    "text": "CheckOutController (driving adapter)"
+   },
+   {
+    "id": "usecase",
+    "text": "CheckOutBook (use case)"
+   },
+   {
+    "id": "entities",
+    "text": "Member / BookCopy (entity rules)"
+   },
+   {
+    "id": "gateways",
+    "text": "Gateways (⇄ database)"
+   },
+   {
+    "id": "presenter",
+    "text": "Presenter → humble view"
+   }
+  ],
+  "answer": [
+   "controller",
+   "usecase",
+   "entities",
+   "gateways",
+   "presenter"
+  ],
+  "explanation": "Control enters at the controller, runs the use case (which applies entity rules and uses gateways), then reports out through the presenter to the humble view.",
+  "oldLesson": "lesson-24"
+ },
+ {
+  "id": "q6",
+  "type": "match-pair",
+  "prompt": "Match each capstone part to its Clean Architecture layer.",
+  "pairs": [
+   {
+    "left": "Member / BookCopy",
+    "right": "Entities"
+   },
+   {
+    "left": "CheckOutBook",
+    "right": "Use case"
+   },
+   {
+    "left": "SqlMemberGateway",
+    "right": "Interface Adapters (gateway)"
+   },
+   {
+    "left": "The web framework / Postgres driver",
+    "right": "Frameworks & Drivers"
+   }
+  ],
+  "explanation": "Entities hold the rules, the interactor orchestrates, the gateway adapts to the database, and the framework/driver is the outer detail — with dependencies pointing inward throughout.",
+  "oldLesson": "lesson-24"
+ }
+]

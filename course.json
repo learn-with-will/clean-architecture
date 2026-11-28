@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
+  "id": "clean-architecture",
+  "name": "Clean Architecture Learn",
+  "subject": "Clean Architecture",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "Why structure matters, the vocabulary of dependencies, SOLID, and the one rule behind Clean Architecture.",
+      "level": "beginner"
+    },
+    {
+      "id": "layers",
+      "title": "The layers",
+      "blurb": "Rebuild the café's order system from the inside out: entities, use cases, ports, adapters, wiring and tests.",
+      "level": "intermediate"
+    },
+    {
+      "id": "at-scale",
+      "title": "Architecture at scale",
+      "blurb": "Components, code organization, boundaries, details and trade-offs, picked as you need them.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Clean Architecture step by step: keep a system's business rules independent of frameworks, databases and UI, with one running example, quizzes and progress tracking.",
+  "brand": {
+    "color": "#2563eb",
+    "scale": {
+      "50": "#eff6ff",
+      "100": "#dbeafe",
+      "200": "#bfdbfe",
+      "300": "#93c5fd",
+      "400": "#60a5fa",
+      "500": "#3b82f6",
+      "600": "#2563eb",
+      "700": "#1d4ed8",
+      "800": "#1e40af",
+      "900": "#1e3a8a",
+      "950": "#172554"
+    },
+    "gradient": ["#3b82f6", "#2563eb", "#4f46e5"],
+    "gradientDark": ["#60a5fa", "#3b82f6", "#818cf8"]
+  },
+  "home": {
+    "badge": "Rebuilt as a clear path for beginners",
+    "headline": ["Learn ", "Clean Architecture", " one clear step at a time."],
+    "searchExamples": ["Dependency Rule", "Use case", "Presenter"]
+  },
+  "codeLanguages": ["typescript", "bash", "json", "sql"]
+}

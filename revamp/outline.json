@@ -1,0 +1,184 @@
+{
+  "tracks": [
+    {"id": "foundations", "title": "Foundations", "level": "beginner",
+     "blurb": "Why structure matters, the vocabulary of dependencies, SOLID, and the one rule behind Clean Architecture."},
+    {"id": "layers", "title": "The layers", "level": "intermediate",
+     "blurb": "Rebuild the café's order system from the inside out: entities, use cases, ports, adapters, wiring and tests."},
+    {"id": "at-scale", "title": "Architecture at scale", "level": "advanced",
+     "blurb": "Components, code organization, boundaries, details and trade-offs, picked as you need them."}
+  ],
+  "chapters": [
+    {"n": 1, "id": "software-architecture", "track": "foundations", "title": "Software architecture",
+     "blurb": "What architecture is, why the cost of change matters, and the big picture of Clean Architecture.",
+     "lessons": [
+       {"slug": "software-architecture", "title": "Software architecture", "kind": "concept", "from": [2, 1],
+        "content": "What architecture is; behaviour vs. structure; \"software is meant to be soft\"; why the cost of change is what kills projects; the café's order script as the starting point."},
+       {"slug": "clean-architecture", "title": "Clean Architecture", "kind": "concept", "from": [1],
+        "content": "The big picture: business rules independent of UI, database and frameworks; the layers as an example, not a law; the Dependency Rule in one sentence; Clean vs. Hexagonal vs. Onion, attributed correctly."}
+     ]},
+    {"n": 2, "id": "dependencies", "track": "foundations", "title": "Dependencies",
+     "blurb": "What a dependency is, which way it points, and how tangled code becomes hard to change.",
+     "lessons": [
+       {"slug": "dependencies", "title": "Dependencies", "kind": "concept", "from": [3],
+        "content": "What a dependency is (an import, a name mentioned); drawing arrows; incoming and outgoing; stable vs. likely-to-change modules; why direction matters most."},
+       {"slug": "coupling-and-cohesion", "title": "Coupling and cohesion", "kind": "concept", "from": [3],
+        "content": "Tight vs. loose coupling, high vs. low cohesion, shown on the café script."}
+     ]},
+    {"n": 3, "id": "solid", "track": "foundations", "title": "SOLID principles",
+     "blurb": "Five design principles for classes and modules that Clean Architecture builds on.",
+     "lessons": [
+       {"slug": "single-responsibility-principle", "title": "The Single Responsibility Principle", "kind": "concept", "from": [4],
+        "content": "\"One reason to change\" = one group of people who ask for changes; the \"do one thing\" misreading."},
+       {"slug": "open-closed-principle", "title": "The Open-Closed Principle", "kind": "concept", "from": [4],
+        "content": "Adding behaviour without editing working code; protecting important code from changes in less important code."},
+       {"slug": "liskov-and-interface-segregation", "title": "Liskov substitution and interface segregation", "kind": "concept", "from": [4],
+        "content": "Subtypes that keep their promises; small interfaces so code doesn't depend on what it doesn't use."}
+     ]},
+    {"n": 4, "id": "dependency-inversion", "track": "foundations", "title": "Dependency inversion",
+     "blurb": "Making important code depend on an interface instead of on the details it uses.",
+     "lessons": [
+       {"slug": "dependency-inversion-principle", "title": "The Dependency Inversion Principle", "kind": "concept", "from": [5],
+        "content": "Depend on an interface, not on a concrete class; what exactly gets \"inverted\"; the important side owns the interface."},
+       {"slug": "dependency-injection-and-ioc", "title": "Dependency injection and inversion of control", "kind": "concept", "from": [5, 13],
+        "content": "Three different ideas that people mix up; passing dependencies in by hand; what you don't need to invert (Date, Math, the language's own types)."}
+     ]},
+    {"n": 5, "id": "dependency-rule", "track": "foundations", "title": "The Dependency Rule",
+     "blurb": "The one rule that defines Clean Architecture, and how control can flow outward while code points inward.",
+     "lessons": [
+       {"slug": "dependency-rule", "title": "The Dependency Rule", "kind": "concept", "from": [6, 1],
+        "content": "The rule, precisely; the four layers in detail; legal and illegal imports; ordering code by level."},
+       {"slug": "flow-of-control", "title": "Flow of control and source-code dependencies", "kind": "concept", "from": [6, 10],
+        "content": "Control flows out to the database while the source arrow points in; how an interface makes that possible (stepped diagram)."},
+       {"slug": "tangled-dependencies", "title": "Tangled dependencies", "kind": "troubleshoot", "from": [],
+        "content": "The café script breaks when the database changes: find the illegal arrows, then invert one with an interface."}
+     ]},
+    {"n": 6, "id": "entities", "track": "layers", "title": "Entities",
+     "blurb": "The business rules at the centre: objects that would exist even without the app.",
+     "lessons": [
+       {"slug": "entities", "title": "Entities", "kind": "concept", "from": [7, 12],
+        "content": "Rules that would exist even without the app (an order's total, the loyalty stamp rule); protecting invariants; why entities import nothing. First node --test check."},
+       {"slug": "value-objects", "title": "Value objects", "kind": "task", "from": [12],
+        "content": "Money in cents: immutable, compared by value; entity vs. value object."},
+       {"slug": "rich-and-anemic-models", "title": "Rich and anemic domain models", "kind": "concept", "from": [12, 23],
+        "content": "Where business rules should live; the anemic model and rules that leak into use cases; how this relates to Domain-Driven Design (briefly, attributed)."}
+     ]},
+    {"n": 7, "id": "use-cases", "track": "layers", "title": "Use cases",
+     "blurb": "What the application does with the entities, written as one class per job.",
+     "lessons": [
+       {"slug": "use-cases", "title": "Use cases", "kind": "concept", "from": [7],
+        "content": "Application rules (place an order) vs. business rules; what a use case may and may not know; sorting rules into the two."},
+       {"slug": "use-case-interactors", "title": "Use-case interactors", "kind": "task", "from": [11],
+        "content": "Writing PlaceOrder: input → load → let the entities decide → save → report. The interactor coordinates, the entities decide."},
+       {"slug": "request-and-response-models", "title": "Request and response models", "kind": "concept", "from": [10, 6, 23],
+        "content": "The plain data that crosses a boundary; why entities never go out and HTTP requests never come in."}
+     ]},
+    {"n": 8, "id": "ports", "track": "layers", "title": "Ports and boundaries",
+     "blurb": "The interfaces at the edge of the core, and how a request crosses them.",
+     "lessons": [
+       {"slug": "ports-and-adapters", "title": "Ports and adapters", "kind": "concept", "from": [9],
+        "content": "Cockburn's Hexagonal architecture; driving and driven sides; how it maps onto Clean Architecture's layers."},
+       {"slug": "input-and-output-ports", "title": "Input and output ports", "kind": "task", "from": [10],
+        "content": "The use case's input interface, the output (presenter) interface, gateway interfaces, and who owns each; one request crossing step by step."}
+     ]},
+    {"n": 9, "id": "interface-adapters", "track": "layers", "title": "Interface adapters",
+     "blurb": "The translators between the core and the outside world: controllers, presenters and gateways.",
+     "lessons": [
+       {"slug": "controllers", "title": "Controllers", "kind": "task", "from": [8],
+        "content": "Turning a web request (node:http) and a counter-terminal command into the same request model; keeping controllers thin."},
+       {"slug": "presenters-and-view-models", "title": "Presenters and view models", "kind": "task", "from": [15],
+        "content": "Response model → view model; the Humble Object pattern; a JSON presenter and a printed-receipt presenter for one use case."},
+       {"slug": "gateways-and-repositories", "title": "Gateways and repositories", "kind": "task", "from": [14],
+        "content": "OrderRepository owned by the use case; an in-memory and a SQLite version; mapping rows to entities inside the gateway; swapping the database without touching the use case."}
+     ]},
+    {"n": 10, "id": "composition-root", "track": "layers", "title": "The composition root",
+     "blurb": "The one place that creates the concrete classes and plugs them together.",
+     "lessons": [
+       {"slug": "main-component", "title": "The Main component", "kind": "task", "from": [13, 8],
+        "content": "main.ts as the one place that knows every concrete class; wiring by hand; a test setup and a café setup."},
+       {"slug": "di-containers", "title": "Dependency injection containers", "kind": "concept", "from": [13],
+        "content": "Injection styles; when a container helps and what it hides; frameworks' DI (Angular, NestJS) seen as a detail."}
+     ]},
+    {"n": 11, "id": "testing", "track": "layers", "title": "Testing",
+     "blurb": "Fast tests through the use case's boundary, and the whole order system put together.",
+     "lessons": [
+       {"slug": "testing-through-the-boundary", "title": "Testing through the boundary", "kind": "task", "from": [16],
+        "content": "Testing PlaceOrder with an in-memory gateway and a spy presenter, using node:test; testability as a result, not the goal."},
+       {"slug": "test-doubles-and-test-pyramid", "title": "Test doubles and the test pyramid", "kind": "concept", "from": [16],
+        "content": "Dummy, stub, spy, mock, fake; many fast tests in the middle, few slow ones at the edges; the fragile-test problem."},
+       {"slug": "project-cafe-order-system", "title": "Project: the café order system", "kind": "build", "from": [24],
+        "content": "Put Track 2 together: place and cancel an order, web API and counter terminal, SQLite, tests; trace one request through every file."}
+     ]},
+    {"n": 12, "id": "components", "track": "at-scale", "title": "Components",
+     "blurb": "Which classes belong in one component, and how components may depend on each other.",
+     "lessons": [
+       {"slug": "component-cohesion", "title": "Component cohesion", "kind": "concept", "from": [18],
+        "content": "What goes together in one component: REP, CCP, CRP and the tension between them."},
+       {"slug": "component-coupling", "title": "Component coupling", "kind": "concept", "from": [18],
+        "content": "No cycles (ADP) and breaking one; depending toward stability (SDP, the instability number); stable = abstract (SAP); the Main Sequence."}
+     ]},
+    {"n": 13, "id": "code-organization", "track": "at-scale", "title": "Code organization",
+     "blurb": "Folders and packages that show what the system does, and checks that keep the rule from breaking.",
+     "lessons": [
+       {"slug": "screaming-architecture", "title": "Screaming architecture", "kind": "concept", "from": [17],
+        "content": "Folders that say \"café orders\", not \"controllers / services\"; package by layer vs. by feature; it does not mean \"no framework\"."},
+       {"slug": "packaging-strategies", "title": "Packaging strategies", "kind": "concept", "from": [19],
+        "content": "By layer, by feature, ports and adapters, by component (Simon Brown's chapter in the book); the modular monolith."},
+       {"slug": "enforcing-the-dependency-rule", "title": "Enforcing the Dependency Rule", "kind": "task", "from": [19],
+        "content": "Making an illegal import fail: package exports, separate packages in a workspace, and a dependency check in CI."}
+     ]},
+    {"n": 14, "id": "boundaries", "track": "at-scale", "title": "Boundaries",
+     "blurb": "How strong a boundary should be, cheaper partial boundaries, and what services really change.",
+     "lessons": [
+       {"slug": "boundary-strength", "title": "Boundary strength", "kind": "concept", "from": [19, 21],
+        "content": "From folders to packages to processes to services: what each kind of boundary costs and buys."},
+       {"slug": "partial-boundaries", "title": "Partial boundaries", "kind": "concept", "from": [20],
+        "content": "When a full boundary costs too much: skip the last step, a one-sided boundary, a facade; boundaries as options you take later."},
+       {"slug": "services", "title": "Services", "kind": "concept", "from": [21],
+        "content": "A service boundary is a deployment decision, not an architecture; the \"services decouple everything\" fallacy; Clean Architecture inside each service."}
+     ]},
+    {"n": 15, "id": "details", "track": "at-scale", "title": "Details",
+     "blurb": "Frameworks, databases and the web as tools at the edge, not the centre of the design.",
+     "lessons": [
+       {"slug": "frameworks-as-details", "title": "Frameworks as details", "kind": "concept", "from": [22, 8],
+        "content": "The one-sided \"marriage\" with a framework; keeping it at the edge; coupling on purpose when it's worth it."},
+       {"slug": "database-and-web-as-details", "title": "The database and the web as details", "kind": "concept", "from": [22, 14],
+        "content": "The data model vs. the database product; ORMs and Active Record; the web as just another way in."}
+     ]},
+    {"n": 16, "id": "trade-offs", "track": "at-scale", "title": "Trade-offs",
+     "blurb": "What Clean Architecture costs, when not to use all of it, and a final feature end to end.",
+     "lessons": [
+       {"slug": "cost-of-clean-architecture", "title": "The cost of Clean Architecture", "kind": "concept", "from": [23],
+        "content": "What you really pay (more files, indirection, mapping); over-abstraction; rules followed without judgment."},
+       {"slug": "choosing-how-much-architecture", "title": "Choosing how much architecture", "kind": "concept", "from": [23, 1],
+        "content": "When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide."},
+       {"slug": "project-new-feature", "title": "Project: a new feature", "kind": "build", "from": [24],
+        "content": "Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it."}
+     ]}
+  ],
+  "legacy": [
+    {"n": 1, "slug": "what-is-clean-architecture", "title": "What Is Clean Architecture?", "lessons": ["clean-architecture", "dependency-rule"]},
+    {"n": 2, "slug": "why-architecture-matters", "title": "Why Architecture Matters", "lessons": ["software-architecture"]},
+    {"n": 3, "slug": "coupling-cohesion-and-dependencies", "title": "Coupling, Cohesion, and Dependencies", "lessons": ["dependencies", "coupling-and-cohesion"]},
+    {"n": 4, "slug": "solid-principles-overview", "title": "The SOLID Principles", "lessons": ["single-responsibility-principle", "open-closed-principle", "liskov-and-interface-segregation"]},
+    {"n": 5, "slug": "dependency-inversion-principle", "title": "The Dependency Inversion Principle", "lessons": ["dependency-inversion-principle", "dependency-injection-and-ioc"]},
+    {"n": 6, "slug": "the-dependency-rule", "title": "The Dependency Rule", "lessons": ["dependency-rule", "flow-of-control"]},
+    {"n": 7, "slug": "entities-and-use-cases", "title": "Entities and Use Cases", "lessons": ["entities", "use-cases"]},
+    {"n": 8, "slug": "interface-adapters-and-frameworks", "title": "Interface Adapters and Frameworks", "lessons": ["controllers", "main-component"]},
+    {"n": 9, "slug": "ports-and-adapters-hexagonal", "title": "Ports and Adapters (Hexagonal)", "lessons": ["ports-and-adapters"]},
+    {"n": 10, "slug": "crossing-boundaries", "title": "Crossing Boundaries", "lessons": ["request-and-response-models", "input-and-output-ports"]},
+    {"n": 11, "slug": "use-case-interactors", "title": "Use-Case Interactors", "lessons": ["use-case-interactors"]},
+    {"n": 12, "slug": "entities-and-domain-model", "title": "Entities and the Domain Model", "lessons": ["value-objects", "rich-and-anemic-models"]},
+    {"n": 13, "slug": "dependency-injection-and-wiring", "title": "Dependency Injection and Wiring", "lessons": ["main-component", "di-containers"]},
+    {"n": 14, "slug": "gateways-and-persistence", "title": "Gateways and Persistence", "lessons": ["gateways-and-repositories"]},
+    {"n": 15, "slug": "presenters-and-the-ui", "title": "Presenters and the UI", "lessons": ["presenters-and-view-models"]},
+    {"n": 16, "slug": "testing-across-boundaries", "title": "Testing Across Boundaries", "lessons": ["testing-through-the-boundary", "test-doubles-and-test-pyramid"]},
+    {"n": 17, "slug": "screaming-architecture", "title": "Screaming Architecture", "lessons": ["screaming-architecture"]},
+    {"n": 18, "slug": "component-principles", "title": "Component Cohesion and Coupling", "lessons": ["component-cohesion", "component-coupling"]},
+    {"n": 19, "slug": "organizing-modules-and-boundaries", "title": "Organizing Modules and Boundaries", "lessons": ["packaging-strategies", "enforcing-the-dependency-rule", "boundary-strength"]},
+    {"n": 20, "slug": "partial-and-evolving-boundaries", "title": "Partial and Evolving Boundaries", "lessons": ["partial-boundaries"]},
+    {"n": 21, "slug": "microservices-and-boundaries", "title": "Services and Boundaries", "lessons": ["boundary-strength", "services"]},
+    {"n": 22, "slug": "frameworks-and-details", "title": "Frameworks and Databases as Details", "lessons": ["frameworks-as-details", "database-and-web-as-details"]},
+    {"n": 23, "slug": "pitfalls-and-tradeoffs", "title": "Pitfalls and Trade-offs", "lessons": ["cost-of-clean-architecture", "choosing-how-much-architecture"]},
+    {"n": 24, "slug": "capstone-end-to-end", "title": "Capstone: A System End to End", "lessons": ["project-cafe-order-system", "project-new-feature"]}
+  ]
+}
