@@ -66,13 +66,49 @@
       "900": "#1e3a8a",
       "950": "#172554"
     },
-    "gradient": ["#3b82f6", "#2563eb", "#4f46e5"],
-    "gradientDark": ["#60a5fa", "#3b82f6", "#818cf8"]
+    "gradient": [
+      "#3b82f6",
+      "#2563eb",
+      "#4f46e5"
+    ],
+    "gradientDark": [
+      "#60a5fa",
+      "#3b82f6",
+      "#818cf8"
+    ]
   },
   "home": {
     "badge": "Rebuilt as a clear path for beginners",
-    "headline": ["Learn ", "Clean Architecture", " one clear step at a time."],
-    "searchExamples": ["Dependency Rule", "Use case", "Presenter"]
+    "headline": [
+      "Learn ",
+      "Clean Architecture",
+      " one clear step at a time."
+    ],
+    "searchExamples": [
+      "Dependency Rule",
+      "Use case",
+      "Presenter"
+    ],
+    "featuredLesson": "flow-of-control",
+    "featuredCode": {
+      "lang": "typescript",
+      "code": "// The café's rules own the interface...\nexport interface OrderStore {\n  insert(id: string, customer: string, totalCents: number): void;\n}\n// ...and the database code implements it.\nexport class SqliteOrderStore implements OrderStore {\n  insert() { /* SQL lives here, and only here */ }\n}"
+    },
+    "quizPreview": {
+      "topic": "The Dependency Rule",
+      "prompt": "use-cases/place-order.ts imports node:sqlite. Is that allowed?",
+      "options": [
+        "Yes, Node's built-in modules are always allowed",
+        "No, it points from a use case out to a tool",
+        "Only if it uses import type"
+      ],
+      "selected": 1
+    }
   },
-  "codeLanguages": ["typescript", "bash", "json", "sql"]
+  "codeLanguages": [
+    "typescript",
+    "bash",
+    "json",
+    "sql"
+  ]
 }
