@@ -100,6 +100,14 @@
     "definedIn": "coupling-and-cohesion"
   },
   {
+    "term": "decorator",
+    "aliases": [
+      "decorators"
+    ],
+    "definition": "A @Something() line above a class or method that frameworks use to add behaviour or register it; not supported by Node's built-in TypeScript support.",
+    "definedIn": "di-containers"
+  },
+  {
     "term": "dependency",
     "aliases": [
       "dependencies",
@@ -141,6 +149,15 @@
     ],
     "definition": "A tool the system uses but whose choice should not shape the business rules, such as the database, the web server, the UI or a framework.",
     "definedIn": "software-architecture"
+  },
+  {
+    "term": "DI container",
+    "aliases": [
+      "dependency injection container",
+      "container"
+    ],
+    "definition": "An object that stores recipes for creating objects and creates them, with their dependencies, on request.",
+    "definedIn": "di-containers"
   },
   {
     "term": "domain model",
@@ -339,6 +356,15 @@
     "definedIn": "dependency-inversion-principle"
   },
   {
+    "term": "Main component",
+    "aliases": [
+      "Main",
+      "composition root"
+    ],
+    "definition": "The one place, such as main.ts, that creates every concrete object, connects them and starts the program; the lowest-level code, imported by nothing.",
+    "definedIn": "main-component"
+  },
+  {
     "term": "module",
     "aliases": [
       "modules"
@@ -432,6 +458,14 @@
     ],
     "definition": "A module should be responsible to one, and only one, actor: one group of people who would ask for it to change.",
     "definedIn": "single-responsibility-principle"
+  },
+  {
+    "term": "singleton",
+    "aliases": [
+      "singletons"
+    ],
+    "definition": "An object that exists only once, here once per container, and is shared by everything that asks for it.",
+    "definedIn": "di-containers"
   },
   {
     "term": "software architecture",

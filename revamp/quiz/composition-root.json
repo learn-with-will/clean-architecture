@@ -1,0 +1,119 @@
+[
+  {
+    "id": "main-01",
+    "topic": "composition-root",
+    "lesson": "main-component",
+    "type": "single-choice",
+    "prompt": "Which file in the café knows every concrete class?",
+    "explanation": "main.ts, the Main component (composition root), creates all the concrete objects and connects them. Nothing imports it.",
+    "options": [
+      { "id": "a", "text": "src/main.ts" },
+      { "id": "b", "text": "src/orders/place-order.ts" },
+      { "id": "c", "text": "src/orders/order.ts" },
+      { "id": "d", "text": "src/web/order-controller.ts" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "main-02",
+    "topic": "composition-root",
+    "lesson": "main-component",
+    "type": "single-choice",
+    "prompt": "Why is the Main component called the lowest-level part of the system?",
+    "explanation": "It knows every detail: which database file, which port, which concrete classes. That makes it the most concrete code, further out than any adapter.",
+    "options": [
+      { "id": "a", "text": "It runs first" },
+      { "id": "b", "text": "It knows every detail: concrete classes, file names, ports" },
+      { "id": "c", "text": "It is the shortest file" },
+      { "id": "d", "text": "It contains the business rules" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "main-03",
+    "topic": "composition-root",
+    "lesson": "main-component",
+    "type": "single-choice",
+    "prompt": "How do you run the café without a database file?",
+    "explanation": "Change one line in main.ts: use new InMemoryOrders() instead of the SQLite gateway. Both implement OrderRepository, so nothing else changes.",
+    "options": [
+      { "id": "a", "text": "Edit PlaceOrder to skip saving" },
+      { "id": "b", "text": "Replace the SQLite gateway with InMemoryOrders in main.ts" },
+      { "id": "c", "text": "Delete cafe.db while it runs" },
+      { "id": "d", "text": "Add an if statement to the Order entity" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "main-04",
+    "topic": "composition-root",
+    "lesson": "main-component",
+    "type": "multiple-choice",
+    "prompt": "Which belong in main.ts? Select all that apply.",
+    "explanation": "Main creates concrete objects, chooses settings such as the file name and port, and starts the program. Business rules belong in entities and use cases.",
+    "options": [
+      { "id": "a", "text": "Creating SqliteOrders with the database file" },
+      { "id": "b", "text": "Choosing port 3000" },
+      { "id": "c", "text": "Starting the web server or the terminal" },
+      { "id": "d", "text": "Checking whether an item is sold out" }
+    ],
+    "answer": ["a", "b", "c"]
+  },
+  {
+    "id": "main-05",
+    "topic": "composition-root",
+    "lesson": "di-containers",
+    "type": "match-pair",
+    "prompt": "Match each container method to what it does.",
+    "explanation": "register() stores a recipe for creating something; resolve() follows the recipe (once) and returns the object.",
+    "pairs": [
+      { "left": "register()", "right": "Stores a recipe for creating an object" },
+      { "left": "resolve()", "right": "Creates the object with its dependencies, or returns the one already made" }
+    ]
+  },
+  {
+    "id": "main-06",
+    "topic": "composition-root",
+    "lesson": "di-containers",
+    "type": "single-choice",
+    "prompt": "Forgetting a constructor argument when wiring by hand gives TS2554 at compile time. What happens when you resolve a name that was never registered in the lesson's container?",
+    "explanation": "It compiles, and fails only when the program runs: Error: Nothing registered as \"kitchen\".",
+    "options": [
+      { "id": "a", "text": "A compile error, just like hand wiring" },
+      { "id": "b", "text": "An error only when the program runs" },
+      { "id": "c", "text": "It silently returns undefined forever" },
+      { "id": "d", "text": "The container creates a default object" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "main-07",
+    "topic": "composition-root",
+    "lesson": "di-containers",
+    "type": "single-choice",
+    "prompt": "Why should PlaceOrder not carry a framework's container decorator?",
+    "explanation": "The decorator is an import from the framework, so the use case would depend on an outer detail. Register plain use cases from outer code instead.",
+    "options": [
+      { "id": "a", "text": "Decorators are slow" },
+      { "id": "b", "text": "It makes the use case import the framework, an outward dependency" },
+      { "id": "c", "text": "Use cases cannot have decorators in TypeScript" },
+      { "id": "d", "text": "It would break the Order entity" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "main-08",
+    "topic": "composition-root",
+    "lesson": "di-containers",
+    "type": "single-choice",
+    "prompt": "When does a DI container start to pay for itself?",
+    "explanation": "When the wiring is genuinely large: many objects, long dependency chains, different lifetimes, or a framework that already uses one.",
+    "options": [
+      { "id": "a", "text": "Always, from the first class" },
+      { "id": "b", "text": "When there are many objects, long chains or different lifetimes" },
+      { "id": "c", "text": "Never; containers are an anti-pattern" },
+      { "id": "d", "text": "Only when there is no TypeScript" }
+    ],
+    "answer": "b"
+  }
+]

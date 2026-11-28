@@ -1,0 +1,6 @@
+[
+  {"term": "Main component", "aliases": ["Main", "composition root"], "definition": "The one place, such as main.ts, that creates every concrete object, connects them and starts the program; the lowest-level code, imported by nothing.", "definedIn": "main-component"},
+  {"term": "DI container", "aliases": ["dependency injection container", "container"], "definition": "An object that stores recipes for creating objects and creates them, with their dependencies, on request.", "definedIn": "di-containers"},
+  {"term": "singleton", "aliases": ["singletons"], "definition": "An object that exists only once, here once per container, and is shared by everything that asks for it.", "definedIn": "di-containers"},
+  {"term": "decorator", "aliases": ["decorators"], "definition": "A @Something() line above a class or method that frameworks use to add behaviour or register it; not supported by Node's built-in TypeScript support.", "definedIn": "di-containers"}
+]

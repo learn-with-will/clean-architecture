@@ -102,8 +102,8 @@ _The one place that creates the concrete classes and plugs them together._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 10.1 | **The Main component** | `main-component` | How-to | main.ts as the one place that knows every concrete class; wiring by hand; a test setup and a café setup. | L13 `dependency-injection-and-wiring`, L8 `interface-adapters-and-frameworks` | ⬜ |
-| 10.2 | **Dependency injection containers** | `di-containers` | Concept | Injection styles; when a container helps and what it hides; frameworks' DI (Angular, NestJS) seen as a detail. | L13 `dependency-injection-and-wiring` | ⬜ |
+| 10.1 | **The Main component** | `main-component` | How-to | main.ts as the one place that knows every concrete class; wiring by hand; a test setup and a café setup. | L13 `dependency-injection-and-wiring`, L8 `interface-adapters-and-frameworks` | ✅ |
+| 10.2 | **Dependency injection containers** | `di-containers` | Concept | Injection styles; when a container helps and what it hides; frameworks' DI (Angular, NestJS) seen as a detail. | L13 `dependency-injection-and-wiring` | ✅ |
 
 ### 11. Testing
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 23 written.
+**41 lessons**, 25 written.
