@@ -1,0 +1,62 @@
+[
+  {
+    "term": "business rule",
+    "aliases": [
+      "business rules"
+    ],
+    "definition": "A rule that makes the software worth having, such as how an order's total is worked out; it would exist even without the software.",
+    "definedIn": "clean-architecture"
+  },
+  {
+    "term": "Clean Architecture",
+    "aliases": [],
+    "definition": "Robert C. Martin's design (2012, book 2017) that keeps business rules independent of frameworks, UI, database and the outside world, held together by the Dependency Rule.",
+    "definedIn": "clean-architecture"
+  },
+  {
+    "term": "Dependency Rule",
+    "aliases": [
+      "the Dependency Rule"
+    ],
+    "definition": "Source-code dependencies may only point inwards, towards the more important, more stable code.",
+    "definedIn": "clean-architecture"
+  },
+  {
+    "term": "detail",
+    "aliases": [
+      "details"
+    ],
+    "definition": "A tool the system uses but whose choice should not shape the business rules, such as the database, the web server, the UI or a framework.",
+    "definedIn": "software-architecture"
+  },
+  {
+    "term": "Hexagonal architecture",
+    "aliases": [
+      "Ports and Adapters"
+    ],
+    "definition": "Alistair Cockburn's design (2005): the application in the middle offers and needs ports (interfaces), and adapters plug the outside world into them.",
+    "definedIn": "clean-architecture"
+  },
+  {
+    "term": "Onion architecture",
+    "aliases": [],
+    "definition": "Jeffrey Palermo's design (2008): layers like an onion with the domain model in the centre.",
+    "definedIn": "clean-architecture"
+  },
+  {
+    "term": "software architecture",
+    "aliases": [
+      "architecture"
+    ],
+    "definition": "The way a system is divided into parts and the way those parts may talk to and depend on each other: the decisions that are expensive to change later.",
+    "definedIn": "software-architecture"
+  },
+  {
+    "term": "source-code dependency",
+    "aliases": [
+      "source-code dependencies"
+    ],
+    "definition": "One file naming another: an import, a class name or a type written in the code.",
+    "definedIn": "clean-architecture"
+  }
+]

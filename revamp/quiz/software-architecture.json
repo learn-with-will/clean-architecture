@@ -1,0 +1,126 @@
+[
+  {
+    "id": "arch-01",
+    "topic": "software-architecture",
+    "lesson": "software-architecture",
+    "type": "single-choice",
+    "prompt": "Which description of software architecture matches lesson 1.1?",
+    "explanation": "Architecture is the shape of a system: how it is divided into parts and how those parts may depend on each other. Folder names and frameworks are not the architecture.",
+    "options": [
+      { "id": "a", "text": "The framework and database a project uses" },
+      { "id": "b", "text": "How a system is divided into parts and how those parts depend on each other" },
+      { "id": "c", "text": "The diagrams drawn before coding starts" },
+      { "id": "d", "text": "The folder names in the repository" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "arch-02",
+    "topic": "software-architecture",
+    "lesson": "software-architecture",
+    "type": "multiple-choice",
+    "prompt": "The café's one-file order script works. Which of these later requests are harder because everything is in one file? Select all that apply.",
+    "explanation": "The price loop, the SQL and the HTTP code share the same lines, so a second way in, a new rule, a test of totals and a new database all have to touch that file.",
+    "options": [
+      { "id": "a", "text": "Adding a counter terminal that places orders too" },
+      { "id": "b", "text": "Testing that totals are right without a web server" },
+      { "id": "c", "text": "Swapping SQLite for another database" },
+      { "id": "d", "text": "Adding a loyalty-card rule to the total" }
+    ],
+    "answer": ["a", "b", "c", "d"]
+  },
+  {
+    "id": "arch-03",
+    "topic": "software-architecture",
+    "lesson": "software-architecture",
+    "type": "match-pair",
+    "prompt": "Match each value of a program to what it means.",
+    "explanation": "Behaviour is what the program does today. Structure is how easy it is to change, which only becomes visible when a change is needed.",
+    "pairs": [
+      { "left": "Behaviour", "right": "What the program does today" },
+      { "left": "Structure", "right": "How easy the program is to change" }
+    ]
+  },
+  {
+    "id": "arch-04",
+    "topic": "software-architecture",
+    "lesson": "software-architecture",
+    "type": "single-choice",
+    "prompt": "The café's script answered an order for a \"muffin\" (not on the menu) with a total of \"$NaN\". What does the lesson say this shows?",
+    "explanation": "The script has no place for café rules such as \"only items on the menu\", so the rule is simply missing and nobody knows where it should go.",
+    "options": [
+      { "id": "a", "text": "SQLite cannot store prices" },
+      { "id": "b", "text": "There is no clear place in the code for the café's business rules" },
+      { "id": "c", "text": "The web server must be replaced" },
+      { "id": "d", "text": "TypeScript cannot add numbers" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "arch-05",
+    "topic": "software-architecture",
+    "lesson": "clean-architecture",
+    "type": "ordering",
+    "prompt": "Put the four layers of the usual Clean Architecture picture in order, from the centre outwards.",
+    "explanation": "Entities are in the centre, then use cases, then interface adapters, and frameworks and drivers form the outer ring.",
+    "items": [
+      { "id": "adapters", "text": "Interface adapters" },
+      { "id": "entities", "text": "Entities" },
+      { "id": "frameworks", "text": "Frameworks and drivers" },
+      { "id": "usecases", "text": "Use cases" }
+    ],
+    "answer": ["entities", "usecases", "adapters", "frameworks"]
+  },
+  {
+    "id": "arch-06",
+    "topic": "software-architecture",
+    "lesson": "clean-architecture",
+    "type": "fill-blank",
+    "prompt": "The Dependency Rule says that source-code dependencies can only point ____.",
+    "explanation": "Code may only depend on rings further in. The outer rings know about the inner ones, never the other way round.",
+    "answer": ["inwards", "inward", "in"]
+  },
+  {
+    "id": "arch-07",
+    "topic": "software-architecture",
+    "lesson": "clean-architecture",
+    "type": "single-choice",
+    "prompt": "Does Clean Architecture require exactly four layers?",
+    "explanation": "Four rings are an example. A system can have more or fewer; the Dependency Rule is what must always hold.",
+    "options": [
+      { "id": "a", "text": "Yes, four layers is the definition" },
+      { "id": "b", "text": "No, the number can change, but dependencies must still point inwards" },
+      { "id": "c", "text": "No, and dependencies may point either way in small systems" },
+      { "id": "d", "text": "Yes, but only in TypeScript projects" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "arch-08",
+    "topic": "software-architecture",
+    "lesson": "clean-architecture",
+    "type": "match-pair",
+    "prompt": "Match each design to the person who described it.",
+    "explanation": "Ports and Adapters (Hexagonal) is Alistair Cockburn's, Onion is Jeffrey Palermo's, and Clean Architecture is Robert C. Martin's. They share an idea but are separate designs.",
+    "pairs": [
+      { "left": "Ports and Adapters (Hexagonal)", "right": "Alistair Cockburn" },
+      { "left": "Onion architecture", "right": "Jeffrey Palermo" },
+      { "left": "Clean Architecture", "right": "Robert C. Martin" }
+    ]
+  },
+  {
+    "id": "arch-09",
+    "topic": "software-architecture",
+    "lesson": "clean-architecture",
+    "type": "single-choice",
+    "prompt": "In the café, where does the rule \"an order needs at least one item\" belong?",
+    "explanation": "It is a business rule that is true for every order the café takes, so it belongs with the entities in the centre, not in the web handler or the SQL.",
+    "options": [
+      { "id": "a", "text": "Entities" },
+      { "id": "b", "text": "Interface adapters" },
+      { "id": "c", "text": "Frameworks and drivers" },
+      { "id": "d", "text": "The database schema only" }
+    ],
+    "answer": "a"
+  }
+]

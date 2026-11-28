@@ -12,8 +12,8 @@ _What architecture is, why the cost of change matters, and the big picture of Cl
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 1.1 | **Software architecture** | `software-architecture` | Concept | What architecture is; behaviour vs. structure; "software is meant to be soft"; why the cost of change is what kills projects; the café's order script as the starting point. | L2 `why-architecture-matters`, L1 `what-is-clean-architecture` | ⬜ |
-| 1.2 | **Clean Architecture** | `clean-architecture` | Concept | The big picture: business rules independent of UI, database and frameworks; the layers as an example, not a law; the Dependency Rule in one sentence; Clean vs. Hexagonal vs. Onion, attributed correctly. | L1 `what-is-clean-architecture` | ⬜ |
+| 1.1 | **Software architecture** | `software-architecture` | Concept | What architecture is; behaviour vs. structure; "software is meant to be soft"; why the cost of change is what kills projects; the café's order script as the starting point. | L2 `why-architecture-matters`, L1 `what-is-clean-architecture` | ✅ |
+| 1.2 | **Clean Architecture** | `clean-architecture` | Concept | The big picture: business rules independent of UI, database and frameworks; the layers as an example, not a law; the Dependency Rule in one sentence; Clean vs. Hexagonal vs. Onion, attributed correctly. | L1 `what-is-clean-architecture` | ✅ |
 
 ### 2. Dependencies
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 2 written.
+**41 lessons**, 4 written.
