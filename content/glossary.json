@@ -139,6 +139,12 @@
     "definedIn": "coupling-and-cohesion"
   },
   {
+    "term": "CRUD",
+    "aliases": [],
+    "definition": "Create, read, update, delete: an app that mostly shows and edits stored records with few business rules.",
+    "definedIn": "choosing-how-much-architecture"
+  },
+  {
     "term": "data model",
     "aliases": [],
     "definition": "What the system needs to remember and how it fits together; part of the design, held in the entities.",
@@ -272,6 +278,14 @@
     "definedIn": "clean-architecture"
   },
   {
+    "term": "extension port",
+    "aliases": [
+      "listener"
+    ],
+    "definition": "A port through which other features can react to a use case, such as OrderPlacedListener, so new features plug in without editing it.",
+    "definedIn": "project-new-feature"
+  },
+  {
     "term": "facade",
     "aliases": [],
     "definition": "A single class that passes each call on to the right class behind it, giving clients one simple entry point.",
@@ -362,6 +376,12 @@
     ],
     "definition": "A dependency that another module has on this one: an arrow pointing at it.",
     "definedIn": "dependencies"
+  },
+  {
+    "term": "indirection",
+    "aliases": [],
+    "definition": "Reaching code through extra steps such as interfaces and adapters instead of calling it directly; useful at boundaries, a cost everywhere else.",
+    "definedIn": "cost-of-clean-architecture"
   },
   {
     "term": "input port",
@@ -546,6 +566,14 @@
     ],
     "definition": "The interface a use case reports its results through, such as PlaceOrderOutput; declared in the use-case layer and implemented by a presenter.",
     "definedIn": "input-and-output-ports"
+  },
+  {
+    "term": "over-abstraction",
+    "aliases": [
+      "architecture astronautics"
+    ],
+    "definition": "Adding interfaces and layers that protect nothing because neither side is important or likely to change.",
+    "definedIn": "cost-of-clean-architecture"
   },
   {
     "term": "package by component",

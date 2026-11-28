@@ -1,0 +1,6 @@
+[
+  {"term": "indirection", "aliases": [], "definition": "Reaching code through extra steps such as interfaces and adapters instead of calling it directly; useful at boundaries, a cost everywhere else.", "definedIn": "cost-of-clean-architecture"},
+  {"term": "over-abstraction", "aliases": ["architecture astronautics"], "definition": "Adding interfaces and layers that protect nothing because neither side is important or likely to change.", "definedIn": "cost-of-clean-architecture"},
+  {"term": "CRUD", "aliases": [], "definition": "Create, read, update, delete: an app that mostly shows and edits stored records with few business rules.", "definedIn": "choosing-how-much-architecture"},
+  {"term": "extension port", "aliases": ["listener"], "definition": "A port through which other features can react to a use case, such as OrderPlacedListener, so new features plug in without editing it.", "definedIn": "project-new-feature"}
+]

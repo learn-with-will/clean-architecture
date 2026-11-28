@@ -3518,5 +3518,237 @@
       }
     ],
     "answer": "b"
+  },
+  {
+    "id": "trade-01",
+    "topic": "trade-offs",
+    "lesson": "cost-of-clean-architecture",
+    "type": "multiple-choice",
+    "prompt": "Which are real, everyday costs of Clean Architecture? Select all that apply.",
+    "explanation": "More files and types, indirection when following a request, mapping at every boundary, and learning the pattern.",
+    "options": [
+      {
+        "id": "a",
+        "text": "More files and types"
+      },
+      {
+        "id": "b",
+        "text": "Indirection when following a request"
+      },
+      {
+        "id": "c",
+        "text": "Mapping data at every boundary"
+      },
+      {
+        "id": "d",
+        "text": "Learning the pattern before changing code confidently"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  {
+    "id": "trade-02",
+    "topic": "trade-offs",
+    "lesson": "cost-of-clean-architecture",
+    "type": "single-choice",
+    "prompt": "How did the clean café compare with the first one-file script in size?",
+    "explanation": "14 source files and 485 lines against 1 file and 21 lines, though the clean café also does much more (cancel, terminal, rejections, tests).",
+    "options": [
+      {
+        "id": "a",
+        "text": "About the same size"
+      },
+      {
+        "id": "b",
+        "text": "About 485 lines in 14 files, against 21 lines in one file"
+      },
+      {
+        "id": "c",
+        "text": "Smaller, because layers remove duplication"
+      },
+      {
+        "id": "d",
+        "text": "Twice as large"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "trade-03",
+    "topic": "trade-offs",
+    "lesson": "cost-of-clean-architecture",
+    "type": "single-choice",
+    "prompt": "An interface sits in front of a class that nothing will ever replace and that holds no important rules. What is that?",
+    "explanation": "Over-abstraction: the interface protects nothing, because neither side is important or volatile, but it still adds files and indirection.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Over-abstraction"
+      },
+      {
+        "id": "b",
+        "text": "The Dependency Rule"
+      },
+      {
+        "id": "c",
+        "text": "A partial boundary"
+      },
+      {
+        "id": "d",
+        "text": "A required port"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "trade-04",
+    "topic": "trade-offs",
+    "lesson": "choosing-how-much-architecture",
+    "type": "multiple-choice",
+    "prompt": "Which signals suggest a system needs strong boundaries? Select all that apply.",
+    "explanation": "Many changing business rules, several ways in or out, a long expected life and several teams all make boundaries pay off. A one-off import script has none of these.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Many business rules that change often"
+      },
+      {
+        "id": "b",
+        "text": "Several ways in or out (web, terminal, app)"
+      },
+      {
+        "id": "c",
+        "text": "A long expected life"
+      },
+      {
+        "id": "d",
+        "text": "A one-off script run once a month"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "trade-05",
+    "topic": "trade-offs",
+    "lesson": "choosing-how-much-architecture",
+    "type": "match-pair",
+    "prompt": "Match each system to a sensible starting design.",
+    "explanation": "A prototype starts as one module; a thin data-entry app can be framework-centred; a system with many rules, several ways in and a long life gets the full design.",
+    "pairs": [
+      {
+        "left": "A prototype for next week",
+        "right": "One module, rules in plain functions"
+      },
+      {
+        "left": "Forms over a database, few rules",
+        "right": "Framework-centred, rules out of the handlers"
+      },
+      {
+        "left": "Many rules, several ways in, long life",
+        "right": "The full design with checked boundaries"
+      }
+    ]
+  },
+  {
+    "id": "trade-06",
+    "topic": "trade-offs",
+    "lesson": "choosing-how-much-architecture",
+    "type": "single-choice",
+    "prompt": "Which habit does lesson 16.2 recommend even for simple systems?",
+    "explanation": "Keep business rules out of HTTP handlers and SQL strings, and keep code that talks to outside systems in its own module. It costs little and keeps the door open.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always add input and output ports"
+      },
+      {
+        "id": "b",
+        "text": "Keep business rules out of handlers and SQL, and outside systems in their own module"
+      },
+      {
+        "id": "c",
+        "text": "Use a DI container"
+      },
+      {
+        "id": "d",
+        "text": "Split into services early"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "trade-07",
+    "topic": "trade-offs",
+    "lesson": "project-new-feature",
+    "type": "single-choice",
+    "prompt": "How does the loyalty feature learn that an order was placed, without orders/ knowing about loyalty?",
+    "explanation": "PlaceOrder gained an extension port (OrderPlacedListener). CollectStamps in loyalty/ implements it, and main.ts passes it in.",
+    "options": [
+      {
+        "id": "a",
+        "text": "PlaceOrder imports CollectStamps"
+      },
+      {
+        "id": "b",
+        "text": "Through an extension port that CollectStamps implements"
+      },
+      {
+        "id": "c",
+        "text": "The web controller calls loyalty after every order"
+      },
+      {
+        "id": "d",
+        "text": "Both read the same database table"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "trade-08",
+    "topic": "trade-offs",
+    "lesson": "project-new-feature",
+    "type": "single-choice",
+    "prompt": "Why did all the earlier tests keep passing after the change to PlaceOrder?",
+    "explanation": "The listeners parameter is optional and empty by default, so existing callers and tests did not change: the Open-Closed Principle at work.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The tests were skipped"
+      },
+      {
+        "id": "b",
+        "text": "The listeners parameter is optional and empty by default"
+      },
+      {
+        "id": "c",
+        "text": "Loyalty runs in a separate service"
+      },
+      {
+        "id": "d",
+        "text": "TypeScript ignores new parameters"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "trade-09",
+    "topic": "trade-offs",
+    "lesson": "project-new-feature",
+    "type": "fill-blank",
+    "prompt": "Three orders of three lattes each give nine stamps. With STAMPS_PER_FREE_DRINK = 9, the card ends with 0 stamps and ____ free drink(s).",
+    "explanation": "Nine stamps make one free drink, leaving none over.",
+    "answer": [
+      "1",
+      "one"
+    ]
   }
 ]

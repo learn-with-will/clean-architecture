@@ -163,8 +163,8 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 16.1 | **The cost of Clean Architecture** | `cost-of-clean-architecture` | Concept | What you really pay (more files, indirection, mapping); over-abstraction; rules followed without judgment. | L23 `pitfalls-and-tradeoffs` | ⬜ |
-| 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
-| 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
+| 16.1 | **The cost of Clean Architecture** | `cost-of-clean-architecture` | Concept | What you really pay (more files, indirection, mapping); over-abstraction; rules followed without judgment. | L23 `pitfalls-and-tradeoffs` | ✅ |
+| 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ✅ |
+| 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ✅ |
 
-**41 lessons**, 38 written.
+**41 lessons**, 41 written.
