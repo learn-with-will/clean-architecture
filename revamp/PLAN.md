@@ -21,11 +21,11 @@ branch `revamp/topics`.
 | Lessons | 24 lessons of about 1,700–2,250 words (47k words) | 41 lessons of about 900–1,200 words |
 | Lesson frame | the same 17 fixed sections in every lesson (*Learning Objectives, Why It Matters, Concept Explanation, Key Terminology, Options and Trade-offs, Real World Analogy, Examples, Worked Example, Common Mistakes, Best Practices, Exercises* ×3, *Flash Cards, Further Reading, Summary*) | *Why you need it* → noun sections → *Common mistakes* → *Recap* |
 | Quiz | 144 questions (6 per lesson), never checked again | about 100–120, 2–3 per lesson, each one checked again |
-| Glossary | none (terms repeated in every lesson's *Key Terminology*) | `content/glossary.json`, about 45 terms |
+| Glossary | none (terms repeated in every lesson's *Key Terminology*) | `content/glossary.json`, about 45 terms (used by the validator to flag terms used before they are defined; not shown as a page) |
 | Examples | a different domain almost every lesson | one running example: Corner Café's order system (see §3) |
 | Code | 32 TypeScript blocks in 24 lessons, no sign they were ever compiled | every snippet type-checked and run (see §5) |
 | Diagrams | 39 ASCII-art boxes in ```text blocks | stepped diagrams and tables where they help |
-| Shell features | none of the shared ones | sign-in and progress sync, glossary, search, tracks, file tabs, myth/fact quotes |
+| Shell features | none of the shared ones | sign-in and progress sync, search, tracks, file tabs, myth/fact quotes |
 
 **Problems found (the same kind Angular had):**
 
@@ -295,6 +295,18 @@ equivalent and are dropped.
   375 px width.
 
 ---
+
+## Status (2026-11-29)
+
+- Steps 0–7 done on `revamp/topics` (not pushed). 41 lessons, 146 quiz questions, 106 glossary terms;
+  `validate --strict` passes; every lesson checked at 375 px.
+- Step 7 checks: all 24 old `/lesson/<slug>` URLs redirect (21 to `/lessons?from=<slug>`, 3 whose slug
+  still exists straight to the lesson), all 24 `/lesson/<slug>/quiz` URLs open the right chapter quiz,
+  and progress saved by the old app (`clean-architecture-learning-progress`, ids `lesson-NN`) is
+  imported into the new lessons and bookmarks.
+- Shell wording seen during the check (shared by all courses, not fixed here): the `/lessons?from=`
+  banner says the old lesson "is now a set of short lessons… one idea each".
+- Step 8 (publish) waits for approval.
 
 ## 6. Steps (⏸ = stop for your review)
 
