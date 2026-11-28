@@ -3296,5 +3296,227 @@
       }
     ],
     "answer": "b"
+  },
+  {
+    "id": "det-01",
+    "topic": "details",
+    "lesson": "frameworks-as-details",
+    "type": "single-choice",
+    "prompt": "Why does Martin call adopting a framework a one-sided commitment?",
+    "explanation": "You shape your code around the framework, while its authors promise you nothing and may change or abandon it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "You commit deeply to it; its authors promise nothing to you"
+      },
+      {
+        "id": "b",
+        "text": "Frameworks only work in one direction of HTTP"
+      },
+      {
+        "id": "c",
+        "text": "You can only use one framework per project"
+      },
+      {
+        "id": "d",
+        "text": "Frameworks cannot be upgraded"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "det-02",
+    "topic": "details",
+    "lesson": "frameworks-as-details",
+    "type": "single-choice",
+    "prompt": "If the café switched from node:http to a web framework, which file would change most?",
+    "explanation": "web-server.ts, which does the routing and request handling. The controller barely changes and orders/ does not change at all.",
+    "options": [
+      {
+        "id": "a",
+        "text": "src/web/web-server.ts"
+      },
+      {
+        "id": "b",
+        "text": "src/orders/order.ts"
+      },
+      {
+        "id": "c",
+        "text": "src/orders/place-order.ts"
+      },
+      {
+        "id": "d",
+        "text": "src/db/sqlite-orders.ts"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "det-03",
+    "topic": "details",
+    "lesson": "frameworks-as-details",
+    "type": "multiple-choice",
+    "prompt": "Which are warning signs that a framework is reaching the centre of the design? Select all that apply.",
+    "explanation": "Entities extending framework classes, use cases needing framework decorators, and framework upgrades editing business rules all mean the framework is in the core. Framework logging in adapters is fine.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Entities must extend a framework base class"
+      },
+      {
+        "id": "b",
+        "text": "Use cases need framework decorators to be created"
+      },
+      {
+        "id": "c",
+        "text": "Upgrading the framework means editing business rules"
+      },
+      {
+        "id": "d",
+        "text": "The web adapter uses the framework's logging"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "det-04",
+    "topic": "details",
+    "lesson": "frameworks-as-details",
+    "type": "single-choice",
+    "prompt": "Which question does lesson 15.1 suggest asking about each use of a framework?",
+    "explanation": "If this framework were replaced, which files would change? The core should never be on the list.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Is this framework popular?"
+      },
+      {
+        "id": "b",
+        "text": "If this framework were replaced, which files would change?"
+      },
+      {
+        "id": "c",
+        "text": "Does this framework use TypeScript?"
+      },
+      {
+        "id": "d",
+        "text": "How many stars does it have?"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "det-05",
+    "topic": "details",
+    "lesson": "database-and-web-as-details",
+    "type": "match-pair",
+    "prompt": "Match each term to whether it is part of the design or a detail.",
+    "explanation": "The data model (orders have lines, a status) is part of the design. The database product (SQLite, PostgreSQL) is a replaceable detail.",
+    "pairs": [
+      {
+        "left": "Data model",
+        "right": "Part of the design, in the entities"
+      },
+      {
+        "left": "Database product",
+        "right": "A replaceable detail, in the gateway"
+      }
+    ]
+  },
+  {
+    "id": "det-06",
+    "topic": "details",
+    "lesson": "database-and-web-as-details",
+    "type": "single-choice",
+    "prompt": "Where should an ORM's model classes live in the café?",
+    "explanation": "In the gateway, mapped to the café's own entities there, so the business rules do not depend on the library or the table layout.",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the gateway, mapped to the café's entities"
+      },
+      {
+        "id": "b",
+        "text": "They should replace the entities"
+      },
+      {
+        "id": "c",
+        "text": "In the use cases"
+      },
+      {
+        "id": "d",
+        "text": "In the presenters"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "det-07",
+    "topic": "details",
+    "lesson": "database-and-web-as-details",
+    "type": "single-choice",
+    "prompt": "What is the problem with Active Record for a rule-heavy system?",
+    "explanation": "Each object saves itself (order.save()), so the entity depends on the database: storage moves into the core.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It cannot store numbers"
+      },
+      {
+        "id": "b",
+        "text": "The entity saves itself, so it depends on the database"
+      },
+      {
+        "id": "c",
+        "text": "It only works with SQLite"
+      },
+      {
+        "id": "d",
+        "text": "It forbids transactions"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "det-08",
+    "topic": "details",
+    "lesson": "database-and-web-as-details",
+    "type": "fill-blank",
+    "prompt": "Screaming Architecture (2011): \"The Web is a ____ mechanism, and your application architecture should treat it as such.\"",
+    "explanation": "A delivery mechanism: one way in and out of the system among several.",
+    "answer": [
+      "delivery"
+    ]
+  },
+  {
+    "id": "det-09",
+    "topic": "details",
+    "lesson": "database-and-web-as-details",
+    "type": "single-choice",
+    "prompt": "Does \"the database is a detail\" mean the database choice does not matter?",
+    "explanation": "No. You still choose carefully for speed, reliability and cost; you keep the choice replaceable so it doesn't shape everything else.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, any database will do"
+      },
+      {
+        "id": "b",
+        "text": "No; choose carefully, but keep the choice replaceable"
+      },
+      {
+        "id": "c",
+        "text": "Yes, because entities store themselves"
+      },
+      {
+        "id": "d",
+        "text": "No, the database should shape the entities"
+      }
+    ],
+    "answer": "b"
   }
 ]

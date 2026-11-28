@@ -14,6 +14,12 @@
     "definedIn": "request-and-response-models"
   },
   {
+    "term": "Active Record",
+    "aliases": [],
+    "definition": "A pattern (named by Martin Fowler) where each object is a table row with its own save() and delete() methods.",
+    "definedIn": "database-and-web-as-details"
+  },
+  {
     "term": "actor",
     "aliases": [
       "actors"
@@ -133,12 +139,24 @@
     "definedIn": "coupling-and-cohesion"
   },
   {
+    "term": "data model",
+    "aliases": [],
+    "definition": "What the system needs to remember and how it fits together; part of the design, held in the entities.",
+    "definedIn": "database-and-web-as-details"
+  },
+  {
     "term": "decorator",
     "aliases": [
       "decorators"
     ],
     "definition": "A @Something() line above a class or method that frameworks use to add behaviour or register it; not supported by Node's built-in TypeScript support.",
     "definedIn": "di-containers"
+  },
+  {
+    "term": "delivery mechanism",
+    "aliases": [],
+    "definition": "A way into and out of the system, such as the web or a terminal; one adapter among several.",
+    "definedIn": "database-and-web-as-details"
   },
   {
     "term": "dependency",
@@ -280,6 +298,14 @@
     ],
     "definition": "Many tests breaking after harmless changes because they depend on the UI or internal structure.",
     "definedIn": "test-doubles-and-test-pyramid"
+  },
+  {
+    "term": "framework",
+    "aliases": [
+      "frameworks"
+    ],
+    "definition": "A library that calls your code and shapes how it is organized, such as a web or UI framework; in Clean Architecture, a detail kept at the edge.",
+    "definedIn": "frameworks-as-details"
   },
   {
     "term": "frameworks and drivers",
@@ -495,6 +521,14 @@
     ],
     "definition": "A module should be open for extension but closed for modification: new behaviour arrives as new code, not as edits to working code (Bertrand Meyer, 1988).",
     "definedIn": "open-closed-principle"
+  },
+  {
+    "term": "ORM",
+    "aliases": [
+      "object-relational mapper"
+    ],
+    "definition": "A library that maps database rows to objects and back; best kept inside a gateway.",
+    "definedIn": "database-and-web-as-details"
   },
   {
     "term": "outgoing dependency",

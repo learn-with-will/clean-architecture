@@ -154,8 +154,8 @@ _Frameworks, databases and the web as tools at the edge, not the centre of the d
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 15.1 | **Frameworks as details** | `frameworks-as-details` | Concept | The one-sided "marriage" with a framework; keeping it at the edge; coupling on purpose when it's worth it. | L22 `frameworks-and-details`, L8 `interface-adapters-and-frameworks` | ⬜ |
-| 15.2 | **The database and the web as details** | `database-and-web-as-details` | Concept | The data model vs. the database product; ORMs and Active Record; the web as just another way in. | L22 `frameworks-and-details`, L14 `gateways-and-persistence` | ⬜ |
+| 15.1 | **Frameworks as details** | `frameworks-as-details` | Concept | The one-sided "marriage" with a framework; keeping it at the edge; coupling on purpose when it's worth it. | L22 `frameworks-and-details`, L8 `interface-adapters-and-frameworks` | ✅ |
+| 15.2 | **The database and the web as details** | `database-and-web-as-details` | Concept | The data model vs. the database product; ORMs and Active Record; the web as just another way in. | L22 `frameworks-and-details`, L14 `gateways-and-persistence` | ✅ |
 
 ### 16. Trade-offs
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 36 written.
+**41 lessons**, 38 written.
