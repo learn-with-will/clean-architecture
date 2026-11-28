@@ -1,0 +1,126 @@
+[
+  {
+    "id": "comp-01",
+    "topic": "components",
+    "lesson": "component-cohesion",
+    "type": "single-choice",
+    "prompt": "How does Martin define a component?",
+    "explanation": "A component is a unit of deployment: something built, versioned and shipped on its own, such as an npm package, a jar or a DLL.",
+    "options": [
+      { "id": "a", "text": "Any class" },
+      { "id": "b", "text": "A unit of deployment, such as an npm package" },
+      { "id": "c", "text": "A folder with more than ten files" },
+      { "id": "d", "text": "A microservice" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "comp-02",
+    "topic": "components",
+    "lesson": "component-cohesion",
+    "type": "match-pair",
+    "prompt": "Match each component cohesion principle to its idea.",
+    "explanation": "REP: what is reused together is released together. CCP: what changes together lives together (SRP for components). CRP: don't make users depend on what they don't need (ISP for components).",
+    "pairs": [
+      { "left": "REP", "right": "What is reused together is released together" },
+      { "left": "CCP", "right": "What changes together lives together" },
+      { "left": "CRP", "right": "Don't make users depend on what they don't need" }
+    ]
+  },
+  {
+    "id": "comp-03",
+    "topic": "components",
+    "lesson": "component-cohesion",
+    "type": "single-choice",
+    "prompt": "Putting the SQLite gateway into the orders package forces a delivery app that stores orders elsewhere to depend on SQLite code. Which principle does that break?",
+    "explanation": "The Common Reuse Principle: users should not depend on classes they don't use.",
+    "options": [
+      { "id": "a", "text": "Common Reuse Principle" },
+      { "id": "b", "text": "Common Closure Principle" },
+      { "id": "c", "text": "Stable Abstractions Principle" },
+      { "id": "d", "text": "Acyclic Dependencies Principle" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "comp-04",
+    "topic": "components",
+    "lesson": "component-cohesion",
+    "type": "single-choice",
+    "prompt": "Early in a project, which cohesion principle does Martin suggest favouring?",
+    "explanation": "The Common Closure Principle: being able to change and develop easily matters more than reuse at the start.",
+    "options": [
+      { "id": "a", "text": "Reuse/Release Equivalence" },
+      { "id": "b", "text": "Common Closure" },
+      { "id": "c", "text": "Common Reuse" },
+      { "id": "d", "text": "None of them" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "comp-05",
+    "topic": "components",
+    "lesson": "component-coupling",
+    "type": "single-choice",
+    "prompt": "place-order.ts imports a type from web/json-presenters.ts, and web already imports orders. What does that create?",
+    "explanation": "A dependency cycle between orders and web, which the Acyclic Dependencies Principle forbids; the two can now only be released together.",
+    "options": [
+      { "id": "a", "text": "A dependency cycle" },
+      { "id": "b", "text": "A stable abstraction" },
+      { "id": "c", "text": "Nothing, type imports don't count" },
+      { "id": "d", "text": "A new component" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "comp-06",
+    "topic": "components",
+    "lesson": "component-coupling",
+    "type": "fill-blank",
+    "prompt": "A component with fan-in 8 and fan-out 0 has instability I = ____.",
+    "explanation": "I = Fan-out / (Fan-in + Fan-out) = 0 / 8 = 0: maximally stable, like the café's orders component.",
+    "answer": ["0", "0.00", "0.0"]
+  },
+  {
+    "id": "comp-07",
+    "topic": "components",
+    "lesson": "component-coupling",
+    "type": "single-choice",
+    "prompt": "What does the Stable Dependencies Principle say?",
+    "explanation": "Depend in the direction of stability: from components with higher instability towards ones with lower instability.",
+    "options": [
+      { "id": "a", "text": "Depend in the direction of stability" },
+      { "id": "b", "text": "Never depend on other components" },
+      { "id": "c", "text": "Stable components should depend on unstable ones" },
+      { "id": "d", "text": "All components should have I = 0.5" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "comp-08",
+    "topic": "components",
+    "lesson": "component-coupling",
+    "type": "match-pair",
+    "prompt": "Match each zone to its description.",
+    "explanation": "The Zone of Pain is stable and concrete (hard to change and extend); the Zone of Uselessness is unstable and abstract (interfaces nobody uses).",
+    "pairs": [
+      { "left": "Zone of Pain", "right": "Stable and concrete" },
+      { "left": "Zone of Uselessness", "right": "Unstable and abstract" }
+    ]
+  },
+  {
+    "id": "comp-09",
+    "topic": "components",
+    "lesson": "component-coupling",
+    "type": "multiple-choice",
+    "prompt": "Which are ways to break a dependency cycle between components? Select all that apply.",
+    "explanation": "Invert the dependency with an interface owned by the inner component, or move the shared part into a new component both depend on.",
+    "options": [
+      { "id": "a", "text": "Apply the Dependency Inversion Principle" },
+      { "id": "b", "text": "Move the shared part into a new component both depend on" },
+      { "id": "c", "text": "Merge every component into one file" },
+      { "id": "d", "text": "Release both components at the same time forever" }
+    ],
+    "answer": ["a", "b"]
+  }
+]

@@ -22,6 +22,15 @@
     "definedIn": "single-responsibility-principle"
   },
   {
+    "term": "Acyclic Dependencies Principle",
+    "aliases": [
+      "ADP",
+      "dependency cycle"
+    ],
+    "definition": "Allow no cycles in the dependency graph between components.",
+    "definedIn": "component-coupling"
+  },
+  {
     "term": "anemic domain model",
     "aliases": [
       "anemic model"
@@ -73,6 +82,30 @@
     ],
     "definition": "How well the things inside one module belong together and change for the same reasons.",
     "definedIn": "coupling-and-cohesion"
+  },
+  {
+    "term": "Common Closure Principle",
+    "aliases": [
+      "CCP"
+    ],
+    "definition": "Gather into one component the classes that change for the same reasons at the same times; the Single Responsibility Principle for components.",
+    "definedIn": "component-cohesion"
+  },
+  {
+    "term": "Common Reuse Principle",
+    "aliases": [
+      "CRP"
+    ],
+    "definition": "Don't force users of a component to depend on things they don't need; the Interface Segregation Principle for components.",
+    "definedIn": "component-cohesion"
+  },
+  {
+    "term": "component",
+    "aliases": [
+      "components"
+    ],
+    "definition": "The smallest part of a system that can be deployed on its own, such as an npm package, a jar or a DLL.",
+    "definedIn": "component-cohesion"
   },
   {
     "term": "concrete class",
@@ -294,6 +327,12 @@
     "definedIn": "input-and-output-ports"
   },
   {
+    "term": "instability",
+    "aliases": [],
+    "definition": "Fan-out / (Fan-in + Fan-out) for a component: 0 when nothing inside depends outwards (stable), 1 when nothing outside depends on it (unstable).",
+    "definedIn": "component-coupling"
+  },
+  {
     "term": "interactor",
     "aliases": [
       "interactors",
@@ -377,6 +416,15 @@
     ],
     "definition": "The one place, such as main.ts, that creates every concrete object, connects them and starts the program; the lowest-level code, imported by nothing.",
     "definedIn": "main-component"
+  },
+  {
+    "term": "Main Sequence",
+    "aliases": [
+      "Zone of Pain",
+      "Zone of Uselessness"
+    ],
+    "definition": "The line A + I = 1 on which well-balanced components lie; stable concrete components fall in the Zone of Pain, unstable abstract ones in the Zone of Uselessness.",
+    "definedIn": "component-coupling"
   },
   {
     "term": "mock",
@@ -466,6 +514,14 @@
     "definedIn": "request-and-response-models"
   },
   {
+    "term": "Reuse/Release Equivalence Principle",
+    "aliases": [
+      "REP"
+    ],
+    "definition": "What is reused together should be released together, under one version.",
+    "definedIn": "component-cohesion"
+  },
+  {
     "term": "rich domain model",
     "aliases": [
       "rich model"
@@ -524,6 +580,23 @@
     "aliases": [],
     "definition": "Describes a module that many others depend on, which makes it hard to change.",
     "definedIn": "dependencies"
+  },
+  {
+    "term": "Stable Abstractions Principle",
+    "aliases": [
+      "SAP",
+      "abstractness"
+    ],
+    "definition": "A component should be as abstract as it is stable, so stable parts can still be extended.",
+    "definedIn": "component-coupling"
+  },
+  {
+    "term": "Stable Dependencies Principle",
+    "aliases": [
+      "SDP"
+    ],
+    "definition": "Depend in the direction of stability: towards components that are harder to change.",
+    "definedIn": "component-coupling"
   },
   {
     "term": "stub",

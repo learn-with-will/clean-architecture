@@ -125,8 +125,8 @@ _Which classes belong in one component, and how components may depend on each ot
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 12.1 | **Component cohesion** | `component-cohesion` | Concept | What goes together in one component: REP, CCP, CRP and the tension between them. | L18 `component-principles` | ⬜ |
-| 12.2 | **Component coupling** | `component-coupling` | Concept | No cycles (ADP) and breaking one; depending toward stability (SDP, the instability number); stable = abstract (SAP); the Main Sequence. | L18 `component-principles` | ⬜ |
+| 12.1 | **Component cohesion** | `component-cohesion` | Concept | What goes together in one component: REP, CCP, CRP and the tension between them. | L18 `component-principles` | ✅ |
+| 12.2 | **Component coupling** | `component-coupling` | Concept | No cycles (ADP) and breaking one; depending toward stability (SDP, the instability number); stable = abstract (SAP); the Main Sequence. | L18 `component-principles` | ✅ |
 
 ### 13. Code organization
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 28 written.
+**41 lessons**, 30 written.
