@@ -63,9 +63,9 @@ _The business rules at the centre: objects that would exist even without the app
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 6.1 | **Entities** | `entities` | Concept | Rules that would exist even without the app (an order's total, the loyalty stamp rule); protecting invariants; why entities import nothing. First node --test check. | L7 `entities-and-use-cases`, L12 `entities-and-domain-model` | ⬜ |
-| 6.2 | **Value objects** | `value-objects` | How-to | Money in cents: immutable, compared by value; entity vs. value object. | L12 `entities-and-domain-model` | ⬜ |
-| 6.3 | **Rich and anemic domain models** | `rich-and-anemic-models` | Concept | Where business rules should live; the anemic model and rules that leak into use cases; how this relates to Domain-Driven Design (briefly, attributed). | L12 `entities-and-domain-model`, L23 `pitfalls-and-tradeoffs` | ⬜ |
+| 6.1 | **Entities** | `entities` | Concept | Rules that would exist even without the app (an order's total, the loyalty stamp rule); protecting invariants; why entities import nothing. First node --test check. | L7 `entities-and-use-cases`, L12 `entities-and-domain-model` | ✅ |
+| 6.2 | **Value objects** | `value-objects` | How-to | Money in cents: immutable, compared by value; entity vs. value object. | L12 `entities-and-domain-model` | ✅ |
+| 6.3 | **Rich and anemic domain models** | `rich-and-anemic-models` | Concept | Where business rules should live; the anemic model and rules that leak into use cases; how this relates to Domain-Driven Design (briefly, attributed). | L12 `entities-and-domain-model`, L23 `pitfalls-and-tradeoffs` | ✅ |
 
 ### 7. Use cases
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 13 written.
+**41 lessons**, 16 written.

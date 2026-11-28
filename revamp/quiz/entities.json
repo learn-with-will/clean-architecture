@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ent-01",
+    "topic": "entities",
+    "lesson": "entities",
+    "type": "multiple-choice",
+    "prompt": "Which of these are entity rules for Corner Café? Select all that apply.",
+    "explanation": "Entity rules are true for the business even without software: an order needs an item, the total is the sum of the lines, and cancelling is only allowed before the kitchen starts. How a total is shown on a website is presentation.",
+    "options": [
+      { "id": "a", "text": "An order has at least one item" },
+      { "id": "b", "text": "The total is the sum of price times quantity" },
+      { "id": "c", "text": "An order can be cancelled only before the kitchen starts it" },
+      { "id": "d", "text": "The website shows the total in bold" }
+    ],
+    "answer": ["a", "b", "c"]
+  },
+  {
+    "id": "ent-02",
+    "topic": "entities",
+    "lesson": "entities",
+    "type": "fill-blank",
+    "prompt": "A rule an object must always keep, such as \"an order has at least one item\", is called an ____.",
+    "explanation": "An invariant. The Order constructor and methods refuse any state that breaks it.",
+    "answer": ["invariant", "invariants"]
+  },
+  {
+    "id": "ent-03",
+    "topic": "entities",
+    "lesson": "entities",
+    "type": "single-choice",
+    "prompt": "What may src/orders/order.ts import?",
+    "explanation": "Entities are the innermost layer, so they may only import other entities (here money.ts) and the language itself.",
+    "options": [
+      { "id": "a", "text": "Other entities, such as money.ts" },
+      { "id": "b", "text": "node:sqlite, to save itself" },
+      { "id": "c", "text": "The place-order use case" },
+      { "id": "d", "text": "The web server, to read requests" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "ent-04",
+    "topic": "entities",
+    "lesson": "value-objects",
+    "type": "single-choice",
+    "prompt": "Why does Money store whole cents instead of dollars as a number?",
+    "explanation": "JavaScript numbers are binary floating point: 2.95 * 3 gives 8.850000000000001. Whole cents are exact.",
+    "options": [
+      { "id": "a", "text": "Cents use less memory" },
+      { "id": "b", "text": "Floating-point dollars give results like 2.95 * 3 = 8.850000000000001" },
+      { "id": "c", "text": "The database only accepts cents" },
+      { "id": "d", "text": "TypeScript has no decimal numbers in types" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "ent-05",
+    "topic": "entities",
+    "lesson": "value-objects",
+    "type": "match-pair",
+    "prompt": "Match each kind of object to its description.",
+    "explanation": "An entity has an identity and changes through its methods; a value object has no identity, never changes, and is equal to any other with the same values.",
+    "pairs": [
+      { "left": "Entity", "right": "Has an identity and changes over time" },
+      { "left": "Value object", "right": "Defined by its values and never changes" }
+    ]
+  },
+  {
+    "id": "ent-06",
+    "topic": "entities",
+    "lesson": "value-objects",
+    "type": "single-choice",
+    "prompt": "`Money.ofCents(295) === Money.ofCents(295)` is false. Why?",
+    "explanation": "=== compares object identity, and these are two different objects. Value objects need an equals() method that compares values.",
+    "options": [
+      { "id": "a", "text": "295 cents is rounded differently each time" },
+      { "id": "b", "text": "=== compares whether they are the same object, not their values" },
+      { "id": "c", "text": "ofCents() throws for 295" },
+      { "id": "d", "text": "Money is mutable" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "ent-07",
+    "topic": "entities",
+    "lesson": "value-objects",
+    "type": "single-choice",
+    "prompt": "Why must Money be immutable?",
+    "explanation": "The same Money object is shared by many order lines and the menu. If it could change, one change would silently alter every place that shares it.",
+    "options": [
+      { "id": "a", "text": "Shared prices would change everywhere if one order changed one" },
+      { "id": "b", "text": "TypeScript requires classes to be immutable" },
+      { "id": "c", "text": "Immutable objects are faster to create" },
+      { "id": "d", "text": "SQLite cannot store mutable objects" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "ent-08",
+    "topic": "entities",
+    "lesson": "rich-and-anemic-models",
+    "type": "single-choice",
+    "prompt": "In the anemic example, refundOrder() cancelled an order the kitchen was preparing. Why was that possible?",
+    "explanation": "status was a public field and the rule lived only in cancelOrder(), so another function could change the status without checking it.",
+    "options": [
+      { "id": "a", "text": "The rule lived in another function and status was a public field" },
+      { "id": "b", "text": "The database allowed it" },
+      { "id": "c", "text": "TypeScript was misconfigured" },
+      { "id": "d", "text": "Refunds always cancel orders" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "ent-09",
+    "topic": "entities",
+    "lesson": "rich-and-anemic-models",
+    "type": "multiple-choice",
+    "prompt": "Which belong in a use case rather than in the Order entity? Select all that apply.",
+    "explanation": "Looking up today's menu, saving and reporting back are this application's workflow. \"Cancel only before preparing\" is a business rule for the entity.",
+    "options": [
+      { "id": "a", "text": "Look up each item on today's menu" },
+      { "id": "b", "text": "Save the order" },
+      { "id": "c", "text": "Tell the customer the result" },
+      { "id": "d", "text": "Cancel only before the kitchen starts" }
+    ],
+    "answer": ["a", "b", "c"]
+  }
+]

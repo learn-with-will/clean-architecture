@@ -16,6 +16,20 @@
     "definedIn": "single-responsibility-principle"
   },
   {
+    "term": "anemic domain model",
+    "aliases": [
+      "anemic model"
+    ],
+    "definition": "A domain model whose objects hold only data, with all rules in separate functions, so every caller must repeat the rules.",
+    "definedIn": "rich-and-anemic-models"
+  },
+  {
+    "term": "anti-pattern",
+    "aliases": [],
+    "definition": "A common way of solving a problem that causes more problems than it solves.",
+    "definedIn": "rich-and-anemic-models"
+  },
+  {
     "term": "boundary",
     "aliases": [
       "boundaries"
@@ -107,6 +121,20 @@
     "definedIn": "software-architecture"
   },
   {
+    "term": "domain model",
+    "aliases": [],
+    "definition": "The entities and value objects that represent the business in code.",
+    "definedIn": "rich-and-anemic-models"
+  },
+  {
+    "term": "Domain-Driven Design",
+    "aliases": [
+      "DDD"
+    ],
+    "definition": "Eric Evans' approach (2003) to modelling a business together with its experts and using their language in the code.",
+    "definedIn": "rich-and-anemic-models"
+  },
+  {
     "term": "entities",
     "aliases": [
       "entity",
@@ -153,6 +181,14 @@
     "definedIn": "dependency-inversion-principle"
   },
   {
+    "term": "immutable",
+    "aliases": [
+      "immutability"
+    ],
+    "definition": "Describes an object whose state can never change after it is created; operations return new objects instead.",
+    "definedIn": "value-objects"
+  },
+  {
     "term": "incoming dependency",
     "aliases": [
       "incoming dependencies"
@@ -185,6 +221,14 @@
     ],
     "definition": "No code should be forced to depend on methods it does not use; prefer small interfaces shaped by each caller.",
     "definedIn": "liskov-and-interface-segregation"
+  },
+  {
+    "term": "invariant",
+    "aliases": [
+      "invariants"
+    ],
+    "definition": "A rule an object must always keep, such as \"an order has at least one item\"; the object refuses any state that breaks it.",
+    "definedIn": "entities"
   },
   {
     "term": "inversion of control",
@@ -250,6 +294,14 @@
     "definedIn": "dependencies"
   },
   {
+    "term": "rich domain model",
+    "aliases": [
+      "rich model"
+    ],
+    "definition": "A domain model whose objects hold data together with the rules about it, so the rules cannot be skipped.",
+    "definedIn": "rich-and-anemic-models"
+  },
+  {
     "term": "Single Responsibility Principle",
     "aliases": [
       "SRP"
@@ -293,6 +345,14 @@
     ],
     "definition": "The layer that holds what this application does, step by step, such as placing an order.",
     "definedIn": "clean-architecture"
+  },
+  {
+    "term": "value object",
+    "aliases": [
+      "value objects"
+    ],
+    "definition": "A small object defined by its values rather than an identity, such as Money; it never changes, and two with the same values are equal.",
+    "definedIn": "value-objects"
   },
   {
     "term": "volatile",
