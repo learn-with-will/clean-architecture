@@ -1,5 +1,13 @@
 [
   {
+    "term": "abstraction",
+    "aliases": [
+      "abstractions"
+    ],
+    "definition": "Something that says what is done without saying how, usually an interface in TypeScript.",
+    "definedIn": "dependency-inversion-principle"
+  },
+  {
     "term": "actor",
     "aliases": [
       "actors"
@@ -31,6 +39,14 @@
     "definedIn": "coupling-and-cohesion"
   },
   {
+    "term": "concrete class",
+    "aliases": [
+      "concrete classes"
+    ],
+    "definition": "A class with real code in it that can be created with new, as opposed to an interface.",
+    "definedIn": "dependency-inversion-principle"
+  },
+  {
     "term": "coupling",
     "aliases": [
       "tight coupling",
@@ -49,6 +65,24 @@
     "definedIn": "dependencies"
   },
   {
+    "term": "dependency injection",
+    "aliases": [
+      "DI",
+      "constructor injection"
+    ],
+    "definition": "A technique where an object receives its collaborators from outside, usually through its constructor, instead of creating them (name from Martin Fowler, 2004).",
+    "definedIn": "dependency-injection-and-ioc"
+  },
+  {
+    "term": "Dependency Inversion Principle",
+    "aliases": [
+      "DIP",
+      "dependency inversion"
+    ],
+    "definition": "High-level modules should not depend on low-level modules; both should depend on abstractions, and details depend on abstractions (Robert C. Martin, 1996).",
+    "definedIn": "dependency-inversion-principle"
+  },
+  {
     "term": "Dependency Rule",
     "aliases": [
       "the Dependency Rule"
@@ -65,12 +99,29 @@
     "definedIn": "software-architecture"
   },
   {
+    "term": "fake",
+    "aliases": [
+      "fakes"
+    ],
+    "definition": "A small stand-in object used in tests in place of a real collaborator such as a printer or database.",
+    "definedIn": "dependency-injection-and-ioc"
+  },
+  {
     "term": "Hexagonal architecture",
     "aliases": [
       "Ports and Adapters"
     ],
     "definition": "Alistair Cockburn's design (2005): the application in the middle offers and needs ports (interfaces), and adapters plug the outside world into them.",
     "definedIn": "clean-architecture"
+  },
+  {
+    "term": "high-level module",
+    "aliases": [
+      "high-level modules",
+      "policy"
+    ],
+    "definition": "Code that holds decisions and rules, such as what happens when an order is placed.",
+    "definedIn": "dependency-inversion-principle"
   },
   {
     "term": "incoming dependency",
@@ -98,6 +149,15 @@
     "definedIn": "liskov-and-interface-segregation"
   },
   {
+    "term": "inversion of control",
+    "aliases": [
+      "IoC",
+      "Hollywood Principle"
+    ],
+    "definition": "A general pattern where a framework calls your code instead of your code calling it: \"Don't call us, we'll call you.\"",
+    "definedIn": "dependency-injection-and-ioc"
+  },
+  {
     "term": "Liskov Substitution Principle",
     "aliases": [
       "LSP",
@@ -105,6 +165,15 @@
     ],
     "definition": "Every implementation of a type must keep its promises, so code that works with the type works with any implementation (Barbara Liskov, 1987).",
     "definedIn": "liskov-and-interface-segregation"
+  },
+  {
+    "term": "low-level module",
+    "aliases": [
+      "low-level modules",
+      "mechanism"
+    ],
+    "definition": "Code that holds mechanism, such as how a ticket reaches a printer.",
+    "definedIn": "dependency-inversion-principle"
   },
   {
     "term": "module",

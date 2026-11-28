@@ -154,7 +154,7 @@ export function receiptText(orders: OrderFinder, id: number): string {
 
 One database class can still implement `save`, `find` and everything else. TypeScript checks
 interfaces by shape, so any object with a matching `find()` fits `OrderFinder`, including a
-two-line fake in a test. The receipt now changes only when finding orders changes.
+two-line stand-in object in a test. The receipt now changes only when finding orders changes.
 
 ## Common mistakes
 

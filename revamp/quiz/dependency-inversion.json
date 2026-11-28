@@ -1,0 +1,129 @@
+[
+  {
+    "id": "dip-01",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-inversion-principle",
+    "type": "multiple-choice",
+    "prompt": "Which two statements make up the Dependency Inversion Principle? Select all that apply.",
+    "explanation": "High-level modules should not depend on low-level modules (both depend on abstractions), and abstractions should not depend on details (details depend on abstractions).",
+    "options": [
+      { "id": "a", "text": "High-level modules should not depend on low-level modules; both should depend on abstractions" },
+      { "id": "b", "text": "Abstractions should not depend on details; details should depend on abstractions" },
+      { "id": "c", "text": "Every class must have an interface" },
+      { "id": "d", "text": "Low-level modules should create high-level modules" }
+    ],
+    "answer": ["a", "b"]
+  },
+  {
+    "id": "dip-02",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-inversion-principle",
+    "type": "single-choice",
+    "prompt": "After inverting the kitchen dependency, what has changed direction?",
+    "explanation": "The import now goes from kitchen-printer.ts to order-service.ts. At run time OrderService still calls the printer.",
+    "options": [
+      { "id": "a", "text": "The run-time call: the printer now calls the order service" },
+      { "id": "b", "text": "The source-code dependency: the printer file now imports from the order code" },
+      { "id": "c", "text": "Both the call and the import" },
+      { "id": "d", "text": "Nothing; only a file was renamed" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "dip-03",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-inversion-principle",
+    "type": "single-choice",
+    "prompt": "Where should the KitchenDisplay interface be declared?",
+    "explanation": "With the code that uses it (order-service.ts), in that code's words, so the policy decides what it needs.",
+    "options": [
+      { "id": "a", "text": "In kitchen-printer.ts, next to the implementation" },
+      { "id": "b", "text": "In order-service.ts, with the code that uses it" },
+      { "id": "c", "text": "In the printer vendor's library" },
+      { "id": "d", "text": "Anywhere; location does not matter" }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "dip-04",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-inversion-principle",
+    "type": "multiple-choice",
+    "prompt": "Which concrete things can important code depend on directly without breaking DIP? Select all that apply.",
+    "explanation": "Stable concrete things such as string, Map and Math practically never change in breaking ways. The rule targets volatile concrete classes such as the kitchen printer.",
+    "options": [
+      { "id": "a", "text": "string" },
+      { "id": "b", "text": "Map" },
+      { "id": "c", "text": "Math" },
+      { "id": "d", "text": "KitchenPrinter" }
+    ],
+    "answer": ["a", "b", "c"]
+  },
+  {
+    "id": "dip-05",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-injection-and-ioc",
+    "type": "match-pair",
+    "prompt": "Match each idea to what kind of thing it is.",
+    "explanation": "DIP is a design principle about the direction of dependencies, DI is a technique for giving objects their collaborators, IoC is a general pattern where a framework calls your code.",
+    "pairs": [
+      { "left": "Dependency Inversion Principle", "right": "A principle about which way imports point" },
+      { "left": "Dependency injection", "right": "A technique: objects receive their collaborators" },
+      { "left": "Inversion of control", "right": "A pattern: a framework calls your code" }
+    ]
+  },
+  {
+    "id": "dip-06",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-injection-and-ioc",
+    "type": "single-choice",
+    "prompt": "`constructor(printer: KitchenPrinter)` in OrderService, where KitchenPrinter is a concrete class. What is this?",
+    "explanation": "The printer is injected (DI), but order-service.ts still imports the concrete class, so the dependency is not inverted.",
+    "options": [
+      { "id": "a", "text": "Dependency injection without dependency inversion" },
+      { "id": "b", "text": "Dependency inversion without injection" },
+      { "id": "c", "text": "Both, fully" },
+      { "id": "d", "text": "Inversion of control only" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "dip-07",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-injection-and-ioc",
+    "type": "fill-blank",
+    "prompt": "Inversion of control is often summed up as the ____ Principle: \"Don't call us, we'll call you.\"",
+    "explanation": "The Hollywood Principle: the framework calls your code, not the other way round.",
+    "answer": ["Hollywood", "hollywood"]
+  },
+  {
+    "id": "dip-08",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-injection-and-ioc",
+    "type": "single-choice",
+    "prompt": "Why is OrderService easy to test after constructor injection?",
+    "explanation": "The test can pass a tiny fake KitchenDisplay that records the ticket, so no printer is needed.",
+    "options": [
+      { "id": "a", "text": "The test can hand in a fake KitchenDisplay that records what it was shown" },
+      { "id": "b", "text": "Tests can skip the constructor" },
+      { "id": "c", "text": "The printer prints faster in tests" },
+      { "id": "d", "text": "It cannot be tested without a printer" }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "dip-09",
+    "topic": "dependency-inversion",
+    "lesson": "dependency-injection-and-ioc",
+    "type": "single-choice",
+    "prompt": "Which statement about DI containers is true?",
+    "explanation": "A container injects whatever types you ask for. If important code asks for concrete classes, the dependencies still point the wrong way.",
+    "options": [
+      { "id": "a", "text": "Using one guarantees the Dependency Inversion Principle" },
+      { "id": "b", "text": "They inject whatever you ask for; asking for concrete classes leaves the arrows pointing the wrong way" },
+      { "id": "c", "text": "They are required for dependency injection" },
+      { "id": "d", "text": "They replace interfaces" }
+    ],
+    "answer": "b"
+  }
+]

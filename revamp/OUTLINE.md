@@ -40,8 +40,8 @@ _Making important code depend on an interface instead of on the details it uses.
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 4.1 | **The Dependency Inversion Principle** | `dependency-inversion-principle` | Concept | Depend on an interface, not on a concrete class; what exactly gets "inverted"; the important side owns the interface. | L5 `dependency-inversion-principle` | ⬜ |
-| 4.2 | **Dependency injection and inversion of control** | `dependency-injection-and-ioc` | Concept | Three different ideas that people mix up; passing dependencies in by hand; what you don't need to invert (Date, Math, the language's own types). | L5 `dependency-inversion-principle`, L13 `dependency-injection-and-wiring` | ⬜ |
+| 4.1 | **The Dependency Inversion Principle** | `dependency-inversion-principle` | Concept | Depend on an interface, not on a concrete class; what exactly gets "inverted"; the important side owns the interface. | L5 `dependency-inversion-principle` | ✅ |
+| 4.2 | **Dependency injection and inversion of control** | `dependency-injection-and-ioc` | Concept | Three different ideas that people mix up; passing dependencies in by hand; what you don't need to invert (Date, Math, the language's own types). | L5 `dependency-inversion-principle`, L13 `dependency-injection-and-wiring` | ✅ |
 
 ### 5. The Dependency Rule
 
@@ -167,4 +167,4 @@ _What Clean Architecture costs, when not to use all of it, and a final feature e
 | 16.2 | **Choosing how much architecture** | `choosing-how-much-architecture` | Concept | When not to use the full version (small CRUD apps, prototypes, scripts); the signals that you need it; a decision guide. | L23 `pitfalls-and-tradeoffs`, L1 `what-is-clean-architecture` | ⬜ |
 | 16.3 | **Project: a new feature** | `project-new-feature` | Project | Add loyalty-card rewards to the café system: decide what boundaries it needs, enforce them, test it. | L24 `capstone-end-to-end` | ⬜ |
 
-**41 lessons**, 9 written.
+**41 lessons**, 11 written.
